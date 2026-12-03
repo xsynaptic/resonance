@@ -159,7 +159,6 @@ export async function deployAudio(options: DeployAudioOptions): Promise<Deployed
 export async function reapDerivedAudio(options: DeployAudioOptions): Promise<void> {
 	const { config, dryRun = false, rootPath } = options;
 
-	// fallow-ignore-next-line code-duplication
 	for (const leg of derivedLegs) {
 		const localPath = path.join(rootPath, leg.localDir);
 

@@ -24,6 +24,8 @@ export default {
 			],
 		},
 		'packages/content': {
+			// knip's mdxlint plugin loads this config for its plugins but doesn't trace the preset it re-exports
+			entry: ['.mdxlintrc.mjs'],
 			// The content scripts delegate to root via `pnpm -w run`, which knip reads as a binary
 			ignoreBinaries: ['check-content', 'content-schemas', 'fix-content', 'validate-content'],
 			// Enables knip's MDX plugin here; there is no `astro` devDep to do it
@@ -31,7 +33,6 @@ export default {
 			ignoreDependencies: ['mdxlint', 'react'],
 		},
 		'packages/scripts': {
-			ignoreBinaries: ['ffmpeg', 'ssh-add'],
 			ignoreDependencies: ['@fontsource/.+', '@types/react', 'react'],
 		},
 	},

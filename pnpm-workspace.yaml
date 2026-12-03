@@ -11,12 +11,10 @@ minimumReleaseAgeExclude:
   - '@astrojs/*'
   - '@xsynaptic/*'
 
-# TypeScript 7 native binaries for fallow's type-aware mode, which this project does not use
-ignoredOptionalDependencies:
-  - fallow-type-aware
-
-overrides:
-  '@napi-rs/wasm-runtime@1.2.4>@emnapi/runtime': 1.11.3
+# Deep transitive deps with no fixed release upstream: glob via mdxlint's unified-engine, node-domexception via wrangler's cloudflare SDK
+allowedDeprecatedVersions:
+  glob: 10.5.0
+  node-domexception: 1.0.0
 
 peerDependencyRules:
   allowedVersions:
@@ -26,7 +24,6 @@ peerDependencyRules:
 allowBuilds:
   esbuild: true
   lefthook: true
-  sharp: true
   workerd: true
 
 permissions:

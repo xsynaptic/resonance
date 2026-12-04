@@ -14,6 +14,7 @@ const headerStyleLimit = 3;
 
 interface Props {
 	breadcrumbTrail?: Array<LinkedName> | undefined;
+	class?: string | undefined;
 	date?: Date | undefined;
 	kind?: LinkedName | undefined;
 	labels?: Array<LinkedName> | undefined;
@@ -22,7 +23,16 @@ interface Props {
 	title: string | WorkTitle;
 }
 
-const { breadcrumbTrail, date, kind, labels, releaseYear, styles, title } = Astro.props;
+const {
+	breadcrumbTrail,
+	class: className,
+	date,
+	kind,
+	labels,
+	releaseYear,
+	styles,
+	title,
+} = Astro.props;
 
 // Frontmatter order is the author's own ranking; the coda carries the rest, sorted by content count
 const styleTerms = (styles ?? []).slice(0, headerStyleLimit);
@@ -35,7 +45,7 @@ const releasedYearText =
 	releaseYear && labelTerms.length > 0 ? `, ${releaseYear}` : (releaseYear ?? '');
 ---
 
-<header>
+<header class={className}>
 	{hasBreadcrumbs ? <Breadcrumbs trail={breadcrumbTrail} /> : undefined}
 	{styleTerms.length > 0 ? (
 		<div class="title-eyebrow">

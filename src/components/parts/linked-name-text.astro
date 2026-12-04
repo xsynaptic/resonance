@@ -19,7 +19,7 @@ const { anchorColor, class: className, name, url } = Astro.props;
 			{name}
 		</Anchor>
 	) : (
-		<a class:list={['anchor-x', className]} href={url}>
+		<a class:list={['anchor-base', className]} href={url}>
 			{name}
 		</a>
 	)

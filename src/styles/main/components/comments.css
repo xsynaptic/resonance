@@ -27,13 +27,16 @@
 	transition: border-color 150ms var(--default-transition-timing-function);
 }
 
+.comment-field:focus-visible {
+	border-color: var(--color-surface-400);
+}
+
 @media (hover: hover) {
 	.comment-field:hover {
 		border-color: var(--color-surface-400);
 	}
 }
 
-/* Small print: field hints, and the qualifiers that sit beside a control */
 .comment-note,
 .comment-hint {
 	font-size: var(--text-xs);
@@ -46,7 +49,7 @@
 }
 
 .comment-action {
-	/* fallow-ignore-next-line code-duplication */
+	/* fallow-ignore-next-line code-duplication -- shares the small-text step with the field label, an unrelated part */
 	padding-inline: calc(var(--spacing) * 1);
 	font-size: var(--text-sm);
 	font-weight: 500;
@@ -68,12 +71,12 @@
 
 /* Held open, so the button carries the same lit state hovering it would */
 .comment-reply[aria-expanded='true'] {
-	color: var(--color-ink-100);
-	background-color: var(--color-surface-300);
+	--button-fill: var(--color-surface-300);
+	--button-ink: var(--color-ink-100);
 }
 
 /* A reply moves the form under the comment it answers, away from the margin its home carries */
-li > [data-comment-form] {
+li > .comment-form {
 	margin-top: calc(var(--spacing) * 6);
 }
 

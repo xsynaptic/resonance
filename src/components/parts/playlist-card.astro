@@ -13,7 +13,7 @@ const { playlist } = Astro.props;
 ---
 
 <button
-	class="group block w-full cursor-pointer rounded-lg border border-surface-700 bg-surface-600 p-2 text-left"
+	class="playlist-card group block w-full cursor-pointer rounded-lg border border-surface-700 bg-surface-600 p-2 text-left"
 	data-pzm-play-tracks={playlist.items.map((item) => item.trackId).join(' ')}
 	type="button"
 >
@@ -27,10 +27,10 @@ const { playlist } = Astro.props;
 				width={300}
 			/>
 		) : undefined}
-		<span class="absolute inset-0 bg-highlight-700 mix-blend-multiply transition group-hover:bg-highlight-600 group-focus-visible:bg-highlight-600"></span>
+		<span class="playlist-card-tint absolute inset-0 mix-blend-multiply transition"></span>
 		<span class="absolute inset-0 bg-linear-to-t from-highlight-950/90 via-highlight-950/20 to-transparent"></span>
 		<span class="absolute inset-0 flex items-center justify-center">
-			<span class="flex size-16 items-center @max-card-compact:size-12 justify-center rounded-full bg-highlight-500 text-highlight-200 shadow-md shadow-highlight-950/60 transition group-hover:scale-110 group-hover:bg-highlight-400 group-hover:text-highlight-100 group-focus-visible:scale-110 group-focus-visible:bg-highlight-400 group-focus-visible:text-highlight-100">
+			<span class="playlist-card-play flex size-16 items-center @max-card-compact:size-12 justify-center rounded-full shadow-md shadow-highlight-950/60 transition">
 				<svg
 					aria-hidden="true"
 					class="ml-1 size-7 fill-current group-data-pzm-playing:hidden @max-card-compact:ml-0.5 @max-card-compact:size-5"
@@ -47,7 +47,7 @@ const { playlist } = Astro.props;
 		</span>
 		<span
 			aria-hidden="true"
-			class="absolute inset-x-0 bottom-0 p-3 text-center font-display text-xl font-bold text-highlight-400 @max-card-compact:text-base transition group-hover:text-highlight-300 group-focus-visible:text-highlight-300"
+			class="playlist-card-title absolute inset-x-0 bottom-0 p-3 text-center font-display text-xl font-bold @max-card-compact:text-base transition"
 		>
 			{playlist.title}
 		</span>

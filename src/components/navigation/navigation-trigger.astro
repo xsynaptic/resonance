@@ -8,7 +8,6 @@ import {
 	isCurrentNavigationPath,
 } from '#components/navigation/navigation-utils.ts';
 
-// Literal rather than interpolated, so each class family's root name stays greppable
 const variantParts = {
 	header: {
 		chevron: 'chevron-down',
@@ -43,11 +42,8 @@ const isActive = variant === 'header' && isActiveNavigationItem(item, pathname);
 ---
 
 <div
-	class:list={[
-		parts.trigger,
-		isActive ? 'nav-current' : undefined,
-		hasChildren ? 'select-none' : undefined,
-	]}
+	class:list={[parts.trigger, hasChildren ? 'select-none' : undefined]}
+	data-current={isActive ? '' : undefined}
 >
 	{triggerType === 'anchor' ? (
 		<a

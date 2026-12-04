@@ -1,0 +1,47 @@
+.playlist-card-tint {
+	background-color: var(--color-highlight-700);
+}
+
+.playlist-card-play {
+	color: var(--color-highlight-200);
+	background-color: var(--color-highlight-500);
+}
+
+.playlist-card-title {
+	color: var(--color-highlight-400);
+}
+
+.playlist-card:focus-visible {
+	.playlist-card-tint {
+		background-color: var(--color-highlight-600);
+	}
+
+	.playlist-card-play {
+		color: var(--color-highlight-100);
+		background-color: var(--color-highlight-400);
+		scale: 1.1;
+	}
+
+	.playlist-card-title {
+		color: var(--color-highlight-300);
+	}
+}
+
+@media (hover: hover) {
+	/* fallow-ignore-next-line code-duplication -- the focus-visible twin, which has to sit outside this query */
+	.playlist-card:hover {
+		.playlist-card-tint {
+			background-color: var(--color-highlight-600);
+		}
+
+		.playlist-card-play {
+			color: var(--color-highlight-100);
+			background-color: var(--color-highlight-400);
+			scale: 1.1;
+		}
+
+		.playlist-card-title {
+			color: var(--color-highlight-300);
+		}
+	}
+}

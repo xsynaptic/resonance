@@ -33,13 +33,9 @@ Documents in `tasks/`, `tasks-backlog/`, `tasks-completed/` and `reference/` car
 
 ## Styling
 
-- Tailwind v4 for anything new, with utilities on the element. Drop to vanilla CSS when the Tailwind syntax gets arcane or the class isn't already in the main CSS output.
-- A component stylesheet (`src/styles/main/components/<component>.css`, registered in `main.css` under `layer(components)`) holds only what can't sit on the element: markup authored elsewhere (MDX, pagefind, maplibre), structural and state selectors, pseudo-elements carrying `content`, and values with no theme step.
-- A decoration used like a utility usually becomes an `@utility` in `parts/utilities.css`.
-- Components carry no `<style>` blocks: they bundle into one file, sit outside the cascade layers, and only reach their own template. `main-stylesheet.astro` is the one `is:inline` exception, as a FOUC guard.
-- A hook class carries only what the stylesheet targets. Its family shares a prefix naming the target, with a root name you can grep to find and replace the whole family. Stay clear of Microformat prefixes (`p-`, `h-`, `u-`, `dt-`, `e-`).
-- Stylesheets read tokens with `var(--…)` and use `@apply` only to replace a media query or compose a project `@utility`. Stacking order comes from `--z-index-*`, as `z-*` utilities or `var()`.
-- Every `hover:` on a focusable element gets a matching `focus-visible:`. In a stylesheet, `:hover` goes under `@media (hover: hover)` (as Tailwind's `hover:` does) and its `:focus-visible` partner stays outside it.
+- `pagefind-component.css` and `player.css` compile apart from `main.css` and repeat its layer statement, so a layer added to `main.css` goes into both.
+- `media-frame` in `parts/utilities.css` is the placeholder behind every media image, Pagefind results included.
+- `prettier-plugin-tailwindcss` 0.8.1 can't read the AST `prettier-plugin-astro` 1.x emits, so `pnpm fix` leaves classes unsorted in `.astro` files. Write new class strings in Tailwind's order by hand. Once a release after 0.8.1 ships tailwindlabs/prettier-plugin-tailwindcss#473, upgrade, run `pnpm fix`, and confirm it sorts a deliberately unsorted string.
 
 ## Content
 

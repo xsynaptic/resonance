@@ -1,5 +1,5 @@
 /* The ratios and scrim depths are production's, on Tailwind's breakpoint scale rather than its own */
-.hero {
+.hero-base {
 	position: relative;
 	width: 100%;
 	max-height: 100vh;
@@ -12,7 +12,7 @@
 	height: 100%;
 }
 
-.hero img {
+.hero-base img {
 	display: block;
 	width: 100%;
 	height: 100%;
@@ -20,7 +20,7 @@
 }
 
 /* Both scrims are eased rather than two-stop; a flat ramp bands across this much depth */
-.hero::after {
+.hero-base::after {
 	position: absolute;
 	inset-inline: 0;
 	bottom: -1px;
@@ -52,13 +52,6 @@
 	inset-inline: 0;
 	bottom: 0;
 	z-index: var(--z-index-hero-header);
-}
-
-/* As inline boxes the plates' line boxes leave a sub-pixel seam; flex items butt exactly */
-.hero-overlay header {
-	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
 }
 
 .hero-overlay .title-main {
@@ -96,19 +89,31 @@
 	background-color: var(--color-surface-600);
 }
 
-@media (width >= 40rem) {
-	.hero {
+@variant sm {
+	.hero-base {
 		aspect-ratio: 5 / 4;
 	}
 
-	/* From here the site chrome starts overlapping the image, so the top of it needs a scrim too */
-	.hero::before {
+	.hero-overlay .title-main {
+		font-size: var(--text-4xl);
+		line-height: var(--text-4xl--line-height);
+		text-shadow: 0.9px 1.8px 0.9px rgb(20 20 20 / 38%);
+	}
+}
+
+@variant md {
+	.hero-base {
+		aspect-ratio: 4 / 3;
+	}
+
+	/* From md the header turns transparent over the image, so the top of it needs a scrim too */
+	.hero-base::before {
 		position: absolute;
 		inset-inline: 0;
 		top: 0;
 		z-index: var(--z-index-hero-scrim);
 		display: block;
-		height: 15vh;
+		height: 25vh;
 		content: '';
 		background: linear-gradient(
 			180deg,
@@ -129,34 +134,18 @@
 	}
 
 	.hero-overlay .title-main {
-		font-size: var(--text-4xl);
-		line-height: var(--text-4xl--line-height);
-		text-shadow: 0.9px 1.8px 0.9px rgb(20 20 20 / 38%);
-	}
-}
-
-@media (width >= 48rem) {
-	.hero {
-		aspect-ratio: 4 / 3;
-	}
-
-	.hero::before {
-		height: 25vh;
-	}
-
-	.hero-overlay .title-main {
 		font-size: var(--text-5xl);
 	}
 }
 
-@media (width >= 64rem) {
-	.hero {
+@variant lg {
+	.hero-base {
 		aspect-ratio: 16 / 9;
 	}
 }
 
-@media (width >= 80rem) {
-	.hero {
+@variant xl {
+	.hero-base {
 		min-height: 100vh;
 		aspect-ratio: auto;
 	}

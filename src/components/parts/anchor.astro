@@ -11,9 +11,15 @@ interface Props extends HTMLAttributes<'a'> {
 
 const { anchorColor = 'highlight', class: className, href, ...props } = Astro.props;
 
+const colorClasses = {
+	accent: 'anchor-accent',
+	highlight: 'anchor-highlight',
+	muted: 'anchor-muted',
+} as const satisfies Record<AnchorColor, string>;
+
 const children = await renderSlot(Astro.slots, 'default');
 ---
 
-<a class:list={['anchor-x', `anchor-${anchorColor}`, className]} href={href} {...props}>
+<a class:list={['anchor-base', colorClasses[anchorColor], className]} href={href} {...props}>
 	<Fragment set:html={children} />
 </a>

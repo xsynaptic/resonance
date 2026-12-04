@@ -1,7 +1,5 @@
 /* Hooks are nav-*; navigation-site.ts selects by structure and data-nav-toggle, so they are styling-only */
 
-/* Interactive state (data-has-submenu, data-open) is injected by navigation-site.ts */
-
 /* The custom element is a JS host only; the nav itself has to be the flex item in the header row */
 site-navigation {
 	display: contents;
@@ -11,7 +9,7 @@ site-navigation {
 .nav-menu {
 	position: relative;
 
-	@media (width < 48rem) {
+	@variant max-md {
 		margin-inline: calc(var(--spacing) * -2.5);
 	}
 }
@@ -24,7 +22,7 @@ site-navigation {
 
 /* Below 40rem the submenu anchors to the whole nav instead, so it can span full width without overflow */
 .nav-item {
-	@media (width >= 40rem) {
+	@variant sm {
 		position: relative;
 	}
 }
@@ -38,7 +36,7 @@ site-navigation {
 	transition: background-color 150ms ease-out;
 }
 
-.nav-trigger.nav-current {
+.nav-trigger[data-current] {
 	background-color: var(--color-surface-500);
 }
 
@@ -119,7 +117,7 @@ site-navigation {
 	width: 100%;
 	border-radius: 0 var(--radius-sm) var(--radius-sm);
 
-	@media (width >= 40rem) {
+	@variant sm {
 		width: max-content;
 		min-width: 100%;
 		max-width: 16rem;
@@ -127,7 +125,7 @@ site-navigation {
 }
 
 /* The rightmost panel hugs the right edge so it never overflows the viewport */
-@media (width >= 40rem) {
+@variant sm {
 	.nav-item:last-child > .nav-sub-d1 {
 		right: 0;
 		left: auto;
@@ -143,7 +141,7 @@ site-navigation {
 	background-color: var(--color-surface-500);
 	border-radius: var(--radius-sm);
 
-	@media (width >= 40rem) {
+	@variant sm {
 		top: 0;
 		left: 100%;
 		min-width: 10rem;
@@ -205,7 +203,7 @@ site-navigation {
 	height: 10px;
 }
 
-/* fallow-ignore-next-line css-duplicate-block */
+/* fallow-ignore-next-line css-duplicate-block -- the open state; its hover twin has to sit inside the hover query */
 .nav-item[data-open] > .nav-sub-d1,
 .nav-sub-item[data-open] > .nav-sub-d2 {
 	visibility: visible;

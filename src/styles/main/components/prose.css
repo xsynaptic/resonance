@@ -1,14 +1,14 @@
 /* Prose styles for MDX content (hand-rolled, not @tailwindcss/typography) */
 
 /* Font, size, leading and colour inherit from `body`; the measure is composed with `content-measure` */
-.prose-x {
+.prose-root {
 	display: flow-root;
 
 	--prose-gap: calc(var(--spacing) * 4);
 }
 
 /* `:where()` keeps these at (0,1,0) specificity, so they are easy to override */
-.prose-x :where(:not(.prose-escape, .prose-escape *)) {
+.prose-root :where(:not(.prose-escape, .prose-escape *)) {
 	&:where(h1, h2, h3, h4) {
 		font-family: var(--font-display);
 		font-feature-settings: 'lnum';
@@ -20,7 +20,7 @@
 		margin-bottom: calc(var(--spacing) * 3);
 		font-size: 2.25em;
 		font-weight: var(--font-weight-bold);
-		line-height: 1.1;
+		line-height: var(--text-4xl--line-height);
 		color: var(--color-accent-400);
 	}
 
@@ -29,7 +29,7 @@
 		margin-bottom: calc(var(--spacing) * 4);
 		font-size: 1.5em;
 		font-weight: var(--font-weight-bold);
-		line-height: 1.2;
+		line-height: var(--text-2xl--line-height);
 		color: var(--color-accent-400);
 	}
 
@@ -38,7 +38,7 @@
 		margin-bottom: calc(var(--spacing) * 2);
 		font-size: 1.25em;
 		font-weight: var(--font-weight-bold);
-		line-height: 1.25;
+		line-height: var(--text-xl--line-height);
 		color: var(--color-accent-400);
 	}
 
@@ -47,7 +47,7 @@
 		margin-bottom: calc(var(--spacing) * 2);
 		font-size: 1.125em;
 		font-weight: var(--font-weight-bold);
-		line-height: 1.3;
+		line-height: var(--text-lg--line-height);
 		color: var(--color-accent-400);
 	}
 
@@ -187,15 +187,15 @@
 	}
 }
 
-.prose-x > :where(img, .prose-block) {
+.prose-root > :where(img, .prose-block) {
 	margin-block: var(--prose-gap);
 }
 
 /* Unwrapped, so they outrank the element rules wherever they sit */
-.prose-x > :first-child {
+.prose-root > :first-child {
 	margin-top: 0;
 }
 
-.prose-x > :last-child {
+.prose-root > :last-child {
 	margin-bottom: 0;
 }

@@ -17,7 +17,7 @@
 	margin-bottom: 0;
 }
 
-@media (width >= 40rem) {
+@variant sm {
 	.img-align-left {
 		float: left;
 		width: min(var(--img-width), 50%);

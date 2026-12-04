@@ -13,14 +13,14 @@
 
 /* Below sm the gutter is worth more as content than as margin; the block reaches the viewport edge */
 @utility content-bleed {
-	@media (width < 40rem) {
+	@variant max-sm {
 		margin-inline: calc(var(--content-gutter) * -1);
 	}
 }
 
 /* The other half of content-bleed: puts the column's margin back on whichever element carries the text */
 @utility content-bleed-inset {
-	@media (width < 40rem) {
+	@variant max-sm {
 		padding-inline: var(--content-gutter);
 	}
 }

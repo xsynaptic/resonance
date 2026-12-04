@@ -2,7 +2,7 @@ export const pagefindResultTemplate = `<script type="text/pagefind-template">
 <li class="pf-result">
 	<div class="pf-result-card">
 		{{#if options.show_images}}
-		<div class="pf-result-image">
+		<div class="pf-result-image media-frame">
 			{{#if meta.image}}<img src="{{ meta.image | resolveUrl(meta.url | default(url)) }}" {{#if meta.image_2x}}srcset="{{ meta.image | resolveUrl(meta.url | default(url)) }} 1x, {{ meta.image_2x | resolveUrl(meta.url | default(url)) }} 2x"{{/if}} alt="{{ meta.image_alt | default(meta.title) }}">{{/if}}
 		</div>
 		{{/if}}

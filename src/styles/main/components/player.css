@@ -1,4 +1,4 @@
-/* The package's tokens default to its own palette; this maps every one onto the theme, so none falls through */
+/* The package's colour tokens default to its own palette; this maps every one onto the theme, so none falls through */
 :root {
 	/* The bar sits on the footer's band, so the two dark strips at the foot of the page read as one */
 	--pzm-surface: var(--color-surface-800);
@@ -50,8 +50,10 @@
 	--pzm-waveform-buffered: var(--color-surface-300);
 	--pzm-waveform-played: var(--color-ink-100);
 	--pzm-waveform-scrub: var(--color-ink-400);
+	--pzm-scope-peaks: var(--color-ink-700);
 	--pzm-progress-played: var(--color-ink-500);
 	--pzm-panel-wave: var(--color-ink-100);
+	--pzm-panel-wave-peaks: var(--color-surface-500);
 	--pzm-tint-hue: spectral;
 	--pzm-tint-dynamics: energy;
 	--pzm-tint-1: var(--color-ink-500);
@@ -79,6 +81,7 @@
 	--pzm-dial-unlit: var(--color-surface-950);
 	--pzm-dial-dimmed: var(--color-highlight-700);
 	--pzm-dial-focus: var(--color-accent-500);
+	--pzm-shadow-popover: var(--shadow-popover);
 	--pzm-font-family: var(--font-body);
 	--pzm-font-mono: var(--font-mono);
 }

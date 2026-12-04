@@ -14,9 +14,11 @@ interface Props {
 }
 
 const { breadcrumbTrail, date, kind, path, styles, title } = Astro.props;
+
+// The header's plates stack as flex items; as inline boxes their line boxes leave a sub-pixel seam
 ---
 
-<div class="hero">
+<div class="hero-base">
 	<div class="hero-media media-frame">
 		<MediaImage alt={title} layout="full-width" path={path} priority={true} width={1600} />
 	</div>
@@ -24,6 +26,7 @@ const { breadcrumbTrail, date, kind, path, styles, title } = Astro.props;
 		<div class="content-wide">
 			<SectionDetailHeader
 				breadcrumbTrail={breadcrumbTrail}
+				class="flex flex-col items-start"
 				date={date}
 				kind={kind}
 				styles={styles}

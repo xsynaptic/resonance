@@ -8,7 +8,7 @@
 }
 
 /* Small print sits a step below the muted role the markup asks for */
-.colophon .anchor-x {
+.colophon .anchor-base {
 	--anchor-color: var(--color-ink-600);
 	--anchor-hover: var(--color-highlight-400);
 }
@@ -22,8 +22,8 @@
 /* The white square fills the cutouts in the glyph, so the icon reads the same on any band */
 .colophon-rss-icon {
 	position: relative;
-	width: 10px;
-	height: 10px;
+	width: calc(var(--spacing) * 2.5);
+	height: calc(var(--spacing) * 2.5);
 	background-color: var(--color-white);
 }
 
@@ -31,8 +31,8 @@
 	position: absolute;
 	top: 50%;
 	left: 50%;
-	width: 16px;
-	height: 16px;
+	width: calc(var(--spacing) * 4);
+	height: calc(var(--spacing) * 4);
 	color: var(--color-highlight-400);
 	transform: translate(-50%, -50%);
 	transition: color 300ms var(--default-transition-timing-function);

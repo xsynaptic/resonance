@@ -23,7 +23,9 @@ const isTruncated = remainder.length > 0;
 <article class="mb-16">
 	<header class="mb-4">
 		<h2 class="title-main">
-			<a href={href}>{title}</a>
+			<a class="anchor-base" href={href}>
+				{title}
+			</a>
 		</h2>
 		<div class="title-meta">
 			<DividedItem as="span" dividerContent="slash">
@@ -32,7 +34,7 @@ const isTruncated = remainder.length > 0;
 			</DividedItem>
 		</div>
 	</header>
-	<div class="prose-x content-measure">
+	<div class="prose-root content-measure">
 		<Fragment set:html={excerpt} />
 	</div>
 	{isTruncated ? (

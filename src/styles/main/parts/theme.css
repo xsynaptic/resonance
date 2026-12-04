@@ -1,14 +1,14 @@
-@theme {
+@theme static {
 	--spacing-content-wide: 80rem;
 	--spacing-prose: 56.25rem;
 }
 
-@theme {
+@theme static {
 	--container-card-compact: 17.1875rem;
 }
 
 /* Stacking order; the hero band sits under the header so the chrome can overlap the image */
-@theme {
+@theme static {
 	--z-index-hero-scrim: 11;
 	--z-index-hero-header: 12;
 	--z-index-header: 40;
@@ -18,14 +18,18 @@
 	--z-index-skip-link: 60;
 }
 
-@theme {
-	--font-display: var(--font-fira-sans, system-ui, sans-serif);
-	--font-body: var(--font-archivo, system-ui, sans-serif);
+@theme static {
+	--shadow-popover: 0 4px 12px rgb(0 0 0 / 30%);
+}
+
+@theme static {
+	--font-display: var(--font-fira-sans);
+	--font-body: var(--font-archivo);
 	--font-mono: ui-monospace, 'SF Mono', menlo, consolas, monospace;
 }
 
 /* Tailwind's size scale, unchanged; leading tightens 0.05 per step because the stock values are body copy */
-@theme {
+@theme static {
 	--text-lg--line-height: 1.3;
 	--text-xl--line-height: 1.25;
 	--text-2xl--line-height: 1.2;
@@ -33,7 +37,6 @@
 	--text-4xl--line-height: 1.1;
 }
 
-/* Shiki writes token colours as inline `var()`, which Tailwind never scans */
 @theme static {
 	/* 500 is the content well, 700 the header band, 800 the page and inset panels, 900 the footer band */
 	--color-surface-50: oklch(79.6% 0.0099 237deg);

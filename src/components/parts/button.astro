@@ -3,7 +3,6 @@ import type { HTMLTag, Polymorphic } from 'astro/types';
 
 import type { IconId } from '#lib/utils/icon-types.ts';
 
-// Literal rather than interpolated, so the class family stays greppable
 const variantClasses = {
 	highlight: 'button-standard button-highlight',
 	small: 'button-small',
@@ -30,7 +29,7 @@ if (Tag === 'button') buttonType = type === 'submit' || type === 'reset' ? type 
 ---
 
 <Tag
-	class:list={['button-x', 'prose-escape', variantClasses[variant], className]}
+	class:list={['button-base', 'prose-escape', variantClasses[variant], className]}
 	type={buttonType}
 	{...props}
 >

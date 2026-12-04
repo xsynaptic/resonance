@@ -57,10 +57,13 @@
 .selection-header {
 	display: flex;
 	margin: 0;
+	font-family: var(--font-display);
 	font-size: 15px;
 	font-weight: var(--font-weight-bold);
+	font-feature-settings: 'lnum';
 	line-height: 2;
 	color: var(--color-ink-200);
+	text-wrap: balance;
 }
 
 .selection-rank {
@@ -101,7 +104,7 @@
 	color: var(--color-ink-600);
 }
 
-@media (width >= 40rem) {
+@variant sm {
 	.selection-prose {
 		margin-bottom: 45px;
 	}
@@ -113,13 +116,13 @@
 	}
 }
 
-@media (width >= 64rem) {
+@variant lg {
 	.selection-thumb {
 		margin-inline-start: 20px;
 	}
 }
 
-@media (width >= 80rem) {
+@variant xl {
 	.selection-rank {
 		margin-inline-start: -37.5px;
 	}

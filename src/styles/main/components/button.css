@@ -1,4 +1,4 @@
-.button-x {
+.button-base {
 	--button-sheen: color-mix(in srgb, var(--color-surface-300) 50%, transparent);
 
 	display: inline-flex;
@@ -15,7 +15,7 @@
 		background-color 150ms var(--default-transition-timing-function);
 }
 
-.button-x:focus-visible {
+.button-base:focus-visible {
 	--button-sheen: var(
 		--button-sheen-hover,
 		color-mix(in srgb, var(--color-surface-200) 50%, transparent)
@@ -26,8 +26,8 @@
 }
 
 @media (hover: hover) {
-	/* fallow-ignore-next-line code-duplication */
-	.button-x:hover:not(:disabled) {
+	/* fallow-ignore-next-line code-duplication -- the focus-visible twin, which has to sit outside this query */
+	.button-base:hover:not(:disabled) {
 		--button-sheen: var(
 			--button-sheen-hover,
 			color-mix(in srgb, var(--color-surface-200) 50%, transparent)
@@ -38,7 +38,7 @@
 	}
 }
 
-.button-x:disabled {
+.button-base:disabled {
 	cursor: default;
 	opacity: 0.6;
 }
@@ -68,12 +68,12 @@
 	transition: color 150ms var(--default-transition-timing-function);
 }
 
-.button-x:focus-visible .button-icon {
+.button-base:focus-visible .button-icon {
 	color: var(--button-ink, var(--color-highlight-300));
 }
 
 @media (hover: hover) {
-	.button-x:hover:not(:disabled) .button-icon {
+	.button-base:hover:not(:disabled) .button-icon {
 		color: var(--button-ink, var(--color-highlight-300));
 	}
 }
@@ -86,11 +86,6 @@
 	--button-ink: var(--color-surface-950);
 	--button-sheen: color-mix(in srgb, var(--color-highlight-300) 50%, transparent);
 	--button-sheen-hover: color-mix(in srgb, var(--color-highlight-200) 50%, transparent);
-}
-
-/* `display` here would otherwise beat the UA sheet's [hidden] rule */
-.button-x[hidden] {
-	display: none;
 }
 
 /* A primary action with secondary ones attached; dimmer ink is what makes the attached half read as subsidiary */

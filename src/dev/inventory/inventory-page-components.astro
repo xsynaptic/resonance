@@ -129,7 +129,7 @@ const inlineSelection: SelectionValue = {
 	<Section title="Content blocks">
 		<Specimen name="Img" note="Below 40rem a float stacks." source="src/components/mdx/img.astro">
 			<Variant label="align='right' size='small'">
-				<div class="prose-x content-measure">
+				<div class="prose-root content-measure">
 					{imagePaths[0] ? <Img align="right" size="small" src={imagePaths[0]} /> : undefined}
 					<Quotation author="Erik Davis" title="Hedonic Tantra" year="2004">
 						Whether or not Goa is the core source of rave spirituality, the freak colony has grown
@@ -149,7 +149,7 @@ const inlineSelection: SelectionValue = {
 				</div>
 			</Variant>
 			<Variant label="align='left' size='medium', captioned">
-				<div class="prose-x content-measure">
+				<div class="prose-root content-measure">
 					{imagePaths[1] ? (
 						<Img align="left" size="medium" src={imagePaths[1]}>
 							A caption wraps to the width of the image it sits under.
@@ -175,7 +175,7 @@ const inlineSelection: SelectionValue = {
 				</div>
 			</Variant>
 			<Variant label="no align, captioned">
-				<div class="prose-x">
+				<div class="prose-root">
 					{heroPath ? (
 						<Img src={heroPath}>A caption, written as the tag's children.</Img>
 					) : undefined}
@@ -187,7 +187,7 @@ const inlineSelection: SelectionValue = {
 			note="Columns follow the image count: 4, then 3, then 2."
 			source="src/components/mdx/img-group.astro"
 		>
-			<div class="prose-x">
+			<div class="prose-root">
 				<ImgGroup imageCount={imagePaths.length}>
 					{imagePaths.map((path) => (
 						<Img src={path} />
@@ -201,7 +201,7 @@ const inlineSelection: SelectionValue = {
 			source="src/components/mdx/quotation.astro"
 		>
 			<Variant label="author, title, year, url">
-				<div class="prose-x">
+				<div class="prose-root">
 					<Quotation
 						author="Erik Davis"
 						title="Hedonic Tantra"
@@ -214,7 +214,7 @@ const inlineSelection: SelectionValue = {
 				</div>
 			</Variant>
 			<Variant label="author alone">
-				<div class="prose-x">
+				<div class="prose-root">
 					<Quotation author="Goa Gil">
 						We're delving to the same place and trying to bring the same thing forth.
 					</Quotation>
@@ -227,34 +227,34 @@ const inlineSelection: SelectionValue = {
 			source="src/components/mdx/track-list.astro"
 		>
 			<Variant label="from a Mix">
-				<div class="prose-x">
+				<div class="prose-root">
 					<TrackList tracks={mix?.tracks.slice(0, 6)} />
 				</div>
 			</Variant>
 			<Variant label="grouped, hand-built">
-				<div class="prose-x">
+				<div class="prose-root">
 					<TrackList tracks={groupedTracks} />
 				</div>
 			</Variant>
 		</Specimen>
 		<Specimen name="Selections" source="src/components/mdx/selections.astro">
 			<Variant label="order='unordered' (default)">
-				<div class="prose-x">
+				<div class="prose-root">
 					<Selections items={unorderedSelections} />
 				</div>
 			</Variant>
 			<Variant label="order='ordered'">
-				<div class="prose-x">
+				<div class="prose-root">
 					<Selections items={orderedSelections} order="ordered" />
 				</div>
 			</Variant>
 			<Variant label="order='countdown'">
-				<div class="prose-x">
+				<div class="prose-root">
 					<Selections items={countdownSelections} order="countdown" />
 				</div>
 			</Variant>
 			<Variant label="every field inline, no entryId">
-				<div class="prose-x">
+				<div class="prose-root">
 					<Selections items={[inlineSelection]} />
 				</div>
 			</Variant>

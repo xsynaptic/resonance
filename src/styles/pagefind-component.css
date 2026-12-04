@@ -1,85 +1,77 @@
 /* Does not import Tailwind; relies on variables from the global context */
-@import '@pagefind/component-ui/css/pagefind-component-ui.css';
+@layer astro.images, theme, base, vendor, prose, components, utilities;
 
-:root {
-	--pf-text: var(--color-ink-300);
-	--pf-text-secondary: var(--color-ink-500);
-	--pf-text-muted: var(--color-ink-600);
-	--pf-background: var(--color-surface-700);
-	--pf-border: var(--color-surface-500);
-	--pf-border-focus: var(--color-surface-300);
-	--pf-skeleton: var(--color-surface-600);
-	--pf-skeleton-shine: var(--color-surface-700);
-	--pf-hover: var(--color-surface-600);
-	--pf-mark: var(--color-highlight-300);
-	--pf-scroll-shadow: rgb(0 0 0 / 20%);
-	--pf-outline-focus: var(--color-highlight-500);
-	--pf-font: var(--font-body);
-	--pf-input-height: 36px;
-	--pf-border-radius: var(--radius-sm);
-}
+@import '@pagefind/component-ui/css/pagefind-component-ui.css' layer(vendor);
 
-[data-pagefind-announcer] {
-	position: fixed;
-}
-
-/* The frame is 64x48 and keeps its size with no image, so the maze stands in behind whatever loads */
-.pf-result-image {
-	position: relative;
-	isolation: isolate;
-}
-
-.pf-result-image::before {
-	position: absolute;
-	inset: 0;
-	z-index: -1;
-	content: '';
-	background-color: var(--color-surface-300);
-	border-radius: inherit;
-	opacity: 0.35;
-	mask: url('/patterns/maze.svg') 0 0 / 40px 40px repeat;
-}
-
-/* Pagefind 1.5.0: `all: initial` on custom elements breaks font inheritance for child buttons */
-pagefind-modal button,
-pagefind-searchbox button {
-	font-family: var(--pf-font) !important;
-}
-
-dialog.pf-modal::backdrop {
-	backdrop-filter: blur(4px);
-}
-
-.pf-result-image img {
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
-}
-
-.pf-result-link {
-	--pf-text: var(--color-highlight-400);
-
-	&:focus {
-		--pf-text: var(--color-highlight-300);
+@layer components {
+	/* Pagefind's dark theme, set on <html>, fills whatever stays unmapped here: shadows and the modal backdrop */
+	:root {
+		--pf-text: var(--color-ink-300);
+		--pf-text-secondary: var(--color-ink-500);
+		--pf-text-muted: var(--color-ink-600);
+		--pf-background: var(--color-surface-700);
+		--pf-border: var(--color-surface-500);
+		--pf-border-focus: var(--color-surface-300);
+		--pf-skeleton: var(--color-surface-600);
+		--pf-skeleton-shine: var(--color-surface-700);
+		--pf-hover: var(--color-surface-600);
+		--pf-mark: var(--color-highlight-300);
+		--pf-scroll-shadow: rgb(0 0 0 / 20%);
+		--pf-outline-focus: var(--color-highlight-500);
+		--pf-error-bg: var(--color-flair-950);
+		--pf-error-border: var(--color-flair-800);
+		--pf-error-text: var(--color-flair-400);
+		--pf-error-text-secondary: var(--color-flair-500);
+		--pf-font: var(--font-body);
+		--pf-input-height: 36px;
+		--pf-border-radius: var(--radius-sm);
 	}
 
-	@media (hover: hover) {
-		&:hover {
+	[data-pagefind-announcer] {
+		position: fixed;
+	}
+
+	/* Pagefind 1.5.0: `all: initial` on custom elements breaks font inheritance for child buttons */
+	pagefind-modal button,
+	pagefind-searchbox button {
+		font-family: var(--pf-font);
+	}
+
+	dialog.pf-modal::backdrop {
+		backdrop-filter: blur(4px);
+	}
+
+	.pf-result-image img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.pf-result-link {
+		--pf-text: var(--color-highlight-400);
+
+		&:focus {
 			--pf-text: var(--color-highlight-300);
 		}
-	}
-}
 
-.pf-heading-link {
-	--pf-text: var(--color-ink-500);
-
-	&:focus {
-		--pf-text: var(--color-ink-400);
+		@media (hover: hover) {
+			&:hover {
+				--pf-text: var(--color-highlight-300);
+			}
+		}
 	}
 
-	@media (hover: hover) {
-		&:hover {
+	.pf-heading-link {
+		--pf-text: var(--color-ink-500);
+
+		&:focus {
 			--pf-text: var(--color-ink-400);
+		}
+
+		@media (hover: hover) {
+			&:hover {
+				--pf-text: var(--color-ink-400);
+			}
 		}
 	}
 }

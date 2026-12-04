@@ -1,19 +1,19 @@
-/* A component rule beats prose whatever the import order */
-@layer astro.images, theme, base, prose, components, utilities;
+@layer astro.images, theme, base, vendor, prose, components, utilities;
 
 @import 'tailwindcss' source(none);
 
 @source './main/**/*.css';
+@source './pagefind-component.css';
 @source '../components/**/*.astro';
 @source '../components/search/search-result-template.ts';
 @source '../layouts/**/*.astro';
 @source '../pages/**/*.astro';
-
-/* Safelist utilities applied to HTML we don't author directly */
 @source inline('sr-only');
 
 @import './main/parts/theme.css';
 @import './main/parts/utilities.css';
+
+/* Custom properties only, so leaving it unlayered outranks nothing */
 @import './main/parts/root.css';
 @import './main/parts/base.css' layer(base);
 @import './main/components/anchor.css' layer(components);
@@ -30,13 +30,14 @@
 @import './main/components/navigation.css' layer(components);
 @import './main/components/not-found.css' layer(components);
 @import './main/components/pagination.css' layer(components);
+@import './main/components/playlist-card.css' layer(components);
 @import './main/components/progress-loading.css' layer(components);
 @import './main/components/prose.css' layer(prose);
 @import './main/components/quotation.css' layer(components);
-@import './main/components/search.css' layer(components);
 @import './main/components/skip-link.css' layer(components);
 @import './main/components/title-block.css' layer(components);
 @import './main/components/top-button.css' layer(components);
 @import './main/components/selections.css' layer(components);
 @import './main/components/track-list.css' layer(components);
 @import './main/components/player.css' layer(components);
+@import '@xsynaptic/astro-pagefind/search-toggle.css' layer(components.search);

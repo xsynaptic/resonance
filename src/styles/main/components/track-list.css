@@ -1,3 +1,4 @@
+/* The px rhythm below is production's, read off the live theme */
 .track-list {
 	@apply content-bleed;
 
@@ -65,7 +66,7 @@
 	margin-inline-start: calc(var(--spacing) * 2);
 }
 
-@media (width < 40rem) {
+@variant max-sm {
 	.track-item {
 		padding-block: 5px 8px;
 		line-height: 20px;
@@ -76,7 +77,7 @@
 	}
 }
 
-@media (width >= 40rem) {
+@variant sm {
 	.track-item {
 		display: grid;
 		grid-template-areas:
@@ -135,7 +136,6 @@
 	line-height: 25px;
 }
 
-/* The row the playhead is in, marked by the player island */
 .track-item[data-pzm-cue-current] {
 	background-image: linear-gradient(to right, var(--pzm-playhead) 3px, transparent 3px);
 	background-repeat: no-repeat;

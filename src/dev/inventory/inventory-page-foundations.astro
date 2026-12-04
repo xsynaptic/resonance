@@ -59,7 +59,9 @@ const fontFamilies = [
 		>
 			<div class="space-y-3">
 				<h1 class="title-main">title-main, a Detail Page or List Page title</h1>
-				<h2 class="title-main">title-main on h2, an excerpt or hero title, a step down</h2>
+				<h2 class="title-main">
+					title-main on h2, an excerpt title, the same size as a page title
+				</h2>
 				<h2 class="heading-section">heading-section, a band on Home or Related</h2>
 				<h2 class="heading-sub">heading-sub, a Tracklist</h2>
 				<h2 class="heading-label">heading-label, a footer band</h2>
@@ -71,7 +73,7 @@ const fontFamilies = [
 			source="src/styles/main/parts/base.css"
 		>
 			<div class="space-y-2">
-				<div class="prose-x">
+				<div class="prose-root">
 					<p>
 						Prose claims a link with <a href="/mixes/">an underline and a lift to ink-200</a>.
 					</p>
@@ -120,8 +122,8 @@ const fontFamilies = [
 		</Specimen>
 	</Section>
 	<Section title="Prose">
-		<Specimen name=".prose-x" source="src/styles/main/components/prose.css">
-			<div class="prose-x">
+		<Specimen name=".prose-root" source="src/styles/main/components/prose.css">
+			<div class="prose-root">
 				<ProseSample />
 			</div>
 		</Specimen>

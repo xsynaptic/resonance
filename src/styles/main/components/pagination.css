@@ -1,6 +1,17 @@
 /* Chromium can style <select>, most other browsers can't, so this is progressive enhancement */
 .pagination-control {
 	appearance: none;
+	border-color: var(--color-surface-700);
+}
+
+.pagination-control:focus-visible {
+	border-color: var(--color-surface-400);
+}
+
+@media (hover: hover) {
+	.pagination-control:hover {
+		border-color: var(--color-surface-400);
+	}
 }
 
 .pagination-arrow {
@@ -11,6 +22,8 @@
 /* In flow so its box stays reserved; revealing it shifts nothing */
 .pagination-button {
 	visibility: hidden;
+	color: var(--color-highlight-500);
+	border-color: var(--color-surface-700);
 	opacity: 0;
 	transition:
 		opacity 120ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -22,6 +35,20 @@
 	&[data-visible] {
 		visibility: visible;
 		opacity: 1;
+	}
+}
+
+.pagination-button:focus-visible {
+	color: var(--color-highlight-400);
+	background-color: var(--color-highlight-950);
+	border-color: var(--color-highlight-700);
+}
+
+@media (hover: hover) {
+	.pagination-button:hover {
+		color: var(--color-highlight-400);
+		background-color: var(--color-highlight-950);
+		border-color: var(--color-highlight-700);
 	}
 }
 
@@ -70,9 +97,9 @@
 		background-color: var(--color-surface-600);
 		border: 1px solid var(--color-surface-700);
 		border-radius: var(--radius-sm);
-		box-shadow: 0 4px 12px rgb(0 0 0 / 30%);
+		box-shadow: var(--shadow-popover);
 
-		@media (width >= 48rem) {
+		@variant md {
 			max-height: 300px;
 		}
 	}

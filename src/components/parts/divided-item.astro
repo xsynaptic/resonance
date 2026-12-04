@@ -18,14 +18,27 @@ const {
 	dividerWeight,
 	...props
 } = Astro.props;
+
+const contentClasses = {
+	chevron: 'divided-chevron',
+	dot: undefined,
+	slash: 'divided-slash',
+} as const satisfies Record<DividerContent, string | undefined>;
+
+const colorClasses = {
+	default: undefined,
+	muted: 'divided-muted',
+} as const satisfies Record<DividerColor, string | undefined>;
+
+const weightClasses = { thin: 'divided-thin' } as const satisfies Record<DividerWeight, string>;
 ---
 
 <Tag
 	class:list={[
 		'divided-item',
-		dividerContent === 'dot' ? undefined : `divided-${dividerContent}`,
-		dividerColor === 'default' ? undefined : `divided-${dividerColor}`,
-		dividerWeight ? `divided-${dividerWeight}` : undefined,
+		contentClasses[dividerContent],
+		colorClasses[dividerColor],
+		dividerWeight ? weightClasses[dividerWeight] : undefined,
 		className,
 	]}
 	{...props}

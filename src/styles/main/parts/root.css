@@ -14,13 +14,14 @@
 	--content-safe-inline: max(env(safe-area-inset-left), env(safe-area-inset-right));
 }
 
+/* Off the breakpoint scale; the `sizes` string in img.astro mirrors these gutter steps */
 @media (width >= 30rem) {
 	:root {
 		--content-gutter-step: calc(var(--spacing) * 6);
 	}
 }
 
-@media (width >= 40rem) {
+@variant sm {
 	:root {
 		--content-gutter-step: calc(var(--spacing) * 10);
 	}

@@ -6,7 +6,7 @@
 }
 
 /* The radius arrives with the gutter; below this the frame is bled to the viewport edge */
-@media (width >= 40rem) {
+@variant sm {
 	.embed-frame {
 		border-radius: var(--radius-md);
 	}

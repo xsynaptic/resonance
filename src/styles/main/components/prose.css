@@ -191,11 +191,11 @@
 	margin-block: var(--prose-gap);
 }
 
-/* Must stay last: these tie with the element rules at (0,1,0) and win only by source order */
-.prose-x > :where(:first-child) {
+/* Unwrapped, so they outrank the element rules wherever they sit */
+.prose-x > :first-child {
 	margin-top: 0;
 }
 
-.prose-x > :where(:last-child) {
+.prose-x > :last-child {
 	margin-bottom: 0;
 }

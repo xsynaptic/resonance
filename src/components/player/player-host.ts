@@ -2,6 +2,8 @@ import type { PlayerStoreApi, PlayerUrls } from '@xsynaptic/plazmoid-core';
 import type { PlayerLabels } from '@xsynaptic/plazmoid-player';
 import type { AstroPlayerConfig } from '@xsynaptic/plazmoid-player/astro';
 
+import { defaultIcons } from '@xsynaptic/plazmoid-player/icons';
+
 import type { MixQueueItem } from '#lib/collections/mixes/mixes-queue.ts';
 
 interface PlayerBarConfig {
@@ -47,7 +49,7 @@ export function configurePlayer(_host: Element, data: unknown): AstroPlayerConfi
 				},
 			};
 		},
-		player: { isScopeEnabled: true, labels },
+		player: { icons: defaultIcons, isScopeEnabled: true, labels },
 		seekSeconds,
 		stylesheetUrl,
 		urls: (store) => {

@@ -35,9 +35,9 @@
 	"dependencies": {
 		"@xsynaptic/astro-comments": "^0.6.0",
 		"@xsynaptic/plazmoid-core": "^0.7.1",
-		"@xsynaptic/plazmoid-player": "^0.6.0",
+		"@xsynaptic/plazmoid-player": "^0.8.0",
 		"@xsynaptic/plazmoid-stats": "^0.2.0",
-		"@xsynaptic/sonic-ui": "^0.33.0",
+		"@xsynaptic/sonic-ui": "^0.34.0",
 		"astro": "^7.4.14",
 		"p-memoize": "^9.0.0",
 		"yaml": "^2.9.1"

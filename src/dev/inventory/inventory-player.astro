@@ -172,6 +172,7 @@ const specimenData = JSON.stringify({ items, labels, seekSeconds }).replaceAll(
 
 	import { createMemoryStorage, createPlayerStore } from '@xsynaptic/plazmoid-core';
 	import { createViewStore } from '@xsynaptic/plazmoid-player';
+	import { defaultIcons } from '@xsynaptic/plazmoid-player/icons';
 
 	import type { MixQueueItem } from '#lib/collections/mixes/mixes-queue.ts';
 
@@ -243,6 +244,7 @@ const specimenData = JSON.stringify({ items, labels, seekSeconds }).replaceAll(
 			const view = createViewStore({ storage: createMemoryStorage() });
 			const urls = specimenUrls(items, queue);
 
+			root.icons = defaultIcons;
 			root.isOverlayEnabled = root.dataset.inventoryOverlay !== 'off';
 			root.isScopeEnabled = true;
 			root.labels = labels;

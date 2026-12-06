@@ -11,8 +11,9 @@ import { handleComment } from '#worker/comments.ts';
 type Binding = Array<null | number | string>;
 
 // A `URL` here would be the Workers one, which Node's `readFileSync` does not accept
-const migrations = ['0001-comments.sql', '0002-thread-key.sql'].map((file) =>
-	readFileSync(path.join(import.meta.dirname, '../migrations/comments', file), 'utf8'),
+const migration = readFileSync(
+	path.join(import.meta.dirname, '../migrations/comments/0001-comments.sql'),
+	'utf8',
 );
 
 const schema = readFileSync(
@@ -20,8 +21,8 @@ const schema = readFileSync(
 	'utf8',
 );
 
-const legacyRow = `INSERT INTO comments (id, collection, entry_id, parent_id, author, gravatar_hash, body, status, source, created_at, wp_post_id)
-VALUES (?, ?, ?, ?, 'Reader', 'a-hash', 'An old comment.', ?, 'wordpress', 1577836800, 42)`;
+const legacyRow = `INSERT INTO comments (id, thread, parent_id, author, email_hash, body, status, source, created_at)
+VALUES (?, ?, ?, 'Reader', 'a-hash', 'An old comment.', ?, 'wordpress', '2020-01-01T00:00:00.000Z')`;
 
 let database: DatabaseSync;
 
@@ -35,13 +36,9 @@ afterEach(() => {
 });
 
 function migrate(legacyRows: Array<Binding> = []): void {
-	const [initial = '', threadKey = ''] = migrations;
-
-	database.exec(initial);
+	database.exec(migration);
 
 	for (const row of legacyRows) database.prepare(legacyRow).run(...row);
-
-	database.exec(threadKey);
 }
 
 function createBinding() {
@@ -107,81 +104,17 @@ function stubSiteverify(isVerified: boolean, hostname = 'djbasilisk.com') {
 		.mockImplementation(() => Promise.resolve(Response.json({ hostname, success: isVerified })));
 }
 
-describe('the thread key migration', () => {
-	test('keys every row by its collection and entry, and keeps everything else', () => {
-		migrate([
-			['wp-1', 'mixes', 'voyager', null, 'approved'],
-			['wp-2', 'posts', 'a-post', 'wp-1', 'pending'],
-		]);
+test("builds the installed package's table and indexes, so a package bump that changes them fails here", () => {
+	migrate();
 
-		expect(database.prepare('SELECT * FROM comments ORDER BY id').all()).toEqual([
-			{
-				author: 'Reader',
-				author_email: null,
-				author_url: null,
-				body: 'An old comment.',
-				created_at: 1_577_836_800,
-				email_hash: 'a-hash',
-				id: 'wp-1',
-				ip_hash: null,
-				is_owner: 0,
-				parent_id: null,
-				source: 'wordpress',
-				status: 'approved',
-				thread: 'mixes/voyager',
-			},
-			{
-				author: 'Reader',
-				author_email: null,
-				author_url: null,
-				body: 'An old comment.',
-				created_at: 1_577_836_800,
-				email_hash: 'a-hash',
-				id: 'wp-2',
-				ip_hash: null,
-				is_owner: 0,
-				parent_id: 'wp-1',
-				source: 'wordpress',
-				status: 'pending',
-				thread: 'posts/a-post',
-			},
-		]);
-	});
+	const fresh = new DatabaseSync(':memory:');
+	const tableSql = `SELECT type, name, sql FROM sqlite_master WHERE tbl_name = 'comments' ORDER BY name`;
 
-	test("marks only Basilisk's comments as the Owner's", () => {
-		migrate([
-			['wp-134', 'posts', 'a-post', null, 'approved'],
-			['wp-135', 'posts', 'a-post', null, 'approved'],
-		]);
+	fresh.exec(schema);
 
-		expect(database.prepare('SELECT id, is_owner FROM comments ORDER BY id').all()).toEqual([
-			{ id: 'wp-134', is_owner: 1 },
-			{ id: 'wp-135', is_owner: 0 },
-		]);
-	});
+	expect(database.prepare(tableSql).all()).toEqual(fresh.prepare(tableSql).all());
 
-	test('refuses a status outside the four', () => {
-		migrate();
-
-		expect(() => {
-			database.exec(
-				`INSERT INTO comments (id, thread, author, body, status, created_at) VALUES ('x', 'posts/a-post', 'Reader', 'A comment.', 'deleted', 0)`,
-			);
-		}).toThrow('CHECK constraint failed');
-	});
-
-	test('builds the table and indexes of the package schema, and nothing on the old columns', () => {
-		migrate();
-
-		const fresh = new DatabaseSync(':memory:');
-		const tableSql = `SELECT type, name, sql FROM sqlite_master WHERE tbl_name = 'comments' ORDER BY name`;
-
-		fresh.exec(schema);
-
-		expect(database.prepare(tableSql).all()).toEqual(fresh.prepare(tableSql).all());
-
-		fresh.close();
-	});
+	fresh.close();
 });
 
 describe('handleComment', () => {
@@ -213,7 +146,7 @@ describe('handleComment', () => {
 
 	test('accepts a reply to a comment written before the rename', async () => {
 		stubSiteverify(true);
-		migrate([['wp-1', 'mixes', 'old-slug', null, 'approved']]);
+		migrate([['wp-1', 'mixes/old-slug', null, 'approved']]);
 
 		const response = await handleComment(
 			makeRequest({ parentId: 'wp-1', thread: 'mixes/voyager' }),
@@ -228,7 +161,7 @@ describe('handleComment', () => {
 
 	test('stores an accepted reply under its thread with the salted IP hash', async () => {
 		stubSiteverify(true);
-		migrate([['wp-1', 'mixes', 'voyager', null, 'approved']]);
+		migrate([['wp-1', 'mixes/voyager', null, 'approved']]);
 
 		const response = await handleComment(
 			makeRequest({ parentId: 'wp-1', thread: 'mixes/voyager' }),

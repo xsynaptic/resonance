@@ -23,11 +23,11 @@ type Report = z.infer<typeof reportSchema>;
 // insert and would cap every listen there
 const upsertListen = `
 INSERT INTO listens (id, mix_id, day, started_at, updated_at, heard_seconds, visitor)
-SELECT ?1, ?2, ?3, ?4 - MIN(?5, 360), ?4, MIN(?5, 360), ?6
+SELECT ?1, ?2, ?3, ?8, ?4, MIN(?5, 360), ?6
 WHERE (?5 >= ?7 AND (SELECT COUNT(*) FROM listens WHERE visitor = ?6 AND day = ?3) < 100)
    OR EXISTS (SELECT 1 FROM listens WHERE id = ?1)
 ON CONFLICT (id) DO UPDATE SET
-  heard_seconds = MAX(heard_seconds, MIN(?5, excluded.updated_at - started_at + 60)),
+  heard_seconds = MAX(heard_seconds, MIN(?5, unixepoch(excluded.updated_at) - unixepoch(started_at) + 60)),
   updated_at    = excluded.updated_at
 WHERE listens.mix_id = excluded.mix_id`;
 
@@ -50,8 +50,9 @@ export async function handleListenReport(request: Request, env: Env): Promise<Re
 
 	if (!remoteIp) return noContent();
 
-	const now = Math.floor(Date.now() / 1000);
-	const day = new Date(now * 1000).toISOString().slice(0, 10);
+	const now = new Date();
+	const day = now.toISOString().slice(0, 10);
+	const startedAt = new Date(now.getTime() - Math.min(report.heardSeconds, 360) * 1000);
 	// The day is mixed in so a visitor's digest changes daily; only the daily cap reads it
 	const visitor = await sha256(
 		`${env.IP_SALT}${day}${remoteIp}${request.headers.get('user-agent') ?? ''}`,
@@ -62,10 +63,11 @@ export async function handleListenReport(request: Request, env: Env): Promise<Re
 			report.listenId,
 			report.trackId,
 			day,
-			now,
+			now.toISOString(),
 			report.heardSeconds,
 			visitor,
 			openingSeconds(report.durationSeconds),
+			startedAt.toISOString(),
 		)
 		.run();
 

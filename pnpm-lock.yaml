@@ -186,8 +186,8 @@ importers:
   .:
     dependencies:
       '@xsynaptic/astro-comments':
-        specifier: ^0.6.0
-        version: 0.6.0(wrangler@4.170.0(@types/node@24.19.4)(vitest@5.1.2(@types/node@24.19.4)(happy-dom@21.0.4)(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))))
+        specifier: ^0.7.0
+        version: 0.7.0(wrangler@4.170.0(@types/node@24.19.4)(vitest@5.1.2(@types/node@24.19.4)(happy-dom@21.0.4)(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))))
       '@xsynaptic/plazmoid-core':
         specifier: ^0.7.1
         version: 0.7.1(@types/react@19.3.3)(react@19.3.1)(vitest@5.1.2(@types/node@24.19.4)(happy-dom@21.0.4)(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)))
@@ -385,8 +385,8 @@ importers:
         specifier: ^19.3.3
         version: 19.3.3
       '@xsynaptic/astro-comments':
-        specifier: ^0.6.0
-        version: 0.6.0(wrangler@4.170.0(@types/node@24.19.4)(vitest@5.1.2(@types/node@24.19.4)(happy-dom@21.0.4)(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))))
+        specifier: ^0.7.0
+        version: 0.7.0(wrangler@4.170.0(@types/node@24.19.4)(vitest@5.1.2(@types/node@24.19.4)(happy-dom@21.0.4)(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))))
       '@xsynaptic/astro-image-pipeline':
         specifier: ^0.17.0
         version: 0.17.0(astro@7.4.14(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))(sharp@0.35.6(@types/node@24.19.4))
@@ -2784,8 +2784,8 @@ packages:
     peerDependencies:
       astro: ^6.0.0 || ^7.0.0
 
-  '@xsynaptic/astro-comments@0.6.0':
-    resolution: {integrity: sha512-FLAP6IdE9RtSuJK5xCSHTuRqojnIspEWpD1pLUIVka51dRpo4geBnnHrNlJjzsFvF6Rl870tlgC4D1vOQp1K5Q==}
+  '@xsynaptic/astro-comments@0.7.0':
+    resolution: {integrity: sha512-1JCLhesZ4JJ59Ewu0mv8QlnxfJaN5t8/Um/wAw1qC9awG6jnzDzmp8QRHdayZRgvszfQISi1aJQU48C4pVk1Yw==}
     engines: {node: '>=24.0.0'}
     hasBin: true
     peerDependencies:
@@ -8508,7 +8508,7 @@ snapshots:
       astro: 7.4.14(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
       zod: 4.6.7
 
-  '@xsynaptic/astro-comments@0.6.0(wrangler@4.170.0(@types/node@24.19.4)(vitest@5.1.2(@types/node@24.19.4)(happy-dom@21.0.4)(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))))':
+  '@xsynaptic/astro-comments@0.7.0(wrangler@4.170.0(@types/node@24.19.4)(vitest@5.1.2(@types/node@24.19.4)(happy-dom@21.0.4)(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))))':
     dependencies:
       htmlparser2: 12.0.0
       markdown-it: 15.0.3

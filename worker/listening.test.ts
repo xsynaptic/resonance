@@ -11,8 +11,8 @@ interface ListenRow {
 	heard_seconds: number;
 	id: string;
 	mix_id: string;
-	started_at: number;
-	updated_at: number;
+	started_at: string;
+	updated_at: string;
 	visitor: string;
 }
 
@@ -117,8 +117,8 @@ describe('handleListenReport', () => {
 		expect(response.status).toBe(204);
 		expect(row?.mix_id).toBe('voyager');
 		expect(row?.heard_seconds).toBe(300);
-		expect(row?.started_at).toBe(nowSeconds() - 300);
-		expect(row?.updated_at).toBe(nowSeconds());
+		expect(row?.started_at).toBe(new Date(Date.now() - 300_000).toISOString());
+		expect(row?.updated_at).toBe(new Date().toISOString());
 		expect(row?.day).toBe('2026-09-16');
 	});
 

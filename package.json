@@ -33,7 +33,7 @@
 		"#*": "./src/*"
 	},
 	"dependencies": {
-		"@xsynaptic/astro-comments": "^0.6.0",
+		"@xsynaptic/astro-comments": "^0.7.0",
 		"@xsynaptic/plazmoid-core": "^0.7.1",
 		"@xsynaptic/plazmoid-player": "^0.10.0",
 		"@xsynaptic/plazmoid-stats": "^0.2.0",

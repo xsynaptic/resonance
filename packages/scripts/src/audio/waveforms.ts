@@ -1,4 +1,4 @@
-import { headerBytes, pairsPerRecord, recordBytes } from '@xsynaptic/plazmoid-wavedata';
+import { wavedataByteLength } from '@xsynaptic/plazmoid-wavedata';
 import { writeSourceWavedata } from '@xsynaptic/plazmoid-wavedata/node';
 import { WavedataFactsSchema } from '@xsynaptic/shared/schemas';
 import fs from 'node:fs/promises';
@@ -134,16 +134,15 @@ async function isWaveformCurrent(job: WaveformJob, cacheDir: string): Promise<bo
 
 	if (stored?.file !== job.file) return false;
 
-	const expectedBytes =
-		headerBytes + Math.ceil(stored.facts.pairCount / pairsPerRecord) * recordBytes(true);
-
 	try {
 		const [fileStat, sourceStat] = await Promise.all([
 			fs.stat(path.join(cacheDir, job.file)),
 			fs.stat(job.source),
 		]);
 
-		return fileStat.mtimeMs >= sourceStat.mtimeMs && fileStat.size === expectedBytes;
+		return (
+			fileStat.mtimeMs >= sourceStat.mtimeMs && fileStat.size === wavedataByteLength(stored.facts)
+		);
 	} catch {
 		return false;
 	}

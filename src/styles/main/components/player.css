@@ -56,11 +56,9 @@
 	--pzm-panel-wave-peaks: var(--color-surface-500);
 	--pzm-tint-hue: spectral;
 	--pzm-tint-dynamics: energy;
-	--pzm-tint-1: var(--color-ink-500);
-	--pzm-tint-2: var(--color-ink-400);
-	--pzm-tint-3: var(--color-ink-200);
-	--pzm-tint-4: var(--color-ink-100);
-	--pzm-tint-5: var(--color-ink-50);
+	--pzm-tint-palette:
+		var(--color-ink-500), var(--color-ink-400), var(--color-ink-200), var(--color-ink-100),
+		var(--color-ink-50);
 	--pzm-tint-steps: 0;
 	--pzm-tint-sensitivity: 18;
 	--pzm-tint-smoothing: 100ms;

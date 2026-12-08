@@ -54,7 +54,7 @@ describe('getMixCueSheets', () => {
 			[
 				'PERFORMER "DJ Basilisk"',
 				'TITLE "A Mix"',
-				'DATE 2021',
+				'REM DATE 2021',
 				'FILE "A Mix.mp3" MP3',
 				'  TRACK 01 AUDIO',
 				'    PERFORMER "Lorn"',

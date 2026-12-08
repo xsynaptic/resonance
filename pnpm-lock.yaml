@@ -189,11 +189,11 @@ importers:
         specifier: ^0.7.0
         version: 0.7.0(wrangler@4.171.0(@types/node@24.19.4)(vitest@5.1.2(@types/node@24.19.4)(happy-dom@21.0.4)(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))))
       '@xsynaptic/plazmoid-core':
-        specifier: ^0.9.0
-        version: 0.9.0(@types/react@19.3.3)(react@19.3.1)(vitest@5.1.2(@types/node@24.19.4)(happy-dom@21.0.4)(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)))
+        specifier: ^0.10.0
+        version: 0.10.0(@types/react@19.3.3)(react@19.3.1)(vitest@5.1.2(@types/node@24.19.4)(happy-dom@21.0.4)(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)))
       '@xsynaptic/plazmoid-player':
-        specifier: ^0.15.0
-        version: 0.15.0(@types/react@19.3.3)(@xsynaptic/plazmoid-core@0.9.0(@types/react@19.3.3)(react@19.3.1)(vitest@5.1.2(@types/node@24.19.4)(happy-dom@21.0.4)(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))))(@xsynaptic/sonic-ui@0.36.0)(react@19.3.1)
+        specifier: ^0.16.0
+        version: 0.16.0(@types/react@19.3.3)(@xsynaptic/plazmoid-core@0.10.0(@types/react@19.3.3)(react@19.3.1)(vitest@5.1.2(@types/node@24.19.4)(happy-dom@21.0.4)(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))))(@xsynaptic/sonic-ui@0.36.0)(react@19.3.1)
       '@xsynaptic/plazmoid-stats':
         specifier: ^0.2.0
         version: 0.2.0
@@ -2845,8 +2845,8 @@ packages:
     engines: {node: '>=24'}
     hasBin: true
 
-  '@xsynaptic/plazmoid-core@0.9.0':
-    resolution: {integrity: sha512-i50qX/6Nz+0sSV2nn1c1a25qlUX1V93MV2MdSv0umc6NnjbmhMU17uJLokiwwv7kPy1f+4lZn3WncFNWWmfxsg==}
+  '@xsynaptic/plazmoid-core@0.10.0':
+    resolution: {integrity: sha512-K98N/sggbh/PB9lt7aLeUGxZf6e6Rnb4GQ+axNhnIRdp1fvtx+lum+wwETqoN7gx6wYvFkt73kc+psYGrvRbTg==}
     engines: {node: '>=24.0.0'}
     peerDependencies:
       vitest: ^5.1.1
@@ -2854,19 +2854,15 @@ packages:
       vitest:
         optional: true
 
-  '@xsynaptic/plazmoid-player@0.15.0':
-    resolution: {integrity: sha512-lFrrwc+EDgIuCtFf0sVaHaWiHCAgx2Sz9cNm3Fvrri1WpdIDiNWAFuiozEhq0amrv94DWqwIqE4gHtY4ZqR5uw==}
+  '@xsynaptic/plazmoid-player@0.16.0':
+    resolution: {integrity: sha512-UrQq08Nr0uc5uGSDx84sD24Um0dE6cZgJTmIiuGW48VqJY8NMi6CNrL8enqxA5Ho5FwawH29FRvykGyjMR6vdA==}
     engines: {node: '>=24.0.0'}
     peerDependencies:
-      '@xsynaptic/plazmoid-core': ^0.9.0
+      '@xsynaptic/plazmoid-core': ^0.10.0
       '@xsynaptic/sonic-ui': ^0.36.0
 
   '@xsynaptic/plazmoid-stats@0.2.0':
     resolution: {integrity: sha512-UWJlbGQg0JeWUlMF+9ngkbKVCKi+E7XSCvbUB/mtlfWtM338EQCmBNAjw7XiVYOYXpvBuMv0rEdg0lDLHsy8nw==}
-    engines: {node: '>=24.0.0'}
-
-  '@xsynaptic/plazmoid-wavedata@0.3.0':
-    resolution: {integrity: sha512-fDlj8TUup2kof8YKrYcMckxAqpn+E+E+qyTxgAb80jPsINNp1UrpKwu/rV3fZhSLeOVEloyvy5zRIfmLRDNWSg==}
     engines: {node: '>=24.0.0'}
 
   '@xsynaptic/plazmoid-wavedata@0.4.0':
@@ -8448,9 +8444,9 @@ snapshots:
       - bluebird
       - supports-color
 
-  '@xsynaptic/plazmoid-core@0.9.0(@types/react@19.3.3)(react@19.3.1)(vitest@5.1.2(@types/node@24.19.4)(happy-dom@21.0.4)(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)))':
+  '@xsynaptic/plazmoid-core@0.10.0(@types/react@19.3.3)(react@19.3.1)(vitest@5.1.2(@types/node@24.19.4)(happy-dom@21.0.4)(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)))':
     dependencies:
-      '@xsynaptic/plazmoid-wavedata': 0.3.0
+      '@xsynaptic/plazmoid-wavedata': 0.4.0
       zustand: 5.1.0(@types/react@19.3.3)(react@19.3.1)
     optionalDependencies:
       vitest: 5.1.2(@types/node@24.19.4)(happy-dom@21.0.4)(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
@@ -8460,10 +8456,10 @@ snapshots:
       - react
       - use-sync-external-store
 
-  '@xsynaptic/plazmoid-player@0.15.0(@types/react@19.3.3)(@xsynaptic/plazmoid-core@0.9.0(@types/react@19.3.3)(react@19.3.1)(vitest@5.1.2(@types/node@24.19.4)(happy-dom@21.0.4)(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))))(@xsynaptic/sonic-ui@0.36.0)(react@19.3.1)':
+  '@xsynaptic/plazmoid-player@0.16.0(@types/react@19.3.3)(@xsynaptic/plazmoid-core@0.10.0(@types/react@19.3.3)(react@19.3.1)(vitest@5.1.2(@types/node@24.19.4)(happy-dom@21.0.4)(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))))(@xsynaptic/sonic-ui@0.36.0)(react@19.3.1)':
     dependencies:
-      '@xsynaptic/plazmoid-core': 0.9.0(@types/react@19.3.3)(react@19.3.1)(vitest@5.1.2(@types/node@24.19.4)(happy-dom@21.0.4)(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)))
-      '@xsynaptic/plazmoid-wavedata': 0.3.0
+      '@xsynaptic/plazmoid-core': 0.10.0(@types/react@19.3.3)(react@19.3.1)(vitest@5.1.2(@types/node@24.19.4)(happy-dom@21.0.4)(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)))
+      '@xsynaptic/plazmoid-wavedata': 0.4.0
       '@xsynaptic/sonic-ui': 0.36.0
       zustand: 5.1.0(@types/react@19.3.3)(react@19.3.1)
     transitivePeerDependencies:
@@ -8473,8 +8469,6 @@ snapshots:
       - use-sync-external-store
 
   '@xsynaptic/plazmoid-stats@0.2.0': {}
-
-  '@xsynaptic/plazmoid-wavedata@0.3.0': {}
 
   '@xsynaptic/plazmoid-wavedata@0.4.0': {}
 

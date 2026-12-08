@@ -27,7 +27,7 @@ export function buildCueSheet({ date, fileName, performer, title, tracks }: CueS
 	const lines = [
 		...(performer ? [`PERFORMER ${quote(performer)}`] : []),
 		...(title ? [`TITLE ${quote(title)}`] : []),
-		...(date ? [`DATE ${date}`] : []),
+		...(date ? [`REM DATE ${date}`] : []),
 		`FILE ${quote(fileName)} ${getFileFormat(fileName)}`,
 	];
 

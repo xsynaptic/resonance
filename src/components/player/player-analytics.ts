@@ -18,6 +18,16 @@ const browserVersion = describeBrowser(navigator.userAgent);
 // iOS 26 opens any Home Screen site as a web app, where WebKit's lock-screen audio bugs live
 const isStandalone = matchMedia('(display-mode: standalone)').matches;
 
+// Presses that name one track and nothing else
+const trackPressEvents = {
+	move: 'player-queue-reorder',
+	next: 'player-next',
+	pause: 'player-pause',
+	pick: 'player-pick',
+	previous: 'player-previous',
+	remove: 'player-queue-remove',
+} as const;
+
 export function trackPlayerEvent(event: PlaybackEvent | PlayerEvent): void {
 	if (isSuppressed) return;
 
@@ -48,15 +58,13 @@ export function trackControlPress(press: PlayerPress): void {
 			sendEvent('player-queue-clear', { origin: press.origin, trackCount: press.trackCount });
 			break;
 		}
-		case 'move': {
-			sendEvent('player-queue-reorder', { origin: press.origin, track: press.trackId });
-			break;
-		}
+		case 'move':
 		case 'next':
 		case 'pause':
 		case 'pick':
-		case 'previous': {
-			sendEvent(`player-${press.action}`, { origin: press.origin, track: press.trackId });
+		case 'previous':
+		case 'remove': {
+			sendEvent(trackPressEvents[press.action], { origin: press.origin, track: press.trackId });
 			break;
 		}
 		case 'open': {
@@ -96,8 +104,8 @@ export function trackControlPress(press: PlayerPress): void {
 			});
 			break;
 		}
-		case 'remove': {
-			sendEvent('player-queue-remove', { origin: press.origin, track: press.trackId });
+		case 'shuffle': {
+			sendEvent('player-queue-shuffle', { isShuffling: press.isShuffling, origin: press.origin });
 			break;
 		}
 	}

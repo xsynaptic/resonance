@@ -25,6 +25,7 @@ export interface AnalyticsEvents {
 	'player-queue-clear': { origin: 'tray'; trackCount: number };
 	'player-queue-remove': { origin: 'tray'; track: string };
 	'player-queue-reorder': { origin: 'tray'; track: string };
+	'player-queue-shuffle': { isShuffling: boolean; origin: 'tray' };
 	'player-retry-recovered': PlayerDiagnosticPayload;
 	'player-stall': PlayerDiagnosticPayload;
 	'player-tray-open': undefined;

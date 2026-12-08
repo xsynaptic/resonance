@@ -128,7 +128,7 @@ describe('buildCueSheet', () => {
 			[
 				'PERFORMER "DJ Basilisk"',
 				'TITLE "Uroboros 1"',
-				'DATE 2021',
+				'REM DATE 2021',
 				'FILE "DJ Basilisk - Uroboros 1.flac" WAVE',
 				'  TRACK 01 AUDIO',
 				'    PERFORMER "Lorn"',

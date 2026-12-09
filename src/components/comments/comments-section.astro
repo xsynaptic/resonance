@@ -1,21 +1,19 @@
 ---
-import type { CommentsCollection } from '#lib/comments/comments-data.ts';
+import type { ThreadEntry } from '@xsynaptic/astro-comments';
 
 import CommentForm from '#components/comments/comment-form.astro';
 import CommentList from '#components/comments/comment-list.astro';
-import { getEntryComments, toThreadKey } from '#lib/comments/comments-data.ts';
+import { getEntryComments } from '#lib/comments/comments-data.ts';
 import { t } from '#lib/i18n/i18n-strings.ts';
 import { formatStringTemplate } from '#lib/utils/text.ts';
 
 interface Props {
-	collection: CommentsCollection;
-	entryId: string;
-	formerIds?: Array<string> | undefined;
+	threadEntry: ThreadEntry;
 }
 
-const { collection, entryId, formerIds } = Astro.props;
+const { threadEntry } = Astro.props;
 
-const { count, thread } = await getEntryComments(collection, entryId, formerIds);
+const { count, thread } = await getEntryComments(threadEntry);
 
 const heading =
 	count === 1
@@ -44,7 +42,7 @@ const heading =
 				<CommentList comments={thread} />
 			</Fragment>
 		) : undefined}
-		<CommentForm thread={toThreadKey(collection, entryId)} />
+		<CommentForm thread={threadEntry.key} />
 	</section>
 </comments-section>
 

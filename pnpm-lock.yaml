@@ -186,20 +186,20 @@ importers:
   .:
     dependencies:
       '@xsynaptic/astro-comments':
-        specifier: ^0.7.0
-        version: 0.7.0(wrangler@4.171.0(@types/node@24.19.4)(vitest@5.1.2(@types/node@24.19.4)(happy-dom@21.0.4)(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))))
+        specifier: ^0.10.0
+        version: 0.10.0
       '@xsynaptic/plazmoid-core':
-        specifier: ^0.10.1
-        version: 0.10.1(@types/react@19.3.3)(react@19.3.1)(vitest@5.1.2(@types/node@24.19.4)(happy-dom@21.0.4)(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)))
+        specifier: ^0.11.1
+        version: 0.11.1(@types/react@19.3.3)(react@19.3.1)(vitest@5.1.2(@types/node@24.19.4)(happy-dom@21.0.4)(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)))
       '@xsynaptic/plazmoid-player':
-        specifier: ^0.17.0
-        version: 0.17.0(@types/react@19.3.3)(@xsynaptic/plazmoid-core@0.10.1(@types/react@19.3.3)(react@19.3.1)(vitest@5.1.2(@types/node@24.19.4)(happy-dom@21.0.4)(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))))(@xsynaptic/sonic-ui@0.36.2)(react@19.3.1)
+        specifier: ^0.19.0
+        version: 0.19.0(@types/react@19.3.3)(@xsynaptic/plazmoid-core@0.11.1(@types/react@19.3.3)(react@19.3.1)(vitest@5.1.2(@types/node@24.19.4)(happy-dom@21.0.4)(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))))(@xsynaptic/sonic-ui@0.38.0)(react@19.3.1)
       '@xsynaptic/plazmoid-stats':
-        specifier: ^0.3.0
-        version: 0.3.0
+        specifier: ^0.4.0
+        version: 0.4.0
       '@xsynaptic/sonic-ui':
-        specifier: ^0.36.2
-        version: 0.36.2
+        specifier: ^0.38.0
+        version: 0.38.0
       astro:
         specifier: ^7.4.14
         version: 7.4.14(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
@@ -385,8 +385,8 @@ importers:
         specifier: ^19.3.3
         version: 19.3.3
       '@xsynaptic/astro-comments':
-        specifier: ^0.7.0
-        version: 0.7.0(wrangler@4.171.0(@types/node@24.19.4)(vitest@5.1.2(@types/node@24.19.4)(happy-dom@21.0.4)(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))))
+        specifier: ^0.10.0
+        version: 0.10.0
       '@xsynaptic/astro-image-pipeline':
         specifier: ^0.17.0
         version: 0.17.0(astro@7.4.14(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))(sharp@0.35.6(@types/node@24.19.4))
@@ -2778,15 +2778,10 @@ packages:
     peerDependencies:
       astro: ^6.0.0 || ^7.0.0
 
-  '@xsynaptic/astro-comments@0.7.0':
-    resolution: {integrity: sha512-1JCLhesZ4JJ59Ewu0mv8QlnxfJaN5t8/Um/wAw1qC9awG6jnzDzmp8QRHdayZRgvszfQISi1aJQU48C4pVk1Yw==}
+  '@xsynaptic/astro-comments@0.10.0':
+    resolution: {integrity: sha512-fUr/aLQ2AD2DOzjSYuAh0vrSqxC9cNCTbkxN9fsrU+2VdZT5CPDb/x8aJ9pGE0zCHyoQI+UAP4HEd8Lr4SPODA==}
     engines: {node: '>=24.0.0'}
     hasBin: true
-    peerDependencies:
-      wrangler: ^4.165.0
-    peerDependenciesMeta:
-      wrangler:
-        optional: true
 
   '@xsynaptic/astro-font-devtools@1.1.1':
     resolution: {integrity: sha512-Sq3gdq2Tlmjq+QIBRajWFKdqTvrd9fG6Oa85Zxc1Qqj3OwLoh/K4yRdrNVFU/iBJIy/e9Y9AZc3vhtJhv6Wq/A==}
@@ -2848,8 +2843,8 @@ packages:
     engines: {node: '>=24'}
     hasBin: true
 
-  '@xsynaptic/plazmoid-core@0.10.1':
-    resolution: {integrity: sha512-hSgddhEC3YmhSpfqWSaxLYAppRXydAJCYazLIn20ibwaqxO973q7oy9wR7FabZVleaeQDZWzOZ4XjvFk5kMT4Q==}
+  '@xsynaptic/plazmoid-core@0.11.1':
+    resolution: {integrity: sha512-aMkkI/v8C/s2X8wPFsgcjXsAsMnXsetgqCjLDLzWMltBi4TIBcBOrtjb4iUYKDxcMXYTx63H6eFaLa5JJXFXcA==}
     engines: {node: '>=24.0.0'}
     peerDependencies:
       vitest: ^5.1.1
@@ -2857,15 +2852,15 @@ packages:
       vitest:
         optional: true
 
-  '@xsynaptic/plazmoid-player@0.17.0':
-    resolution: {integrity: sha512-FasCGPY60Fs1bgXe4c/Q8ZDkvC3xmEYfdulgEGY76tWTyVSlAhRs+ACi38vTnOu4+0UBVYU/0WE9dr/HXGzK2w==}
+  '@xsynaptic/plazmoid-player@0.19.0':
+    resolution: {integrity: sha512-JkwQDIWIzLEXikU4tehNdNWBKR3qZmIOlrRTiG05R4ndojkXbOOjodIayK6KnqDbFznccbXpYY8sko0GvMIRAg==}
     engines: {node: '>=24.0.0'}
     peerDependencies:
-      '@xsynaptic/plazmoid-core': ^0.10.1
-      '@xsynaptic/sonic-ui': ^0.36.2
+      '@xsynaptic/plazmoid-core': ^0.11.1
+      '@xsynaptic/sonic-ui': ^0.38.0
 
-  '@xsynaptic/plazmoid-stats@0.3.0':
-    resolution: {integrity: sha512-W43hnbzblNAbivev65SofBP/5Bfckv7SqpqYtd72TTrXhmM/UwD/Dxy3HAyLBPa/wstfykcigObTxDcDidps7A==}
+  '@xsynaptic/plazmoid-stats@0.4.0':
+    resolution: {integrity: sha512-bOhBNRXXRo1r+ymw6PHjH7g5JJXuozYtyaG7kDePYfuxAz+ICpr0JqVF3tzwnZqstVwEP8oeUAYYe/kEfiztbQ==}
     engines: {node: '>=24.0.0'}
 
   '@xsynaptic/plazmoid-wavedata@0.4.0':
@@ -2882,8 +2877,8 @@ packages:
     peerDependencies:
       satteri: ^0.10.0 || ^0.11.0
 
-  '@xsynaptic/sonic-ui@0.36.2':
-    resolution: {integrity: sha512-PwgaC2zTdPrwEqTq7GQ1BYxHJSQnbWfNXJmCLcMvDXNy+bCYzKQAE44y8HCgxucnVGI+zlFW0+tjsS+Wx0fMjA==}
+  '@xsynaptic/sonic-ui@0.38.0':
+    resolution: {integrity: sha512-Pmlu4uGp5hxaco/CCuTMkG9C/hvLmglDlaXFMoxrfR20vy9UPrDAie3y9So0t4finMgrbfQnRUb3DRxIJ+jKHg==}
     engines: {node: '>=24.0.0'}
 
   '@xsynaptic/stylelint-config@2.0.0':
@@ -8362,14 +8357,12 @@ snapshots:
       astro: 7.4.14(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
       zod: 4.6.7
 
-  '@xsynaptic/astro-comments@0.7.0(wrangler@4.171.0(@types/node@24.19.4)(vitest@5.1.2(@types/node@24.19.4)(happy-dom@21.0.4)(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))))':
+  '@xsynaptic/astro-comments@0.10.0':
     dependencies:
       htmlparser2: 12.0.0
       markdown-it: 15.0.3
       sanitize-html: 2.18.2
       zod: 4.6.7
-    optionalDependencies:
-      wrangler: 4.171.0(@types/node@24.19.4)(vitest@5.1.2(@types/node@24.19.4)(happy-dom@21.0.4)(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)))
 
   '@xsynaptic/astro-font-devtools@1.1.1(astro@7.4.14(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))':
     dependencies:
@@ -8452,7 +8445,7 @@ snapshots:
       - bluebird
       - supports-color
 
-  '@xsynaptic/plazmoid-core@0.10.1(@types/react@19.3.3)(react@19.3.1)(vitest@5.1.2(@types/node@24.19.4)(happy-dom@21.0.4)(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)))':
+  '@xsynaptic/plazmoid-core@0.11.1(@types/react@19.3.3)(react@19.3.1)(vitest@5.1.2(@types/node@24.19.4)(happy-dom@21.0.4)(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)))':
     dependencies:
       '@xsynaptic/plazmoid-wavedata': 0.4.0
       zustand: 5.1.0(@types/react@19.3.3)(react@19.3.1)
@@ -8464,11 +8457,11 @@ snapshots:
       - react
       - use-sync-external-store
 
-  '@xsynaptic/plazmoid-player@0.17.0(@types/react@19.3.3)(@xsynaptic/plazmoid-core@0.10.1(@types/react@19.3.3)(react@19.3.1)(vitest@5.1.2(@types/node@24.19.4)(happy-dom@21.0.4)(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))))(@xsynaptic/sonic-ui@0.36.2)(react@19.3.1)':
+  '@xsynaptic/plazmoid-player@0.19.0(@types/react@19.3.3)(@xsynaptic/plazmoid-core@0.11.1(@types/react@19.3.3)(react@19.3.1)(vitest@5.1.2(@types/node@24.19.4)(happy-dom@21.0.4)(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))))(@xsynaptic/sonic-ui@0.38.0)(react@19.3.1)':
     dependencies:
-      '@xsynaptic/plazmoid-core': 0.10.1(@types/react@19.3.3)(react@19.3.1)(vitest@5.1.2(@types/node@24.19.4)(happy-dom@21.0.4)(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)))
+      '@xsynaptic/plazmoid-core': 0.11.1(@types/react@19.3.3)(react@19.3.1)(vitest@5.1.2(@types/node@24.19.4)(happy-dom@21.0.4)(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)))
       '@xsynaptic/plazmoid-wavedata': 0.4.0
-      '@xsynaptic/sonic-ui': 0.36.2
+      '@xsynaptic/sonic-ui': 0.38.0
       zustand: 5.1.0(@types/react@19.3.3)(react@19.3.1)
     transitivePeerDependencies:
       - '@types/react'
@@ -8476,7 +8469,7 @@ snapshots:
       - react
       - use-sync-external-store
 
-  '@xsynaptic/plazmoid-stats@0.3.0': {}
+  '@xsynaptic/plazmoid-stats@0.4.0': {}
 
   '@xsynaptic/plazmoid-wavedata@0.4.0': {}
 
@@ -8490,7 +8483,7 @@ snapshots:
       satteri: 0.11.7
       zod: 4.6.7
 
-  '@xsynaptic/sonic-ui@0.36.2': {}
+  '@xsynaptic/sonic-ui@0.38.0': {}
 
   '@xsynaptic/stylelint-config@2.0.0(postcss@8.5.34)(stylelint@18.2.0)':
     dependencies:

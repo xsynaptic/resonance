@@ -1,3 +1,5 @@
+import { createD1CommentStore } from '@xsynaptic/astro-comments/cloudflare';
+
 import { handleComment } from '#worker/comments.ts';
 import { handleListenReport } from '#worker/listening.ts';
 
@@ -6,7 +8,8 @@ export default {
 		const url = new URL(request.url);
 
 		// The handler answers every method and every failure itself, so nothing falls through to the 404 page
-		if (url.pathname === '/api/comments') return handleComment(request, env);
+		if (url.pathname === '/api/comments')
+			return handleComment(request, env, createD1CommentStore(env.DB));
 
 		if (url.pathname === '/api/listen') {
 			// `run_worker_first` routes every method here, so anything but POST would answer with the 404 page

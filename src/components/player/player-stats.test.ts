@@ -13,15 +13,30 @@ import { statsOptOutStorageKey } from '#components/main/main-storage-keys.ts';
 import { bindPlayerStats } from '#components/player/player-stats.ts';
 
 function storeWithElement() {
-	const element = document.createElement('audio');
+	let element = document.createElement('audio');
+	const listeners = new Set<(state: unknown) => void>();
+	const state = {
+		currentIndex: 0,
+		getMediaElement: () => element,
+		queue: [{ trackId: 'a-mix' }],
+	};
+	const store = {
+		getState: () => state,
+		subscribe: (listener: (state: unknown) => void) => {
+			listeners.add(listener);
 
-	return {
-		getState: () => ({
-			currentIndex: 0,
-			getMediaElement: () => element,
-			queue: [{ trackId: 'a-mix' }],
-		}),
+			return () => listeners.delete(listener);
+		},
 	} as unknown as Parameters<typeof bindPlayerStats>[0];
+
+	const handOver = (): HTMLAudioElement => {
+		element = document.createElement('audio');
+		for (const listener of listeners) listener(state);
+
+		return element;
+	};
+
+	return { handOver, store };
 }
 
 // A production build is what ships; without this the DEV guard returns first and every assertion passes for the wrong reason
@@ -36,18 +51,30 @@ afterEach(() => {
 	vi.unstubAllGlobals();
 });
 
-test('a playing element is monitored under the loaded track', async () => {
-	await bindPlayerStats(storeWithElement());
+test('a playing element is monitored under the loaded track', () => {
+	bindPlayerStats(storeWithElement().store);
 
 	expect(monitor.monitorPlayback).toHaveBeenCalledOnce();
 	expect(monitor.monitorPlayback.mock.calls[0]?.[1]?.identify()).toBe('a-mix');
 });
 
-test('a report goes out whole as the beacon, its duration included for the short-track rule', async () => {
+test('the deck that takes over playback is monitored, and the one it replaced is let go', () => {
+	const { handOver, store } = storeWithElement();
+
+	bindPlayerStats(store);
+	const next = handOver();
+
+	expect(monitor.monitorPlayback).toHaveBeenCalledTimes(2);
+	expect(monitor.monitorPlayback.mock.calls[0]?.[1]?.signal.aborted).toBe(true);
+	expect(monitor.monitorPlayback.mock.calls[1]?.[0]).toBe(next);
+	expect(monitor.monitorPlayback.mock.calls[1]?.[1]?.signal.aborted).toBe(false);
+});
+
+test('a report goes out whole as the beacon, its duration included for the short-track rule', () => {
 	const beacon = vi.fn((_url: string, _body: string): void => undefined);
 
 	vi.stubGlobal('navigator', { sendBeacon: beacon });
-	await bindPlayerStats(storeWithElement());
+	bindPlayerStats(storeWithElement().store);
 
 	const onReport = monitor.monitorPlayback.mock.calls[0]?.[1]?.onReport;
 
@@ -63,18 +90,18 @@ test('a report goes out whole as the beacon, its duration included for the short
 	expect(JSON.parse(String(body))).toStrictEqual(report);
 });
 
-test('an opted-out browser is never monitored', async () => {
+test('an opted-out browser is never monitored', () => {
 	localStorage.setItem(statsOptOutStorageKey, '1');
 
-	await bindPlayerStats(storeWithElement());
+	bindPlayerStats(storeWithElement().store);
 
 	expect(monitor.monitorPlayback).not.toHaveBeenCalled();
 });
 
-test('Do Not Track is never monitored', async () => {
+test('Do Not Track is never monitored', () => {
 	vi.stubGlobal('navigator', { doNotTrack: '1' });
 
-	await bindPlayerStats(storeWithElement());
+	bindPlayerStats(storeWithElement().store);
 
 	expect(monitor.monitorPlayback).not.toHaveBeenCalled();
 });

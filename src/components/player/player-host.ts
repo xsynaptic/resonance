@@ -45,7 +45,7 @@ export function configurePlayer(_host: Element, data: unknown): AstroPlayerConfi
 				onEvent: trackPlayerEvent,
 				onPress: trackControlPress,
 				onReady: ({ store }) => {
-					void bindPlayerStats(store);
+					bindPlayerStats(store);
 				},
 			};
 		},

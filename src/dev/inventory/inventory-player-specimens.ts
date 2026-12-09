@@ -10,11 +10,16 @@ import type { MixQueueItem, PlayerPressRow } from '#lib/collections/mixes/mixes-
 // A browser refuses playback outside a gesture, so the specimens stand at the engine seam instead
 export const createSilentEngine: CreateAudioEngine = (callbacks) => {
 	let currentTimeSeconds = 0;
+	const element = document.createElement('audio');
 
 	return {
 		canPlay: () => true,
+		cross: () => {
+			// Nothing is ever prepared to cross to
+		},
 		currentTime: () => currentTimeSeconds,
-		element: document.createElement('audio'),
+		element: () => element,
+		isNearEnd: () => false,
 		load: () => {
 			callbacks.onStatus('paused');
 
@@ -24,6 +29,9 @@ export const createSilentEngine: CreateAudioEngine = (callbacks) => {
 			callbacks.onStatus('paused');
 		},
 		play: () => Promise.resolve(),
+		prepare: () => {
+			// Nothing plays next
+		},
 		reset: () => {
 			currentTimeSeconds = 0;
 		},

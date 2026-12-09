@@ -1,4 +1,7 @@
-/* eslint-disable unicorn/no-null -- D1 answers and takes `null`, so the binding over SQLite must too */
+/* eslint-disable unicorn/no-null -- a root comment's `parent_id` is SQL `null` */
+import type { CommentStore } from '@xsynaptic/astro-comments';
+
+import { createSqliteCommentStore } from '@xsynaptic/astro-comments/sqlite';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
@@ -8,7 +11,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { t } from '#lib/i18n/i18n-strings.ts';
 import { handleComment } from '#worker/comments.ts';
 
-type Binding = Array<null | number | string>;
+type RowValues = Array<null | number | string>;
 
 // A `URL` here would be the Workers one, which Node's `readFileSync` does not accept
 const migration = readFileSync(
@@ -25,9 +28,11 @@ const legacyRow = `INSERT INTO comments (id, thread, parent_id, author, email_ha
 VALUES (?, ?, ?, 'Reader', 'a-hash', 'An old comment.', ?, 'wordpress', '2020-01-01T00:00:00.000Z')`;
 
 let database: DatabaseSync;
+let store: CommentStore;
 
 beforeEach(() => {
 	database = new DatabaseSync(':memory:');
+	store = createSqliteCommentStore(database);
 });
 
 afterEach(() => {
@@ -35,25 +40,10 @@ afterEach(() => {
 	vi.restoreAllMocks();
 });
 
-function migrate(legacyRows: Array<Binding> = []): void {
+function migrate(legacyRows: Array<RowValues> = []): void {
 	database.exec(migration);
 
 	for (const row of legacyRows) database.prepare(legacyRow).run(...row);
-}
-
-function createBinding() {
-	return {
-		prepare: (sql: string) => {
-			const statement = database.prepare(sql);
-
-			return {
-				bind: (...values: Binding) => ({
-					first: () => Promise.resolve(statement.get(...values) ?? null),
-					run: () => Promise.resolve(statement.run(...values)),
-				}),
-			};
-		},
-	};
 }
 
 const registry = {
@@ -72,7 +62,6 @@ function createEnv(): Env {
 						: new Response(undefined, { status: 404 }),
 				),
 		},
-		DB: createBinding(),
 		IP_SALT: 'test-salt',
 		TURNSTILE_SECRET_KEY: 'secret',
 	} as unknown as Env;
@@ -123,8 +112,8 @@ describe('handleComment', () => {
 		migrate();
 
 		const env = createEnv();
-		const post = await handleComment(makeRequest({ thread: 'posts/a-post' }), env);
-		const mix = await handleComment(makeRequest({ thread: 'mixes/voyager' }), env);
+		const post = await handleComment(makeRequest({ thread: 'posts/a-post' }), env, store);
+		const mix = await handleComment(makeRequest({ thread: 'mixes/voyager' }), env, store);
 
 		expect(post.status).toBe(201);
 		expect(mix.status).toBe(201);
@@ -135,8 +124,8 @@ describe('handleComment', () => {
 
 		const env = createEnv();
 		const assets = vi.spyOn(env.ASSETS, 'fetch');
-		const about = await handleComment(makeRequest({ thread: 'pages/about' }), env);
-		const missing = await handleComment(makeRequest({ thread: 'mixes/no-such-mix' }), env);
+		const about = await handleComment(makeRequest({ thread: 'pages/about' }), env, store);
+		const missing = await handleComment(makeRequest({ thread: 'mixes/no-such-mix' }), env, store);
 
 		expect(about.status).toBe(400);
 		await expect(about.json()).resolves.toEqual({ message: t('comments.error.entryMissing') });
@@ -151,6 +140,7 @@ describe('handleComment', () => {
 		const response = await handleComment(
 			makeRequest({ parentId: 'wp-1', thread: 'mixes/voyager' }),
 			createEnv(),
+			store,
 		);
 
 		expect(response.status).toBe(201);
@@ -166,6 +156,7 @@ describe('handleComment', () => {
 		const response = await handleComment(
 			makeRequest({ parentId: 'wp-1', thread: 'mixes/voyager' }),
 			createEnv(),
+			store,
 		);
 
 		expect(response.status).toBe(201);
@@ -185,7 +176,7 @@ describe('handleComment', () => {
 
 		migrate();
 
-		await handleComment(makeRequest({ thread: 'mixes/voyager' }), createEnv());
+		await handleComment(makeRequest({ thread: 'mixes/voyager' }), createEnv(), store);
 
 		const [url, init] = siteverify.mock.calls[0] ?? [];
 		const sent = init?.body as FormData;
@@ -201,7 +192,11 @@ describe('handleComment', () => {
 		vi.spyOn(console, 'error').mockImplementation(vi.fn());
 		migrate();
 
-		const response = await handleComment(makeRequest({ thread: 'mixes/voyager' }), createEnv());
+		const response = await handleComment(
+			makeRequest({ thread: 'mixes/voyager' }),
+			createEnv(),
+			store,
+		);
 
 		expect(response.status).toBe(500);
 		await expect(response.json()).resolves.toEqual({ message: t('comments.error.unexpected') });
@@ -211,7 +206,11 @@ describe('handleComment', () => {
 		stubSiteverify(false);
 		migrate();
 
-		const response = await handleComment(makeRequest({ thread: 'mixes/voyager' }), createEnv());
+		const response = await handleComment(
+			makeRequest({ thread: 'mixes/voyager' }),
+			createEnv(),
+			store,
+		);
 
 		expect(response.status).toBe(403);
 		await expect(response.json()).resolves.toEqual({ message: t('comments.error.challenge') });
@@ -222,7 +221,11 @@ describe('handleComment', () => {
 		stubSiteverify(true, 'elsewhere.example');
 		migrate();
 
-		const response = await handleComment(makeRequest({ thread: 'mixes/voyager' }), createEnv());
+		const response = await handleComment(
+			makeRequest({ thread: 'mixes/voyager' }),
+			createEnv(),
+			store,
+		);
 
 		expect(response.status).toBe(403);
 		expect(database.prepare('SELECT COUNT(*) AS count FROM comments').get()).toEqual({ count: 0 });

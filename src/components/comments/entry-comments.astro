@@ -1,19 +1,16 @@
 ---
-import type { CollectionEntry } from 'astro:content';
+import type { CommentableEntry } from '#lib/comments/comments-registry.ts';
 
 import CommentsSection from '#components/comments/comments-section.astro';
+import { toThreadEntry } from '#lib/comments/comments-registry.ts';
 
 interface Props {
-	entry: CollectionEntry<'mixes'> | CollectionEntry<'posts'> | CollectionEntry<'reviews'>;
+	entry: CommentableEntry;
 }
 
 const { entry } = Astro.props;
 ---
 
 {entry.data.commentsEnabled === false ? undefined : (
-	<CommentsSection
-		collection={entry.collection}
-		entryId={entry.id}
-		formerIds={entry.data.formerIds}
-	/>
+	<CommentsSection threadEntry={toThreadEntry(entry)} />
 )}

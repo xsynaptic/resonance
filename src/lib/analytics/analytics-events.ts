@@ -11,6 +11,7 @@ export interface AnalyticsEvents {
 	'build-version-reload': { staleHours: number };
 	'cue-sheet-download': { mix: string };
 	'player-chunk-error': { chunk: string; reason: 'import' | 'offline' };
+	'player-crossing': PlayerDiagnosticPayload;
 	'player-error': { stage?: string; status: string; track?: string };
 	'player-media-error': PlayerDiagnosticPayload;
 	'player-next': { origin: PressOrigin; track: string };

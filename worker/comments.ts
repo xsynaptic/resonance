@@ -1,9 +1,8 @@
-import type { CommentMessages } from '@xsynaptic/astro-comments';
+import type { CommentMessages, CommentStore } from '@xsynaptic/astro-comments';
 
 import { handleCommentSubmission } from '@xsynaptic/astro-comments';
 import {
 	createAssetsThreadResolver,
-	createD1CommentStore,
 	createTurnstileChallenge,
 } from '@xsynaptic/astro-comments/cloudflare';
 
@@ -25,7 +24,7 @@ const commentMessages = {
 // The custom domain in `wrangler.jsonc`; the Worker answers on no other host
 const turnstileHostnames = ['djbasilisk.com'];
 
-export function handleComment(request: Request, env: Env): Promise<Response> {
+export function handleComment(request: Request, env: Env, store: CommentStore): Promise<Response> {
 	return handleCommentSubmission(request, {
 		challenge: createTurnstileChallenge(env.TURNSTILE_SECRET_KEY, {
 			hostnames: turnstileHostnames,
@@ -34,6 +33,6 @@ export function handleComment(request: Request, env: Env): Promise<Response> {
 		ipSalt: env.IP_SALT,
 		messages: commentMessages,
 		resolveThread: createAssetsThreadResolver(env.ASSETS, '/comment-threads.json'),
-		store: createD1CommentStore(env.DB),
+		store,
 	});
 }

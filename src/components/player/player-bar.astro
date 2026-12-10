@@ -18,7 +18,8 @@ const config = JSON.stringify({
 <script>
 	import { startAstroPlayer } from '@xsynaptic/plazmoid-player/astro';
 
+	import { playerStorageNamespace } from '#components/main/main-storage-keys.ts';
 	import { configurePlayer } from '#components/player/player-host.ts';
 
-	startAstroPlayer(configurePlayer);
+	startAstroPlayer(playerStorageNamespace, configurePlayer);
 </script>

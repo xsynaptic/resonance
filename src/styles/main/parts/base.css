@@ -47,9 +47,9 @@ a:active {
 
 /* The player's loader fades instead of spinning; frozen, it reads as a focus ring */
 @media (prefers-reduced-motion: reduce) {
-	*,
+	*:not([data-pzm-essential-motion]),
 	*::before,
-	*:not([busy] .pzm-button-cap)::after {
+	*:not([data-pzm-essential-motion])::after {
 		scroll-behavior: auto !important;
 		transition-duration: 0.01ms !important;
 		animation-duration: 0.01ms !important;

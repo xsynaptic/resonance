@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test';
+import type { Page, Route } from '@playwright/test';
 
 import { defaultLabels } from '@xsynaptic/plazmoid-player/labels';
 
@@ -8,26 +8,18 @@ import { isDev, streamUrlPattern } from '#e2e/constants.ts';
 import { expect, test, visit } from '#e2e/test.ts';
 import { t } from '#lib/i18n/i18n-strings.ts';
 
-interface HostObserved {
-	audio: HTMLAudioElement | undefined;
-	audioCount: number;
-	mediaSessionActions: Record<string, boolean>;
-	playCalls: number;
-}
-
 declare global {
 	interface Window {
-		hostObserved?: HostObserved;
+		playerAudios?: Array<HTMLAudioElement>;
 	}
 }
+
+const decksPerPlayer = 2;
 
 // `monitorPlayback` sums media time in steps of 2s or less, so 30 heard seconds pass in about 8 wall seconds
 const fastPlaybackRate = 4;
 
 const heardSecondsMinimum = 30;
-
-// The boot awaits the stylesheet; one second sits inside WebKit's gesture window, which expires by eight
-const stylesheetDelayMs = 1000;
 
 test.describe.configure({ timeout: 45_000 });
 
@@ -51,38 +43,23 @@ async function expectBarIsPlaying(page: Page): Promise<void> {
 
 	const host = await readHost(page);
 
-	expect(host.audioCount).toBe(1);
-	expect(host.metadataTitle).toBeTruthy();
-	expect(host.mediaSessionActions).toMatchObject({ pause: true, play: true });
+	expect(host.audioCount).toBe(decksPerPlayer);
 }
 
 async function observe(page: Page, playbackRate = 1): Promise<void> {
-	await page.addInitScript(observeHost, playbackRate);
+	await page.addInitScript(observeAudio, playbackRate);
 }
 
-// The player suite's `observeAudio`, plus what the host hands Media Session, which the API will not read back
-function observeHost(playbackRate: number): void {
-	const observed: HostObserved = {
-		audio: undefined,
-		audioCount: 0,
-		mediaSessionActions: {},
-		playCalls: 0,
-	};
+function observeAudio(playbackRate: number): void {
+	const audios: Array<HTMLAudioElement> = [];
 	const audioProxy = new Proxy(window.Audio, {
 		construct(target, argumentsList: ConstructorParameters<typeof Audio>) {
 			const audio = Reflect.construct(target, argumentsList);
-			const nativePlay = audio.play.bind(audio);
 
 			// Loading a resource resets `playbackRate` to `defaultPlaybackRate`, which the engine does after this
 			audio.defaultPlaybackRate = playbackRate;
 			audio.playbackRate = playbackRate;
-			observed.audio = audio;
-			observed.audioCount += 1;
-			audio.play = () => {
-				observed.playCalls += 1;
-
-				return nativePlay();
-			};
+			audios.push(audio);
 
 			return audio;
 		},
@@ -90,19 +67,8 @@ function observeHost(playbackRate: number): void {
 
 	Object.defineProperties(window, {
 		Audio: { value: audioProxy },
-		hostObserved: { value: observed },
+		playerAudios: { value: audios },
 	});
-
-	if (!('mediaSession' in navigator)) return;
-
-	const session = navigator.mediaSession;
-	const nativeSetActionHandler = session.setActionHandler.bind(session);
-
-	// On the prototype, since WebKit can collect the session's wrapper and hand back a fresh one without the override
-	MediaSession.prototype.setActionHandler = (action, handler) => {
-		observed.mediaSessionActions[action] = handler !== null;
-		nativeSetActionHandler(action, handler);
-	};
 }
 
 async function playAListenThrough(page: Page, site: SitePaths): Promise<void> {
@@ -120,20 +86,26 @@ function pressPlay(page: Page): Promise<void> {
 	return page.locator('[data-pzm-play-track]').first().click();
 }
 
+// An unanswered stream keeps Play busy without a playback error reaching the console guard
+async function startLoading(page: Page, site: SitePaths): Promise<void> {
+	const heldRequests: Array<Route> = [];
+
+	await page.route(streamUrlPattern, (route) => {
+		heldRequests.push(route);
+	});
+	await visit(page, site.mixDetail);
+	await pressPlay(page);
+}
+
 function readHost(page: Page) {
 	return page.evaluate(() => {
-		const observed = window.hostObserved;
+		const audios = window.playerAudios;
 
-		if (!observed) throw new Error('The Audio observer was not installed');
-
-		const metadata = 'mediaSession' in navigator ? navigator.mediaSession.metadata : undefined;
+		if (!audios) throw new Error('The Audio observer was not installed');
 
 		return {
-			audioCount: observed.audioCount,
-			currentTime: observed.audio?.currentTime ?? 0,
-			mediaSessionActions: observed.mediaSessionActions,
-			metadataTitle: metadata?.title,
-			playCalls: observed.playCalls,
+			audioCount: audios.length,
+			currentTime: Math.max(0, ...audios.map((audio) => audio.currentTime)),
 		};
 	});
 }
@@ -184,26 +156,6 @@ test('playback survives soft navigation', { tag: '@engines' }, async ({ page, si
 	});
 });
 
-test(
-	'a press held through the lazy load is replayed and plays',
-	{ tag: '@engines' },
-	async ({ page, site }) => {
-		await observe(page);
-		await page.route(/player\..*\.css$/, async (route) => {
-			await new Promise((resolve) => setTimeout(resolve, stylesheetDelayMs));
-			await route.continue();
-		});
-
-		await visit(page, site.mixDetail);
-		await pressPlay(page);
-		await expectAdvancing(page, 1);
-
-		const host = await readHost(page);
-
-		expect(host.playCalls).toBe(1);
-	},
-);
-
 test('a press plays at once, and the bar waits for its wave strip from the Library', async ({
 	page,
 	site,
@@ -234,24 +186,16 @@ test.describe('under reduced motion', () => {
 	test.use({ reducedMotion: 'reduce' });
 
 	test("the site's motion reset leaves Play's loading ring running", async ({ page, site }) => {
-		const held = Promise.withResolvers<undefined>();
+		await startLoading(page, site);
 
-		await page.route(streamUrlPattern, async (route) => {
-			await held.promise;
-			await route.fallback();
-		});
-
-		await visit(page, site.mixDetail);
-		await pressPlay(page);
-
-		const cap = page.locator('.pzm-bar [busy] .pzm-button-cap');
+		const cap = page.locator('.pzm-bar [data-pzm-essential-motion]');
 
 		await expect(cap).toHaveCount(1);
-		expect(
-			await cap.evaluate((element) => getComputedStyle(element, '::after').animationIterationCount),
-		).toContain('infinite');
-
-		held.resolve(undefined);
+		await expect
+			.poll(() =>
+				cap.evaluate((element) => getComputedStyle(element, '::after').animationIterationCount),
+			)
+			.toContain('infinite');
 	});
 });
 

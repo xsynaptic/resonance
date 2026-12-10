@@ -34,10 +34,10 @@
 	},
 	"dependencies": {
 		"@xsynaptic/astro-comments": "^0.10.0",
-		"@xsynaptic/plazmoid-core": "^0.11.1",
-		"@xsynaptic/plazmoid-player": "^0.21.0",
+		"@xsynaptic/plazmoid-core": "^0.12.0",
+		"@xsynaptic/plazmoid-player": "^0.22.0",
 		"@xsynaptic/plazmoid-stats": "^0.4.0",
-		"@xsynaptic/plazmoid-ui": "^0.41.0",
+		"@xsynaptic/plazmoid-ui": "^0.42.0",
 		"astro": "^7.4.14",
 		"p-memoize": "^9.0.0",
 		"yaml": "^2.9.1"

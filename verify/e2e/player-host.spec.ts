@@ -226,7 +226,7 @@ test('a press plays at once, and the bar waits for its wave strip from the Libra
 	held.resolve(undefined);
 	await expect(bar).toBeVisible();
 	await expect
-		.poll(() => bar.locator('sonic-wavestrip').evaluate((strip) => strip.matches(':state(empty)')))
+		.poll(() => bar.locator('pzm-wavestrip').evaluate((strip) => strip.matches(':state(empty)')))
 		.toBe(false);
 });
 
@@ -244,13 +244,11 @@ test.describe('under reduced motion', () => {
 		await visit(page, site.mixDetail);
 		await pressPlay(page);
 
-		const marked = page.locator('.pzm-bar [data-pzm-essential-motion]');
+		const cap = page.locator('.pzm-bar [busy] .pzm-button-cap');
 
-		await expect(marked).toHaveCount(1);
+		await expect(cap).toHaveCount(1);
 		expect(
-			await marked.evaluate(
-				(element) => getComputedStyle(element, '::after').animationIterationCount,
-			),
+			await cap.evaluate((element) => getComputedStyle(element, '::after').animationIterationCount),
 		).toContain('infinite');
 
 		held.resolve(undefined);

@@ -50,7 +50,7 @@ The collections were generated once from a WordPress dump and have been edited b
 
 ## Comments
 
-- Every store command names its store, `--store local` or `--store remote` (production); `pending` and `pull` may run against either; `approve`, `reject`, `spam` and `delete` with `--store remote` wait for the operator's go-ahead in the session, naming the ids, since a decision is one-way and a delete cannot be undone.
+- `pnpm comments pending` and `pull` may run against `--store remote` (production); `approve`, `reject`, `spam` and `delete` with `--store remote` wait for the operator's go-ahead in the session, naming the ids, since a decision is one-way and a delete cannot be undone.
 
 ## Build and checks
 

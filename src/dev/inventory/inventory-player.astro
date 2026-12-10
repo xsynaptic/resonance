@@ -3,7 +3,6 @@ import type { PlayerLabels } from '@xsynaptic/plazmoid-player';
 
 import type { MixQueueItem } from '#lib/collections/mixes/mixes-queue.ts';
 
-import InventoryPalette from '#dev/inventory/inventory-palette.astro';
 import Section from '#dev/inventory/inventory-section.astro';
 import Specimen from '#dev/inventory/inventory-specimen.astro';
 import Variant from '#dev/inventory/inventory-variant.astro';
@@ -157,13 +156,6 @@ const specimenData = JSON.stringify({ items, labels, seekSeconds }).replaceAll(
 			</pzm-root>
 		</div>
 	</Specimen>
-	<Specimen
-		name="Palette (temporary)"
-		note="Picks land on <code>:root</code> and persist in this browser until reset; hold on the waveform for the scrub colour. Changed lines print below for <code>src/styles/main/components/player.css</code>."
-		source="src/dev/inventory/inventory-palette.astro"
-	>
-		<InventoryPalette />
-	</Specimen>
 </Section>
 <script id="inventory-player" is:inline set:html={specimenData} type="application/json"></script>
 <script>
@@ -196,7 +188,7 @@ const specimenData = JSON.stringify({ items, labels, seekSeconds }).replaceAll(
 
 	const unqueued = new Set(['empty', 'muted', 'volume']);
 
-	const openPanelQueues = new Set(['palette', 'panel', 'panel-pending']);
+	const openPanelQueues = new Set(['panel', 'panel-pending']);
 
 	function createSpecimenStore(queue: string): PlayerStoreApi {
 		const store = createPlayerStore({

@@ -15,7 +15,7 @@ The centrepiece of the site. Mixes run anywhere from one to eight hours, so the 
 - A queue visitors can add to and reorder, restored per browser after a reload without autoplaying
 - Curated Playlists on the homepage: pick a style, lean back, and the next mix picks up when one ends
 - Cue points derived from each mix's timestamped tracklist drive track skipping, now-playing titles, and the Media Session API for lock screens and hardware keys
-- A scrolling waveform panel drawn by [`@xsynaptic/sonic-ui`](https://github.com/xsynaptic/sonic-ui) from full-resolution waveform archives, fetching only the window on screen via HTTP range requests
+- A scrolling waveform panel drawn by [`@xsynaptic/plazmoid-ui`](https://github.com/xsynaptic/plazmoid/tree/main/packages/plazmoid-ui) from full-resolution waveform archives, fetching only the window on screen via HTTP range requests
 
 ### Audio Pipeline
 

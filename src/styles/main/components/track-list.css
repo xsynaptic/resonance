@@ -137,6 +137,6 @@
 }
 
 .track-item[data-pzm-cue-current] {
-	background-image: linear-gradient(to right, var(--pzm-playhead) 3px, transparent 3px);
+	background-image: linear-gradient(to right, var(--color-highlight-400) 3px, transparent 3px);
 	background-repeat: no-repeat;
 }

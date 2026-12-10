@@ -1,5 +1,5 @@
 /* The package's colour tokens default to its own palette; this maps every one onto the theme, so none falls through */
-:root {
+pzm-root {
 	/* The bar sits on the footer's band, so the two dark strips at the foot of the page read as one */
 	--pzm-surface: var(--color-surface-800);
 	--pzm-panel-surface: var(--color-surface-700);
@@ -45,47 +45,46 @@
 	--pzm-current: var(--color-highlight-400);
 	--pzm-current-icon: var(--color-accent-500);
 	--pzm-current-meta: var(--color-highlight-600);
-	--pzm-focus-ring: var(--color-accent-500);
-	--pzm-waveform-base: var(--color-surface-500);
-	--pzm-waveform-buffered: var(--color-surface-300);
-	--pzm-waveform-played: var(--color-ink-100);
-	--pzm-waveform-scrub: var(--color-ink-400);
+	--pzm-focus: var(--color-accent-500);
+	--pzm-progress-unplayed: var(--color-surface-500);
+	--pzm-progress-buffered: var(--color-surface-300);
+	--pzm-progress-played: var(--color-ink-100);
+	--pzm-progress-scrub: var(--color-ink-400);
 	--pzm-scope-peaks: var(--color-ink-700);
-	--pzm-progress-played: var(--color-ink-500);
 	--pzm-panel-wave: var(--color-ink-100);
-	--pzm-panel-wave-peaks: var(--color-surface-500);
-	--pzm-tint-hue: spectral;
-	--pzm-tint-dynamics: energy;
-	--pzm-tint-palette:
+	--pzm-waveform-peaks: var(--color-surface-500);
+	--pzm-waveform-tint-dynamics: energy;
+	--pzm-waveform-tint-palette:
 		var(--color-ink-500), var(--color-ink-400), var(--color-ink-200), var(--color-ink-100),
 		var(--color-ink-50);
-	--pzm-tint-steps: 0;
-	--pzm-tint-sensitivity: 18;
-	--pzm-tint-smoothing: 100ms;
-	--pzm-tint-peaks-depth: 0.25;
-	--pzm-panel-ghost: var(--color-highlight-600);
-	--pzm-panel-grid: var(--color-surface-600);
-	--pzm-panel-ends: var(--color-surface-500);
+	--pzm-waveform-tint-sensitivity: 18;
+	--pzm-waveform-tint-smoothing: 100ms;
+	--pzm-waveform-peaks-depth: 0.25;
+	--pzm-waveform-ghost: var(--color-highlight-600);
+	--pzm-waveform-grid: var(--color-surface-600);
+	--pzm-waveform-ends: var(--color-surface-500);
 	--pzm-panel-cue: var(--color-ink-100);
-	--pzm-panel-placeholder: var(--color-ink-700);
-	--pzm-playhead: var(--color-highlight-400);
+	--pzm-waveform-placeholder: var(--color-ink-700);
+	--pzm-waveform-playhead: var(--color-highlight-400);
 	--pzm-cue-dot: var(--color-accent-400);
 	--pzm-cue-artist: var(--color-highlight-400);
 	--pzm-cue-title: var(--color-highlight-600);
-	--pzm-dial-cap: var(--color-surface-400);
-	--pzm-dial-cap-hover: var(--color-surface-300);
-	--pzm-dial-ink: var(--color-surface-50);
-	--pzm-dial-lit: var(--color-highlight-500);
-	--pzm-dial-unlit: var(--color-surface-950);
-	--pzm-dial-dimmed: var(--color-highlight-700);
-	--pzm-dial-focus: var(--color-accent-500);
+	--pzm-volume-cap: var(--color-surface-400);
+	--pzm-volume-cap-hover: var(--color-surface-300);
+	--pzm-volume-ink: var(--color-surface-50);
+	--pzm-volume-lit: var(--color-highlight-500);
+	--pzm-volume-unlit: var(--color-surface-950);
+	--pzm-volume-dimmed: var(--color-highlight-700);
 	--pzm-shadow-popover: var(--shadow-popover);
-	--pzm-font-family: var(--font-body);
 	--pzm-font-mono: var(--font-mono);
 }
 
 .pzm-overlay-body {
 	--pzm-panel-well: var(--color-surface-900);
+}
+
+.pzm-progress {
+	--pzm-progress-played: var(--color-ink-500);
 }
 
 /* Hiding an empty bar is the host's call, so it sits here rather than in the player's sheet; the dock collapses to where `MainTopButton` sits with the flag off */

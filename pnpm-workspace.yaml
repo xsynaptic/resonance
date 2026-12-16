@@ -16,10 +16,9 @@ allowedDeprecatedVersions:
   glob: 10.5.0
   node-domexception: 1.0.0
 
-peerDependencyRules:
-  allowedVersions:
-    # eslint-plugin-jsx-a11y caps its eslint peer at ^9 but uses no APIs removed in ESLint 10
-    'eslint-plugin-jsx-a11y>eslint': '10'
+overrides:
+  # eslint-plugin-jsx-a11y caps its eslint peer at ^9 but uses no APIs removed in ESLint 10
+  'eslint-plugin-jsx-a11y>eslint:peer': '^9 || ^10'
 
 allowBuilds:
   esbuild: true

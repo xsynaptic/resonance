@@ -3,3 +3,4 @@
 @import '@xsynaptic/plazmoid-player/theme.css' layer(theme.player);
 @import '@xsynaptic/plazmoid-player/icons.css' layer(theme.player);
 @import '@xsynaptic/plazmoid-player/player.css' layer(components.player);
+@import '@xsynaptic/plazmoid-player/pane.css' layer(components.player);

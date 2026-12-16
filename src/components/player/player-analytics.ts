@@ -52,7 +52,7 @@ export function trackControlPress(press: PlayerPress): void {
 
 	switch (press.action) {
 		case 'clear': {
-			// The tray reports Clear on an empty Queue too, where nothing was cleared
+			// Clear arrives on an empty Queue too, from the tray or the overlay, where nothing was cleared
 			if (press.trackCount === 0) return;
 
 			sendEvent('player-queue-clear', { origin: press.origin, trackCount: press.trackCount });

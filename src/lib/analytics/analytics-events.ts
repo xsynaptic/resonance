@@ -1,5 +1,5 @@
 import type { EventValue } from '@xsynaptic/analytics';
-import type { PressOrigin } from '@xsynaptic/plazmoid-core';
+import type { ListsOrigin, PressOrigin } from '@xsynaptic/plazmoid-core';
 
 import { createEventSender } from '@xsynaptic/analytics';
 import { createUmamiAttributes, umamiTransport } from '@xsynaptic/analytics/umami';
@@ -18,15 +18,15 @@ export interface AnalyticsEvents {
 	'player-overlay-open': undefined;
 	'player-panel-open': undefined;
 	'player-pause': { origin: PressOrigin; track: string };
-	'player-pick': { origin: 'tray'; track: string };
+	'player-pick': { origin: ListsOrigin; track: string };
 	'player-play': { isResume: boolean; isStandalone: boolean; origin: PressOrigin; track: string };
 	'player-play-rejected': PlayerDiagnosticPayload;
 	'player-previous': { origin: PressOrigin; track: string };
 	'player-queue-add': { origin: 'page'; track: string; trackCount: number };
-	'player-queue-clear': { origin: 'tray'; trackCount: number };
-	'player-queue-remove': { origin: 'tray'; track: string };
-	'player-queue-reorder': { origin: 'tray'; track: string };
-	'player-queue-shuffle': { isShuffling: boolean; origin: 'tray' };
+	'player-queue-clear': { origin: ListsOrigin; trackCount: number };
+	'player-queue-remove': { origin: ListsOrigin; track: string };
+	'player-queue-reorder': { origin: ListsOrigin; track: string };
+	'player-queue-shuffle': { isShuffling: boolean; origin: ListsOrigin };
 	'player-retry-recovered': PlayerDiagnosticPayload;
 	'player-stall': PlayerDiagnosticPayload;
 	'player-tray-open': undefined;

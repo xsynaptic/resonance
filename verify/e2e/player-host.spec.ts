@@ -172,7 +172,7 @@ test('a press plays at once, and the bar waits for its wave strip from the Libra
 	await visit(page, site.mixDetail);
 	await pressPlay(page);
 	await expectAdvancing(page, 1);
-	await expect(page.locator('pzm-root[data-pending]')).toHaveCount(1);
+	await expect(page.locator('pzm-root[data-pzm-pending]')).toHaveCount(1);
 	await expect(bar).toBeHidden();
 
 	held.resolve(undefined);
@@ -188,13 +188,11 @@ test.describe('under reduced motion', () => {
 	test("the site's motion reset leaves Play's loading ring running", async ({ page, site }) => {
 		await startLoading(page, site);
 
-		const cap = page.locator('.pzm-bar [data-pzm-essential-motion]');
+		const pulse = page.locator('.pzm-bar .pzm-button-spinner > [data-pzm-essential-motion]');
 
-		await expect(cap).toHaveCount(1);
+		await expect(pulse).toHaveCount(1);
 		await expect
-			.poll(() =>
-				cap.evaluate((element) => getComputedStyle(element, '::after').animationIterationCount),
-			)
+			.poll(() => pulse.evaluate((element) => getComputedStyle(element).animationIterationCount))
 			.toContain('infinite');
 	});
 });

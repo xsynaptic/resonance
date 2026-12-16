@@ -65,8 +65,8 @@ const specimenData = JSON.stringify({ items, labels, seekSeconds }).replaceAll(
 		note="Emulate <code>prefers-reduced-motion</code> for the loader and panel fallbacks."
 		source="@xsynaptic/plazmoid-core"
 	>
-		<Variant label="idle">
-			<pzm-root class="block" data-inventory-queue="idle">
+		<Variant label="standby">
+			<pzm-root class="block" data-inventory-queue="standby">
 				<pzm-bar></pzm-bar>
 			</pzm-root>
 		</Variant>
@@ -146,7 +146,7 @@ const specimenData = JSON.stringify({ items, labels, seekSeconds }).replaceAll(
 		</Variant>
 	</Specimen>
 	<Specimen
-		name="pzm-tray"
+		name="pzm-queue-list"
 		note="Drag a handle, or Alt+ArrowUp/Down on a focused one."
 		source="@xsynaptic/plazmoid-player"
 	>
@@ -205,7 +205,7 @@ const specimenData = JSON.stringify({ items, labels, seekSeconds }).replaceAll(
 	}
 
 	function seedSpecimen(store: PlayerStoreApi, view: ViewStoreApi, queue: string): void {
-		if (queue === 'idle') return;
+		if (queue === 'standby') return;
 		if (queue === 'error' || queue === 'loading') {
 			store.getState().playAt(0);
 			return;
@@ -213,6 +213,7 @@ const specimenData = JSON.stringify({ items, labels, seekSeconds }).replaceAll(
 
 		cueFirstPaused(store);
 		if (queue === 'tray') {
+			view.getState().setListsTab('queue');
 			view.getState().setTrayOpen(true);
 			return;
 		}

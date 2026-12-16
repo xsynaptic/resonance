@@ -22,7 +22,7 @@ pzm-root {
 	--pzm-title: var(--color-ink-200);
 	--pzm-meta: var(--color-ink-600);
 	--pzm-meta-hover: var(--color-ink-200);
-	--pzm-hint: var(--color-ink-700);
+	--pzm-empty: var(--color-ink-700);
 	--pzm-alert: var(--color-highlight-400);
 	--pzm-alert-icon: var(--color-highlight-600);
 	--pzm-clock: var(--color-accent-500);
@@ -39,7 +39,6 @@ pzm-root {
 	--pzm-play-glyph: var(--color-highlight-200);
 	--pzm-play-glyph-hover: var(--color-highlight-100);
 	--pzm-loader: var(--color-highlight-200);
-	--pzm-loader-track: var(--color-highlight-700);
 	--pzm-drag-handle: var(--color-surface-400);
 	--pzm-drag-handle-hover: var(--color-surface-300);
 	--pzm-current: var(--color-highlight-400);
@@ -88,12 +87,12 @@ pzm-root {
 }
 
 /* Hiding an empty bar is the host's call, so it sits here rather than in the player's sheet; the dock collapses to where `MainTopButton` sits with the flag off */
-pzm-root[data-empty] .pzm-bar {
+pzm-root[data-pzm-empty] .pzm-bar {
 	display: none;
 }
 
 /* A pending bar waits on the Library for its strip, so it arrives whole or as a plain groove */
-pzm-root[data-pending] .pzm-bar {
+pzm-root[data-pzm-pending] .pzm-bar {
 	display: none;
 }
 

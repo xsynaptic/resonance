@@ -17,6 +17,7 @@ Documents in `tasks/`, `tasks-backlog/`, `tasks-completed/` and `reference/` car
 - Imports go through the package's own `#*` subpath map with an explicit extension (`#lib/utils/routing.ts`), sibling files included; extensionless ones don't resolve.
 - Client storage keys take the `rez-` prefix in kebab-case and live in `src/components/main/main-storage-keys.ts`; a pre-paint inline script receives them through `define:vars`. The player's keys are `pzm-<namespace>-*`, from `playerStorageNamespace` there.
 - Code that touches `window` or another browser global goes under `src/components/**`; `src/lib/**` is build-time and server code, and ESLint fails browser globals there even when `astro check` passes.
+- The `@xsynaptic/plazmoid-*` packages are pinned at their last npm release and their source is now closed, so the site adapts to the player as shipped. A change only the player can make goes to the operator first, because copying player code into this public repo would publish it again.
 
 ## Styling
 

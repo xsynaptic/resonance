@@ -1,6 +1,4 @@
 ---
-import type { PlayerLabels } from '@xsynaptic/plazmoid-player';
-
 import type { MixQueueItem } from '#lib/collections/mixes/mixes-queue.ts';
 
 import Section from '#dev/inventory/inventory-section.astro';
@@ -9,17 +7,12 @@ import Variant from '#dev/inventory/inventory-variant.astro';
 
 interface Props {
 	items: Array<MixQueueItem>;
-	labels: PlayerLabels;
-	seekSeconds: number;
 }
 
-const { items, labels, seekSeconds } = Astro.props;
+const { items } = Astro.props;
 
 // Escaped so no title can close the script early
-const specimenData = JSON.stringify({ items, labels, seekSeconds }).replaceAll(
-	'<',
-	String.raw`\u003c`,
-);
+const specimenData = JSON.stringify({ items }).replaceAll('<', String.raw`\u003c`);
 ---
 
 <Section note="Every root holds its own store on a silent engine, so nothing plays." title="Player">
@@ -160,14 +153,14 @@ const specimenData = JSON.stringify({ items, labels, seekSeconds }).replaceAll(
 <script id="inventory-player" is:inline set:html={specimenData} type="application/json"></script>
 <script>
 	import type { PlayerStoreApi, PlayerUrls, Track } from '@xsynaptic/plazmoid-core';
-	import type { PlayerLabels, ViewStoreApi } from '@xsynaptic/plazmoid-player';
+	import type { ViewStoreApi } from '@xsynaptic/plazmoid-player';
 
 	import { createMemoryStorage, createPlayerStore } from '@xsynaptic/plazmoid-core';
 	import { createViewStore } from '@xsynaptic/plazmoid-player';
-	import { defaultIcons } from '@xsynaptic/plazmoid-player/icons';
 
 	import type { MixQueueItem } from '#lib/collections/mixes/mixes-queue.ts';
 
+	import { playerOptions, playerSeekSeconds } from '#components/player/player-options.ts';
 	import {
 		createLoadingEngine,
 		createSilentEngine,
@@ -182,8 +175,6 @@ const specimenData = JSON.stringify({ items, labels, seekSeconds }).replaceAll(
 
 	interface SpecimenData {
 		items: Array<MixQueueItem>;
-		labels: PlayerLabels;
-		seekSeconds: number;
 	}
 
 	const unqueued = new Set(['empty', 'muted', 'volume']);
@@ -227,7 +218,7 @@ const specimenData = JSON.stringify({ items, labels, seekSeconds }).replaceAll(
 		const source = page.querySelector('#inventory-player')?.textContent;
 		if (!source) return;
 
-		const { items, labels, seekSeconds } = JSON.parse(source) as SpecimenData;
+		const { items } = JSON.parse(source) as SpecimenData;
 
 		for (const root of page.querySelectorAll('pzm-root')) {
 			const queue = root.dataset.inventoryQueue;
@@ -237,13 +228,11 @@ const specimenData = JSON.stringify({ items, labels, seekSeconds }).replaceAll(
 			const view = createViewStore({ storage: createMemoryStorage() });
 			const urls = specimenUrls(items, queue);
 
-			root.icons = defaultIcons;
+			Object.assign(root, playerOptions);
 			root.isOverlayEnabled = root.dataset.inventoryOverlay !== 'off';
-			root.isScopeEnabled = true;
-			root.labels = labels;
 			root.store = store;
 			root.view = view;
-			store.getState().configure({ seekSeconds, urls });
+			store.getState().configure({ seekSeconds: playerSeekSeconds, urls });
 
 			if (!unqueued.has(queue)) {
 				store.getState().loadQueue(specimenItems(items, queue));

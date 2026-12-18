@@ -10,6 +10,7 @@ pzm-root {
 	--pzm-texture-image: url('/patterns/maze.svg');
 	--pzm-texture-size: 48px;
 	--pzm-popover: var(--color-surface-900);
+	--pzm-screen-glass: var(--color-surface-900);
 	--pzm-hover: var(--color-surface-500);
 	--pzm-border: var(--color-surface-700);
 	--pzm-pill: var(--color-surface-500);
@@ -76,6 +77,7 @@ pzm-root {
 	--pzm-volume-dimmed: var(--color-highlight-700);
 	--pzm-shadow-popover: var(--shadow-popover);
 	--pzm-font-mono: var(--font-mono);
+	--pzm-control-gap: 0.5rem;
 }
 
 .pzm-overlay-body {

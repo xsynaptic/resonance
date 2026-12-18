@@ -12,7 +12,6 @@ import type { IconId } from '#lib/utils/icon-types.ts';
 import type { LinkedName, TitledCollectionKey } from '#lib/utils/terms.ts';
 import type { WorkTitle } from '#lib/utils/work-title.ts';
 
-import { getPlayerLabels } from '#components/player/player-labels.ts';
 import { getCatalog } from '#lib/catalog/catalog-data.ts';
 import { getDownloadCount } from '#lib/collections/downloads/downloads-data.ts';
 import { hasMixTimestamps } from '#lib/collections/mixes/mixes-cue.ts';
@@ -145,7 +144,6 @@ export async function getInventoryFixtures() {
 		mixItems,
 		openGraphCards: await getSampleOpenGraphCards(),
 		playerItems: [...(mix?.queueItem ? [mix.queueItem] : []), itemWithoutPeaks],
-		playerLabels: getPlayerLabels(),
 		regionTree: await getDirectoryTerms('regions'),
 		relatedItems: [...mixItems.slice(0, 3), ...reviewItems.slice(0, 3), ...postItems.slice(0, 2)],
 		review: await sampleReview(),

@@ -1,7 +1,6 @@
 ---
 import AudioLinks from '#components/parts/audio-links.astro';
 import PlayerControls from '#components/player/player-controls.astro';
-import { seekSeconds } from '#components/player/player-labels.ts';
 import { getInventoryFixtures } from '#dev/inventory/inventory-fixtures.ts';
 import InventoryLayout from '#dev/inventory/inventory-layout.astro';
 import PlayerSection from '#dev/inventory/inventory-player.astro';
@@ -9,7 +8,7 @@ import Section from '#dev/inventory/inventory-section.astro';
 import Specimen from '#dev/inventory/inventory-specimen.astro';
 import Variant from '#dev/inventory/inventory-variant.astro';
 
-const { mix, playerItems, playerLabels } = await getInventoryFixtures();
+const { mix, playerItems } = await getInventoryFixtures();
 ---
 
 <InventoryLayout sectionTitles={['Audio', 'Player']} title="Player">
@@ -35,5 +34,5 @@ const { mix, playerItems, playerLabels } = await getInventoryFixtures();
 			</Variant>
 		</Specimen>
 	</Section>
-	<PlayerSection items={playerItems} labels={playerLabels} seekSeconds={seekSeconds} />
+	<PlayerSection items={playerItems} />
 </InventoryLayout>

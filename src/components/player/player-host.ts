@@ -1,35 +1,19 @@
 import type { PlayerStoreApi, PlayerUrls } from '@xsynaptic/plazmoid-core';
-import type { PlayerLabels } from '@xsynaptic/plazmoid-player';
 import type { AstroPlayerConfig } from '@xsynaptic/plazmoid-player/astro';
 
-import { defaultIcons } from '@xsynaptic/plazmoid-player/icons';
+import { readPlayerSettings } from '@xsynaptic/plazmoid-player/astro';
 
 import type { MixQueueItem } from '#lib/collections/mixes/mixes-queue.ts';
 
-interface PlayerBarConfig {
-	labels: PlayerLabels;
-	libraryUrl: string;
-	seekSeconds: number;
-	stylesheetUrl: string;
-}
-
-const configChecks = {
-	labels: (value) => typeof value === 'object' && value !== null,
-	libraryUrl: (value) => typeof value === 'string',
-	seekSeconds: (value) => typeof value === 'number',
-	stylesheetUrl: (value) => typeof value === 'string',
-} satisfies Record<keyof PlayerBarConfig, (value: unknown) => boolean>;
+import { playerOptions, playerSeekSeconds } from '#components/player/player-options.ts';
 
 const libraryTimeoutMs = 10_000;
 
 type Library = Map<string, MixQueueItem>;
 
 export function configurePlayer(_host: Element, data: unknown): AstroPlayerConfig {
-	if (!isPlayerBarConfig(data))
-		throw new Error('The player host carries no script of labels and options');
-
-	const { labels, libraryUrl, seekSeconds, stylesheetUrl } = data;
-	const loadLibrary = createLibraryLoader(libraryUrl);
+	const { stylesheetUrl } = readPlayerSettings(data);
+	const loadLibrary = createLibraryLoader(readLibraryUrl(data));
 	let prefetched: Promise<Library | undefined> | undefined;
 
 	return {
@@ -49,8 +33,8 @@ export function configurePlayer(_host: Element, data: unknown): AstroPlayerConfi
 				},
 			};
 		},
-		player: { icons: defaultIcons, isScopeEnabled: true, labels },
-		seekSeconds,
+		player: playerOptions,
+		seekSeconds: playerSeekSeconds,
 		stylesheetUrl,
 		urls: (store) => {
 			const refreshQueue = queueRefresher(store);
@@ -129,8 +113,13 @@ async function fetchLibrary(url: string): Promise<Library> {
 	return new Map(entries.map((entry) => [entry.press.trackId, entry]));
 }
 
-function isPlayerBarConfig(data: unknown): data is PlayerBarConfig {
-	if (typeof data !== 'object' || data === null) return false;
+function readLibraryUrl(data: unknown): string {
+	if (typeof data !== 'object' || data === null || !('libraryUrl' in data))
+		throw new TypeError("The player host's script has no libraryUrl");
+	if (typeof data.libraryUrl !== 'string')
+		throw new TypeError(
+			"The player host's script sets libraryUrl to something other than a string",
+		);
 
-	return Object.entries(configChecks).every(([key, check]) => check(Reflect.get(data, key)));
+	return data.libraryUrl;
 }

@@ -4,8 +4,6 @@ import type { ViewStoreApi } from '@xsynaptic/plazmoid-player';
 
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
-import { getPlayerLabels } from '#components/player/player-labels.ts';
-
 const analytics = vi.hoisted(() => ({ trackControlPress: vi.fn(), trackPlayerEvent: vi.fn() }));
 const stats = vi.hoisted(() => ({ bindPlayerStats: vi.fn() }));
 
@@ -31,9 +29,7 @@ const libraryEntry = {
 const host = document.createElement('div');
 
 const hostData = {
-	labels: getPlayerLabels(),
 	libraryUrl: '/api/player/library.json?v=abc',
-	seekSeconds: 30,
 	stylesheetUrl: 'data:text/css,',
 };
 
@@ -55,13 +51,13 @@ afterEach(() => {
 });
 
 describe('configurePlayer', () => {
-	test('the bar shows the scope and the seek step, presses and events are tracked, and stats bind once ready', async () => {
+	test('presses and events are tracked, and stats bind once ready', async () => {
 		vi.stubGlobal(
 			'fetch',
 			vi.fn(() => Promise.reject(new TypeError('Failed to fetch'))),
 		);
 
-		const { load, player, seekSeconds, stylesheetUrl } = configurePlayer(host, hostData);
+		const { load, stylesheetUrl } = configurePlayer(host, hostData);
 		const hooks = await load?.();
 
 		hooks?.onReady?.({
@@ -71,8 +67,6 @@ describe('configurePlayer', () => {
 			view: {} as ViewStoreApi,
 		});
 
-		expect(player).toMatchObject({ isScopeEnabled: true });
-		expect(seekSeconds).toBe(30);
 		expect(stylesheetUrl).toBe('data:text/css,');
 		expect(hooks?.onEvent).toBe(analytics.trackPlayerEvent);
 		expect(hooks?.onPress).toBe(analytics.trackControlPress);
@@ -82,11 +76,12 @@ describe('configurePlayer', () => {
 	test('a host with no script, or one of another shape, is refused before anything reads it', () => {
 		const { libraryUrl: _libraryUrl, ...withoutLibrary } = hostData;
 
-		expect(() => configurePlayer(host, undefined)).toThrow('no script of labels and options');
-		expect(() => configurePlayer(host, withoutLibrary)).toThrow('no script of labels and options');
-		expect(() => configurePlayer(host, { ...hostData, labels: 'Play' })).toThrow(
-			'no script of labels and options',
+		expect(() => configurePlayer(host, undefined)).toThrow(TypeError);
+		expect(() => configurePlayer(host, withoutLibrary)).toThrow('has no libraryUrl');
+		expect(() => configurePlayer(host, { ...hostData, libraryUrl: 42 })).toThrow(
+			'sets libraryUrl to something other than a string',
 		);
+		expect(() => configurePlayer(host, { ...hostData, stylesheetUrl: 42 })).toThrow(TypeError);
 	});
 
 	test('the Library refreshes the stored Queue with its press rows, and answers for detail', async () => {

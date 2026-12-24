@@ -26,8 +26,14 @@
 		"validate-content": "astro sync >&2 && pnpm -F @xsynaptic/scripts validate-content",
 		"scripts": "pnpm --silent -C packages/scripts"
 	},
+	"size-limit": [
+		{
+			"path": "node_modules/.cache/css-size/main.css",
+			"limit": "14 kB"
+		}
+	],
 	"imports": {
-		"#astro-comments.config.ts": "./astro-comments.config.ts",
+		"#config/*": "./config/*",
 		"#e2e/*": "./verify/e2e/*",
 		"#worker/*": "./worker/*",
 		"#*": "./src/*"
@@ -51,6 +57,7 @@
 		"@fast-check/vitest": "^0.6.2",
 		"@pagefind/component-ui": "^1.6.0",
 		"@playwright/test": "^1.66.0",
+		"@size-limit/file": "^14.3.0",
 		"@stryker-mutator/core": "^10.1.1",
 		"@stryker-mutator/vitest-runner": "^10.1.1",
 		"@tailwindcss/vite": "^4.3.5",
@@ -87,9 +94,11 @@
 		"sanitize-html": "^2.19.0",
 		"satteri": "^0.11.7",
 		"sharp": "^0.35.6",
+		"size-limit": "^14.3.0",
 		"stylelint": "^18.2.0",
 		"tailwindcss": "^4.3.5",
 		"typescript": "^6.0.3",
+		"vite": "^8.4.5",
 		"vitest": "^5.1.2",
 		"wrangler": "^4.175.0",
 		"zod": "^4.6.7"

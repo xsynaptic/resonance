@@ -18,6 +18,8 @@ export const openGraphHomeId = 'homepage';
 // Resolved against the content package's `media/`, like a Featured Image in frontmatter
 export const openGraphHomeImageId = '2019/synaptic-fx-round-1.jpg';
 
+export const commentsSnapshotPath = 'node_modules/.cache/comments';
+
 export const sitemapLastmodPath = './.cache/sitemap-lastmod.json';
 
 // The brand line on every OG card, and the site title the app reads as `site.title`

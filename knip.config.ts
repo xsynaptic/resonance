@@ -8,6 +8,7 @@ export default {
 	workspaces: {
 		'.': {
 			entry: [
+				'astro-comments.config.ts',
 				// MDX auto-import components; referenced via satteri-auto-import, not static imports
 				'src/components/mdx/**/*.astro',
 				// The inventory and the dev audio routes; injected by entrypoint string, not imported

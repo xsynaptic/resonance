@@ -1,6 +1,7 @@
 import { d1HttpStore, miniflareD1File } from '@xsynaptic/astro-comments/cloudflare/node';
 import { defineCommentsConfig } from '@xsynaptic/astro-comments/config';
 import { sqliteFileStore } from '@xsynaptic/astro-comments/sqlite';
+import { commentsSnapshotPath } from '@xsynaptic/shared/constants';
 import { globSync } from 'node:fs';
 import path from 'node:path';
 
@@ -14,7 +15,7 @@ export default defineCommentsConfig({
 	ignoredOrphans: draftThreads,
 	owners: { basilisk: [process.env.COMMENTS_OWNER_EMAIL] },
 	publishEmailHash: true,
-	snapshotDirectory: 'node_modules/.cache/comments',
+	snapshotDirectory: commentsSnapshotPath,
 	stores: {
 		local: sqliteFileStore(miniflareD1File({ databaseId, persistTo: '.wrangler/state' })),
 		remote: d1HttpStore({

@@ -2,15 +2,8 @@
 import type { Page } from 'astro';
 
 import type { ContentCatalogItem } from '#lib/catalog/catalog-types.ts';
-import type { SelectionValue } from '#lib/schemas/selections.ts';
 import type { LinkedName } from '#lib/utils/terms.ts';
 
-import EmbedMixcloud from '#components/embed/embed-mixcloud.astro';
-import EmbedSoundcloud from '#components/embed/embed-soundcloud.astro';
-import EmbedYoutube from '#components/mdx/embed-youtube.astro';
-import ImgGroup from '#components/mdx/img-group.astro';
-import Img from '#components/mdx/img.astro';
-import Quotation from '#components/mdx/quotation.astro';
 import Selections from '#components/mdx/selections.astro';
 import TrackList from '#components/mdx/track-list.astro';
 import AudioCounts from '#components/parts/audio-counts.astro';
@@ -33,6 +26,7 @@ import SectionDetailHeader from '#components/sections/section-detail-header.astr
 import SectionHome from '#components/sections/section-home.astro';
 import SectionPostExcerpt from '#components/sections/section-post-excerpt.astro';
 import SectionRelated from '#components/sections/section-related.astro';
+import InventoryContentBlocks from '#dev/inventory/inventory-content-blocks.astro';
 import { getInventoryFixtures } from '#dev/inventory/inventory-fixtures.ts';
 import InventoryLayout from '#dev/inventory/inventory-layout.astro';
 import Section from '#dev/inventory/inventory-section.astro';
@@ -47,23 +41,17 @@ const {
 	card,
 	cardWork,
 	excerpt,
-	groupedTracks,
 	heroPath,
 	iconIds,
-	imagePaths,
 	labels,
 	mix,
-	mixcloudUrl,
 	mixItems,
 	regionTree,
 	relatedItems,
 	review,
-	selections,
-	soundcloudUrl,
 	styles,
 	themes,
 	vocabulary,
-	youtubeUrl,
 } = await getInventoryFixtures();
 
 function toDirectoryTerms(terms: Array<LinkedName>) {
@@ -98,20 +86,6 @@ const paginationPage: Page<ContentCatalogItem> = {
 };
 
 const paginationYears = ['2013', '2011', '2009'];
-
-// A selection's anchor id comes from its entry, so each order variant takes its own rows
-const unorderedSelections = selections.slice(0, 3);
-const orderedSelections = selections.slice(3, 6);
-const countdownSelections = selections.slice(6, 9);
-
-// Every field written inline, the authoring mode that needs no entry behind it
-const inlineSelection: SelectionValue = {
-	artists: 'A Free-Text Artist',
-	discogsUrl: 'https://www.discogs.com/',
-	labels: ['An Uncatalogued Label'],
-	title: 'A Release Named Inline',
-	year: '2003',
-};
 ---
 
 <InventoryLayout
@@ -126,158 +100,7 @@ const inlineSelection: SelectionValue = {
 	]}
 	title="Components"
 >
-	<Section title="Content blocks">
-		<Specimen name="Img" note="Below 40rem a float stacks." source="src/components/mdx/img.astro">
-			<Variant label="align='right' size='small'">
-				<div class="prose-root content-measure">
-					{imagePaths[0] ? <Img align="right" size="small" src={imagePaths[0]} /> : undefined}
-					<Quotation author="Erik Davis" title="Hedonic Tantra" year="2004">
-						Whether or not Goa is the core source of rave spirituality, the freak colony has grown
-						into a spiritual origin, a source. But this does not make it simply another myth.
-					</Quotation>
-					<p>
-						A paragraph after the quotation runs beside the image until it clears the bottom edge,
-						then takes the full measure again. It needs to be long enough to wrap beneath the float,
-						which is the case a single quotation never shows: body copy continuing past a small
-						illustration rather than ending beside it. The float is capped at half the column and at
-						the width of its source, so a narrow original never stretches to fill its size. Past the
-						bottom edge the lines lengthen back to the full column, which is the point of a float:
-						the image illustrates a passage without claiming a whole row of the page. Two full lines
-						down here are what show the measure returning, because a single short line below the
-						float could as easily be the paragraph ending where the image happens to end.
-					</p>
-				</div>
-			</Variant>
-			<Variant label="align='left' size='medium', captioned">
-				<div class="prose-root content-measure">
-					{imagePaths[1] ? (
-						<Img align="left" size="medium" src={imagePaths[1]}>
-							A caption wraps to the width of the image it sits under.
-						</Img>
-					) : undefined}
-					<Quotation author="Goa Gil">
-						We're delving to the same place and trying to bring the same thing forth, but with the
-						technology of the 21st century.
-					</Quotation>
-					<p>
-						On the left the float pushes body copy toward the right edge, and the gap sits on its
-						inline end instead. A caption travels with the frame, so it takes the same width as the
-						image above it. Once the text passes the bottom of the figure it returns to the full
-						measure, and the entry contains the float however short the copy beside it runs. The
-						caption counts toward the height the copy has to clear, so a captioned float holds a
-						narrow column of text beside it for longer than a bare image of the same size. Short
-						copy beside a tall figure is the common case in older Posts, where one paragraph
-						introduces a record sleeve and the next begins below it, so the specimen runs long
-						enough to show both. Below the figure these last lines run the full column again. A
-						float with nothing after it would leave that case untested, which is why the paragraph
-						keeps going past the caption.
-					</p>
-				</div>
-			</Variant>
-			<Variant label="no align, captioned">
-				<div class="prose-root">
-					{heroPath ? (
-						<Img src={heroPath}>A caption, written as the tag's children.</Img>
-					) : undefined}
-				</div>
-			</Variant>
-		</Specimen>
-		<Specimen
-			name="ImgGroup"
-			note="Columns follow the image count: 4, then 3, then 2."
-			source="src/components/mdx/img-group.astro"
-		>
-			<div class="prose-root">
-				<ImgGroup imageCount={imagePaths.length}>
-					{imagePaths.map((path) => (
-						<Img src={path} />
-					))}
-				</ImgGroup>
-			</div>
-		</Specimen>
-		<Specimen
-			name="Quotation"
-			note="<code>url</code> links the title and sets <code>cite</code>."
-			source="src/components/mdx/quotation.astro"
-		>
-			<Variant label="author, title, year, url">
-				<div class="prose-root">
-					<Quotation
-						author="Erik Davis"
-						title="Hedonic Tantra"
-						url="/inventory/components/#content-blocks"
-						year="2004"
-					>
-						Whether or not Goa is the core source of rave spirituality, the freak colony has grown
-						into a spiritual origin, a source.
-					</Quotation>
-				</div>
-			</Variant>
-			<Variant label="author alone">
-				<div class="prose-root">
-					<Quotation author="Goa Gil">
-						We're delving to the same place and trying to bring the same thing forth.
-					</Quotation>
-				</div>
-			</Variant>
-		</Specimen>
-		<Specimen
-			name="TrackList"
-			note="Numeral and time columns appear from 40rem; a Mix's <code>timestamp</code> never renders."
-			source="src/components/mdx/track-list.astro"
-		>
-			<Variant label="from a Mix">
-				<div class="prose-root">
-					<TrackList tracks={mix?.tracks.slice(0, 6)} />
-				</div>
-			</Variant>
-			<Variant label="grouped, hand-built">
-				<div class="prose-root">
-					<TrackList tracks={groupedTracks} />
-				</div>
-			</Variant>
-		</Specimen>
-		<Specimen name="Selections" source="src/components/mdx/selections.astro">
-			<Variant label="order='unordered' (default)">
-				<div class="prose-root">
-					<Selections items={unorderedSelections} />
-				</div>
-			</Variant>
-			<Variant label="order='ordered'">
-				<div class="prose-root">
-					<Selections items={orderedSelections} order="ordered" />
-				</div>
-			</Variant>
-			<Variant label="order='countdown'">
-				<div class="prose-root">
-					<Selections items={countdownSelections} order="countdown" />
-				</div>
-			</Variant>
-			<Variant label="every field inline, no entryId">
-				<div class="prose-root">
-					<Selections items={[inlineSelection]} />
-				</div>
-			</Variant>
-		</Specimen>
-		<Specimen name="YouTube" source="src/components/mdx/embed-youtube.astro">
-			{youtubeUrl ? <EmbedYoutube url={youtubeUrl} /> : undefined}
-		</Specimen>
-		<Specimen name="Mixcloud" source="src/components/embed/embed-mixcloud.astro">
-			{mixcloudUrl ? (
-				<>
-					<Variant label="default">
-						<EmbedMixcloud url={mixcloudUrl} />
-					</Variant>
-					<Variant label="mini">
-						<EmbedMixcloud mini={true} url={mixcloudUrl} />
-					</Variant>
-				</>
-			) : undefined}
-		</Specimen>
-		<Specimen name="Soundcloud" source="src/components/embed/embed-soundcloud.astro">
-			{soundcloudUrl ? <EmbedSoundcloud url={soundcloudUrl} /> : undefined}
-		</Specimen>
-	</Section>
+	<InventoryContentBlocks />
 	<Section title="Buttons, icons and dividers">
 		<Specimen name="Button" source="src/components/parts/button.astro">
 			<Variant label="as='a'">

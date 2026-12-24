@@ -13,9 +13,10 @@ import { imageCachePath, sitemapLastmodPath } from '@xsynaptic/shared/constants'
 import { getUrlPathIndexing } from '@xsynaptic/shared/sitemap';
 import { defineConfig, envField, fontProviders } from 'astro/config';
 
-import devAudio from '#dev/audio/audio-integration.ts';
-import devInventory from '#dev/inventory/inventory-integration.ts';
-import { shikiTheme } from '#lib/utils/shiki-theme.ts';
+import devAudio from './config/audio-integration.ts';
+import { cssTarget } from './config/css-target.ts';
+import devInventory from './config/inventory-integration.ts';
+import { shikiTheme } from './config/shiki-theme.ts';
 
 // `astro:env` is unavailable while the config evaluates, hence `process.env`
 const siteUrl = process.env.DEPLOY_SITE_URL ?? 'https://djbasilisk.com/';
@@ -127,7 +128,7 @@ export default defineConfig({
 		build: {
 			assetsInlineLimit: 1024,
 			// Astro sets `target: 'esnext'`, which `cssTarget` inherits, so Lightning CSS would add no prefixes
-			cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'],
+			cssTarget,
 		},
 		define: {
 			'import.meta.env.BUILD_VERSION': JSON.stringify(Date.now().toString()),

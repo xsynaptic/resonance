@@ -29,13 +29,12 @@
 		"policy-violation": "off",
 		"unused-component-props": "error",
 	},
+	"overrides": [{ "files": ["src/dev/inventory/**"], "rules": { "css-token-drift": "off" } }],
 	"health": {
 		// Zero disables CRAP, which fallow otherwise estimates without coverage data
 		"maxCrap": 0,
 		"maxCognitive": 12,
 		"maxFileLines": 500,
-		// Inventory specimens take one-off sizes with no scale step
-		"ignore": ["src/dev/**"],
 	},
 	"duplicates": {
 		"minTokens": 30,
@@ -45,6 +44,7 @@
 	},
 	"boundaries": {
 		"zones": [
+			{ "name": "config", "patterns": ["*.config.{ts,mjs}", "config/**"] },
 			{ "name": "packages", "patterns": ["packages/**"] },
 			{ "name": "dev", "patterns": ["src/dev/**"] },
 			{ "name": "lib", "patterns": ["src/lib/**", "src/constants.ts", "src/env.d.ts"] },
@@ -63,9 +63,10 @@
 		// Unzoned files are unrestricted both ways, so every analyzed file needs a zone
 		"coverage": {
 			"requireAllFiles": true,
-			"allowUnmatched": ["**/*.config.{ts,mjs}", "verify/**"],
+			"allowUnmatched": ["verify/**"],
 		},
 		"rules": [
+			{ "from": "config", "allow": ["config", "packages"] },
 			// Vite/Rolldown build breaks when packages import the app at runtime
 			{ "from": "packages", "allow": [], "allowTypeOnly": ["lib"] },
 			{ "from": "lib", "allow": ["packages"] },

@@ -1,6 +1,6 @@
 import type { AstroIntegration } from 'astro';
 
-import { inventoryPages, inventoryRoute } from '#dev/inventory/inventory-pages.ts';
+import { inventoryPages, inventoryRoute } from '#config/inventory-pages.ts';
 
 export default function devInventory(): AstroIntegration {
 	return {

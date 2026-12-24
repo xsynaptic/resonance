@@ -26,12 +26,6 @@
 		"validate-content": "astro sync >&2 && pnpm -F @xsynaptic/scripts validate-content",
 		"scripts": "pnpm --silent -C packages/scripts"
 	},
-	"size-limit": [
-		{
-			"path": "node_modules/.cache/css-size/main.css",
-			"limit": "14 kB"
-		}
-	],
 	"imports": {
 		"#config/*": "./config/*",
 		"#e2e/*": "./verify/e2e/*",

@@ -75,7 +75,7 @@
 		"@xsynaptic/web-components": "^0.2.0",
 		"eslint": "^10.17.0",
 		"eslint-plugin-jsx-a11y": "^6.10.2",
-		"fallow": "^3.58.0",
+		"fallow": "^4.0.1",
 		"globals": "^17.15.0",
 		"happy-dom": "^21.0.4",
 		"knip": "^6.56.2",

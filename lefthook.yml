@@ -31,11 +31,11 @@ check:
                   run: tsc --noEmit -p worker
           - name: unused
             run: knip
-          # Dead code stays with knip except component props, which knip can't see
-          - name: props
-            run: fallow dead-code --unused-component-props --quiet
+          # Dead code stays with knip except component props and test-only exports, which knip can't see
+          - name: dead-code
+            run: fallow dead-code --only-rules unused-component-prop,suppressions,test-only-export --quiet
           - name: dupes
-            run: fallow dupes --quiet
+            run: fallow duplication --quiet
           # Health prints its report even at zero findings, so output shows only on failure
           - name: complexity
             run: out=$(fallow health --complexity --quiet 2>&1) || { printf '%s\n' "$out"; exit 1; }
@@ -76,10 +76,10 @@ fix:
                   run: tsc --noEmit -p worker
           - name: unused
             run: knip
-          - name: props
-            run: fallow dead-code --unused-component-props --quiet
+          - name: dead-code
+            run: fallow dead-code --only-rules unused-component-prop,suppressions,test-only-export --quiet
           - name: dupes
-            run: fallow dupes --quiet
+            run: fallow duplication --quiet
           - name: complexity
             run: out=$(fallow health --complexity --quiet 2>&1) || { printf '%s\n' "$out"; exit 1; }
           - name: styling

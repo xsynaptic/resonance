@@ -26,6 +26,7 @@ export async function measureLoudness(file: string): Promise<LoudnessMeasurement
 	return parseEbur128(result.stderr);
 }
 
+// fallow-ignore-next-line test-only-export -- The parsing is tested without running ffmpeg
 export function parseEbur128(stderr: string): LoudnessMeasurement {
 	const summaryStart = stderr.lastIndexOf('Summary:');
 	if (summaryStart === -1) throw new Error('ebur128 produced no summary');

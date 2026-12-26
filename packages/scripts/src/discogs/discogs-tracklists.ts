@@ -52,6 +52,7 @@ interface TrackDraft {
 	title: string;
 }
 
+// fallow-ignore-next-line test-only-export -- The naming is tested without calling Discogs
 export function toArtistName(credits: Array<DiscogsArtistCredit>): string {
 	let name = '';
 
@@ -65,6 +66,7 @@ export function toArtistName(credits: Array<DiscogsArtistCredit>): string {
 }
 
 // Round-tripping the document leaves every untouched key byte-identical, verified across the corpus
+// fallow-ignore-next-line test-only-export -- The tests read and write an entry back without a file on disk
 export function toEntry(source: string): Entry | undefined {
 	const lines = source.split('\n');
 	const fenceIndex = lines.indexOf(frontmatterFence, 1);
@@ -78,6 +80,7 @@ export function toEntry(source: string): Entry | undefined {
 	};
 }
 
+// fallow-ignore-next-line test-only-export -- The tests read and write an entry back without a file on disk
 export function toSource(entry: Entry): string {
 	const body = entry.body.includes('<TrackList')
 		? entry.body
@@ -90,6 +93,7 @@ export function toSource(entry: Entry): string {
 }
 
 // Discogs carries no per-track label or year, so a track emits artists, title and duration only
+// fallow-ignore-next-line test-only-export -- The conversion is tested without calling Discogs
 export function toTracklist(
 	release: DiscogsRelease,
 	location: string,

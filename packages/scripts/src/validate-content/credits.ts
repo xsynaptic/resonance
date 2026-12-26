@@ -25,6 +25,7 @@ const nestedCreditFields = {
 } as const;
 
 // A credit that carries an id but resolves to nothing only `console.warn`s at build, so it ships
+// fallow-ignore-next-line test-only-export -- The validator around it prints a report; the tests check the issues it collects
 export function collectCreditIssues(entries: Array<ContentEntry>, catalog: Array<ContentEntry>) {
 	const idsByCollection = getIdsByCollection(catalog);
 

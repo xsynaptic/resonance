@@ -12,6 +12,7 @@ interface MissingImageIssue {
 	location: string;
 }
 
+// fallow-ignore-next-line test-only-export -- The validator around it prints a report; the tests check the issues it collects
 export function collectMissingImageIssues(
 	entries: Array<ContentEntry>,
 	mediaFiles: ReadonlySet<string>,

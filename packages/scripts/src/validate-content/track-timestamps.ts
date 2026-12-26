@@ -19,6 +19,7 @@ interface TimestampIssue {
 // Timestamps become cue sheet `INDEX` values; the schema enforces their shape, not their order
 // A group is its own audio file, so order is checked within a group and never across
 // A flat list restarting at zero is the extractor's lossy multi-tracklist merge, and is still an issue
+// fallow-ignore-next-line test-only-export -- The validator around it prints a report; the tests check the issues it collects
 export function collectTimestampIssues(entries: Array<ContentEntry>) {
 	return entries.flatMap((entry) => collectEntryTimestampIssues(entry));
 }

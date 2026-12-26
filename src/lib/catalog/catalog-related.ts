@@ -283,6 +283,7 @@ function referenceKeys(
 	return (references ?? []).map((reference) => termKey(vocabulary, reference.id));
 }
 
+// fallow-ignore-next-line test-only-export -- The tests compare two scores directly rather than the order they produce
 export function scoreCandidate(
 	entry: RelatedProfile,
 	candidate: RelatedProfile,

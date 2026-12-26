@@ -22,6 +22,7 @@ export function isActiveNavigationItem(item: NavigationItem, pathname: string): 
 }
 
 // External URLs are never a page in this site, so they never take the active state
+// fallow-ignore-next-line test-only-export -- The path rule is tested on its own, without a menu around it
 export function isActiveNavigationPath(url: string | undefined, pathname: string): boolean {
 	if (!url || url.startsWith('http')) return false;
 

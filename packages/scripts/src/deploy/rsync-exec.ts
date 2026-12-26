@@ -49,6 +49,7 @@ const sshOptions = [
 	'ControlPersist=60',
 ];
 
+// fallow-ignore-next-line test-only-export -- The arguments are tested without running rsync
 export function buildRsyncArgs(
 	source: Array<string> | string,
 	destination: string,
@@ -69,6 +70,7 @@ export function buildRsyncArgs(
 	];
 }
 
+// fallow-ignore-next-line test-only-export -- The parsing is tested without running rsync
 export function parseRsyncChange(line: string): RsyncChange | undefined {
 	const path = line.slice(itemizePrefixLength);
 

@@ -30,7 +30,7 @@ const posts = await Promise.all(
 	}),
 );
 
-// fallow-ignore-next-line code-duplication
+// fallow-ignore-next-line code-duplication -- archive-detail builds its page schema the same way, from a title and breadcrumbs of its own
 const pageUrl = getAbsoluteUrl(Astro.url.pathname);
 const schemas =
 	page.currentPage === 1 ? buildCollectionGraph({ description, title, url: pageUrl }) : undefined;

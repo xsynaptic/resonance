@@ -38,6 +38,7 @@ export function createEntryDescriptionFunction({ cache }: { cache: Cache<string>
 }
 
 // Whole blocks only, so the clip never lands inside a link or an emphasis span
+// fallow-ignore-next-line test-only-export -- The cut is tested before the text becomes a description
 export function toDescriptionSource(body: string): string {
 	const [aboveFold = ''] = body.split(/<More\s*\/>/, 1);
 	const blocks = stripMdxComponents(aboveFold).split(/\n\s*\n/);

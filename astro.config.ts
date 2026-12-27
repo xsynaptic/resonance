@@ -130,9 +130,6 @@ export default defineConfig({
 			// Astro sets `target: 'esnext'`, which `cssTarget` inherits, so Lightning CSS would add no prefixes
 			cssTarget,
 		},
-		define: {
-			'import.meta.env.BUILD_VERSION': JSON.stringify(Date.now().toString()),
-		},
 		plugins: [tailwindcss()],
 		server: {
 			watch: {

@@ -8,8 +8,8 @@ import { createUmamiAttributes, umamiTransport } from '@xsynaptic/analytics/umam
 type PlayerDiagnosticPayload = Record<string, EventValue>;
 
 export interface AnalyticsEvents {
-	'build-version-reload': { staleHours: number };
 	'cue-sheet-download': { mix: string };
+	'deploy-refresh': undefined;
 	'player-chunk-error': { chunk: string; reason: 'import' | 'offline' };
 	'player-crossing': PlayerDiagnosticPayload;
 	'player-error': { stage?: string; status: string; track?: string };

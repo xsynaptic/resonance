@@ -25,6 +25,27 @@ export const routes = {
 	postsIndex: '/posts/',
 } as const;
 
+export const pageKindPaths = [
+	'/',
+	routes.mixesIndex,
+	routes.mixesIndexPage2,
+	routes.archiveIndex,
+	'/archive/2005/',
+	'/artists/',
+	'/artists/adam-beyer/',
+	'/eras/1990s/',
+	'/labels/blue-room-released/',
+	'/regions/africa/',
+	'/reviews/',
+	'/series/',
+	'/series/esoteric-expanse/',
+	'/styles/ambient/',
+	'/themes/charts/',
+	'/ektoplazm-beginners-guide/',
+	'/about/',
+	'/no-such-page/',
+];
+
 function readDevServerUrl(): string {
 	const { url } = JSON.parse(readFileSync('.astro/dev.json', 'utf8')) as { url: string };
 

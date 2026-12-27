@@ -11,10 +11,10 @@ import { ClientRouter } from 'astro:transitions';
 import type { Thing } from '#lib/utils/seo-structured-data.ts';
 
 import MainAnalytics from '#components/main/main-analytics.astro';
-import MainBuildVersion from '#components/main/main-build-version.astro';
 import MainFooter from '#components/main/main-footer.astro';
 import MainHeader from '#components/main/main-header.astro';
 import MainProgressLoading from '#components/main/main-progress-loading.astro';
+import MainRefresh from '#components/main/main-refresh.astro';
 import MainSkipLink from '#components/main/main-skip-link.astro';
 import MainSprites from '#components/main/main-sprites.astro';
 import MainTopButton from '#components/main/main-top-button.astro';
@@ -108,7 +108,7 @@ const heroSlot = await renderSlot(Astro.slots, 'hero');
 		<meta content="@djbasilisk" name="twitter:site" />
 		<MainAnalytics />
 		<ClientRouter />
-		<MainBuildVersion />
+		<MainRefresh />
 	</head>
 	<body class="relative flex min-h-screen flex-col">
 		<MainProgressLoading />

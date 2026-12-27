@@ -1,6 +1,6 @@
 {
 	"schema_version": 4,
-	"tool": { "name": "athanor", "version": "0.4.1" },
+	"tool": { "name": "athanor", "version": "0.4.2" },
 	"outcome": "refused",
 	"policy": {
 		"base": {
@@ -49,7 +49,7 @@
 		},
 		"trailing_bytes": 691,
 		"peak_dbfs": { "state": "value", "value": -18.063920577265613 },
-		"decode_seconds": 0.003451875,
-		"decode_cpu_seconds": 0.002943544
+		"decode_seconds": 0.015110375,
+		"decode_cpu_seconds": 0.006585375000000001
 	}
 }

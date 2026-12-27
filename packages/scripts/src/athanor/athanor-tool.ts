@@ -22,11 +22,22 @@ const runLabel = 'resonance.athanor.run';
 const containerAudioRoot = '/audio';
 const containerWorkRoot = '/work';
 
+// Athanor needs at least 1 GB for the largest files it accepts
 const containerMemory = '1g';
 
 const toolAttempts = 3;
 
-const exitCodes = { done: 0, internal: 70, panic: 101, refused: 65, retry: 75 } as const;
+const exitCodes = {
+	done: 0,
+	internal: 70,
+	killed: 137,
+	panic: 101,
+	refused: 65,
+	retry: 75,
+} as const;
+
+const killedHint =
+	"The container was killed, usually for memory. Several of these in a row point at Docker's memory rather than the files";
 
 export class MixFault extends Error {}
 
@@ -136,6 +147,9 @@ export function createAthanorTool({
 
 			const result = await runDocker(dockerArgs);
 
+			// A container killed by stopping the run also exits 137
+			signal.throwIfAborted();
+
 			if (attempt === toolAttempts || result.exitCode !== exitCodes.retry) return result;
 
 			await setTimeout(retryDelayMs * attempt, undefined, { signal });
@@ -206,6 +220,8 @@ function assertDone(command: string, { exitCode, stderr }: SubprocessResult): vo
 	if (exitCode === exitCodes.done) return;
 
 	const message = `athanor ${command} exited ${String(exitCode)}: ${getLastLines(stderr)}`;
+
+	if (exitCode === exitCodes.killed) throw new MixFault(`${message}\n${killedHint}`);
 
 	if (
 		exitCode === exitCodes.refused ||

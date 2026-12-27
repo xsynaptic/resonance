@@ -58,13 +58,13 @@ function printRecipes(recipes: object): DockerRunner {
 	return () => Promise.resolve(toResult(0, JSON.stringify(recipes)));
 }
 
-function setUp(answers: Array<Answer>) {
+function setUp(answers: Array<Answer>, signal = new AbortController().signal) {
 	const { calls, runDocker } = fakeDocker(answers);
 	const tool = createAthanorTool({
 		audioPath: '/library',
 		retryDelayMs: 0,
 		runDocker,
-		signal: new AbortController().signal,
+		signal,
 		workPath,
 	});
 
@@ -98,19 +98,33 @@ describe('exit codes', () => {
 		expect(String(error)).toContain('A Mix.flac: truncated');
 	});
 
-	test.each([70, 101])('%i fails its mix without a retry', async (exitCode) => {
+	test.each([70, 101, 137])('%i fails its mix without a retry', async (exitCode) => {
 		const { calls, ingest } = setUp([{ exitCode }]);
 
 		expect(await catchError(ingest())).toBeInstanceOf(MixFault);
 		expect(calls).toHaveLength(1);
 	});
 
-	test.each([64, 125, 137])('%s stops the run without a retry', async (exitCode) => {
+	test.each([64, 125])('%s stops the run without a retry', async (exitCode) => {
 		const { calls, ingest } = setUp([{ exitCode }]);
 		const error = await catchError(ingest());
 
 		expect(error).toBeInstanceOf(UserError);
 		expect(error).not.toBeInstanceOf(MixFault);
+		expect(calls).toHaveLength(1);
+	});
+
+	test('137 says that several in a row point at the memory Docker has', async () => {
+		const { ingest } = setUp([{ exitCode: 137 }]);
+
+		expect(String(await catchError(ingest()))).toMatch(/several .* in a row .* Docker's memory/iu);
+	});
+
+	test('137 from a container the run stopped ends the run, not the mix', async () => {
+		const reason = new Error('interrupted');
+		const { calls, ingest } = setUp([{ exitCode: 137 }], AbortSignal.abort(reason));
+
+		expect(await catchError(ingest())).toBe(reason);
 		expect(calls).toHaveLength(1);
 	});
 

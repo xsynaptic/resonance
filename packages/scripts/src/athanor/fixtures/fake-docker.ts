@@ -50,6 +50,7 @@ if (args[0] === 'ps') {
 	const source = args.find((arg) => arg.startsWith('/audio/')) ?? '';
 
 	if (source.includes('Fault')) process.exitCode = 70;
+	else if (source.includes('Killed')) process.exitCode = 137;
 	else if (source.includes('Bug')) process.exitCode = 64;
 	else if (source.includes('Slow')) setInterval(Date.now, 60_000);
 	else writeIngest();

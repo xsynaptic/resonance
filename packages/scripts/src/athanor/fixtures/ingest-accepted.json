@@ -1,6 +1,6 @@
 {
 	"schema_version": 4,
-	"tool": { "name": "athanor", "version": "0.4.1" },
+	"tool": { "name": "athanor", "version": "0.4.2" },
 	"outcome": "accepted",
 	"policy": {
 		"base": {
@@ -47,8 +47,8 @@
 		"stopped_by": null,
 		"trailing_bytes": 0,
 		"peak_dbfs": { "state": "value", "value": -18.063920577265613 },
-		"decode_seconds": 0.012167209,
-		"decode_cpu_seconds": 0.010075625000000001
+		"decode_seconds": 0.013153417,
+		"decode_cpu_seconds": 0.009477167
 	},
 	"base": {
 		"file": {
@@ -61,7 +61,7 @@
 		"filter": null,
 		"resampled": null,
 		"gain_db": null,
-		"seconds": 0.105648083
+		"seconds": 0.028103833
 	},
 	"measurements": {
 		"pcm_sha256": "976fcc3520be75cb9d9387ff297c7a182b7c4a292385cc662fa15ee43a054fbc",
@@ -98,6 +98,6 @@
 			"bands": { "medians": [119, 140, 134] },
 			"overview": "paWlpqampaampqalpaampaWlpaalpaWlpqalpaampqalpqampaWlpqWlpaWlpqWlpaWmpaWlpqampqWmpqalpaWmpaWlpaalpaWlpaalpaWmpqalpqampqWlpaalpaWlpqWlpaWmpqWlpqampqWmpqalpaWmpqWlpaWmpaWlpaampaWmpqampaampqWlpaalpaWlpaalpaWlpqWlpaampqalpqampaWlpqWlpaWlpqWlpaampaWmpqampaWmpqWlpaampaWlpaalpaWlpqalpaampqalpqampaWlpqWlpaWlpqWlpaWmpqWlpqampqWmpqalpaWmpaWlpaWmpaWlpqampaWmpqalpaampaWlpqalpaWlpaalpaWmpqWlpqampqWlpqalpaWmpaWlpaWlpqWlpaampaWmpqampaWmpqWlpaalpaWlpaampaWmpqalpaampqWlpqalpaWlpqWlpaWlpqWlpaampqWmpqampaWmpqWlpaWmpaWlpaWmpaWlpqampaampqalpaampaWlpg=="
 		},
-		"seconds": { "decode": 0.050616417, "total": 0.060004542 }
+		"seconds": { "decode": 0.1317875, "total": 0.1454455 }
 	}
 }

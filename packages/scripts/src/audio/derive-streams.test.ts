@@ -137,11 +137,11 @@ describe('a finished run', () => {
 });
 
 describe('a mix that fails', () => {
-	test('fails the run but not the other mixes', async () => {
-		await expect(derive(['Fault', 'A Mix'])).rejects.toThrow('1 mix(es) failed');
+	test.each(['Fault', 'Killed'])('fails the run but not the other mixes: %s', async (failing) => {
+		await expect(derive([failing, 'A Mix'])).rejects.toThrow('1 mix(es) failed');
 
 		expect(existsSync(path.join(directories.streamsPath, 'A Mix.json'))).toBe(true);
-		expect(existsSync(path.join(directories.streamsPath, 'Fault.json'))).toBe(false);
+		expect(existsSync(path.join(directories.streamsPath, `${failing}.json`))).toBe(false);
 	});
 });
 

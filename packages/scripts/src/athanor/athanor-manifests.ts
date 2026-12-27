@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 import type { StreamTags } from '#athanor/stream-tags.ts';
 
-export const athanorImage = 'athanor:0.4.1';
+export const athanorImage = 'athanor:0.4.2';
 
 const streamBitrateKbps = 128;
 

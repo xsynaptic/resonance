@@ -15,8 +15,18 @@ export default defineConfig({
 	outputDir: './temp/playwright-results',
 	projects: [
 		{
+			grepInvert: /@bfcache/,
 			name: 'chromium',
 			use: { ...devices['Desktop Chrome'], launchOptions: { args: ['--mute-audio'] } },
+		},
+		{
+			grep: /@bfcache/,
+			name: 'chromium-bfcache',
+			use: {
+				...devices['Desktop Chrome'],
+				channel: 'chromium',
+				launchOptions: { ignoreDefaultArgs: ['--disable-back-forward-cache'] },
+			},
 		},
 		{
 			grep: /@engines/,

@@ -63,6 +63,39 @@ test('a changed shared script loads the next page in full, and Back returns to t
 	expect(await getSentEvents(page, 'deploy-refresh')).toEqual([]);
 });
 
+test(
+	'Back after a slow navigation became a full load restores the page with the loading bar hidden',
+	{ tag: '@bfcache' },
+	async ({ page, site }) => {
+		test.skip(isDev, 'the dev server does not hash its scripts');
+
+		const loadingBar = page.locator('progress-loading');
+		const routerFetch = Promise.withResolvers<undefined>();
+
+		await deployChangedScript(page, site.postDetail, 'main-top-button');
+		await page.route(`**${site.postDetail}`, async (route) => {
+			if (!route.request().isNavigationRequest()) await routerFetch.promise;
+
+			await route.fallback();
+		});
+		await visit(page, routes.postsIndex);
+		await page.waitForLoadState('load');
+		await markDocument(page);
+
+		const reloaded = page.waitForEvent('load');
+
+		await page.locator(`main a[href="${site.postDetail}"]`).first().click();
+		await expect(loadingBar).toHaveAttribute('data-active');
+		routerFetch.resolve(undefined);
+		await reloaded;
+		await page.goBack({ waitUntil: 'commit' });
+
+		await expect(page).toHaveURL(routes.postsIndex);
+		await expect.poll(() => isSameDocument(page), 'the page was loaded again').toBe(true);
+		await expect(loadingBar).toHaveCSS('opacity', '0');
+	},
+);
+
 test('no two kinds of page link different scripts under one name, which would reload on every visit', async ({
 	consoleGuard,
 	page,

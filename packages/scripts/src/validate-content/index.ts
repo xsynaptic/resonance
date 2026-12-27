@@ -30,6 +30,7 @@ import { validatePlaylistItems } from '#validate-content/playlist-items.ts';
 import { validateReviewFolders } from '#validate-content/review-folders.ts';
 import { validateSelectionEntryIds } from '#validate-content/selection-entry-ids.ts';
 import { validateSeriesItems } from '#validate-content/series-items.ts';
+import { validateStreamTags } from '#validate-content/stream-tags.ts';
 import { validateTrackGroups } from '#validate-content/track-groups.ts';
 import { validateTrackTimestamps } from '#validate-content/track-timestamps.ts';
 
@@ -86,6 +87,7 @@ const checkNames = [
 	'review-folders',
 	'selection-entry-ids',
 	'series-items',
+	'stream-tags',
 	'track-groups',
 	'track-timestamps',
 ] as const;
@@ -150,6 +152,7 @@ function getChecks(
 			),
 		'series-items': () =>
 			validateSeriesItems(entriesFrom('series'), entriesFrom(...seriesMemberCollections)),
+		'stream-tags': () => validateStreamTags(entriesFrom('mixes'), entriesFrom('artists')),
 		'track-groups': () => validateTrackGroups(entriesFrom('mixes')),
 		'track-timestamps': () => validateTrackTimestamps(entriesFrom(...audioCollections)),
 	};

@@ -58,6 +58,8 @@ The glossary of terms this project uses. Names here are binding: use the term, a
 
 **Library**: Every Mix with audio, in the shape the player queues, served to the player as one file. _Avoid_: catalogue, catalog (the Catalog is the listing projection), index, manifest.
 
+**Stream Tags**: The title, artist, album and year embedded in a Mix's stream file. _Avoid_: mix tags, metadata.
+
 ### Waveform
 
 **Peaks**: The full-resolution min, max and RMS of every 256 samples of one Mix, held with its Bands in one `.wavedata` file, range-requested a window at a time and drawn by the panel and the scope. _Avoid_: archive, Peak Archive, envelope, amplitude file, waveform (the drawing).

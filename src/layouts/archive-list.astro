@@ -2,7 +2,7 @@
 import MainSite from '#components/main/main-site.astro';
 import Anchor from '#components/parts/anchor.astro';
 import ListPageTitle from '#components/parts/list-page-title.astro';
-import PaginationSelect from '#components/parts/pagination-select.astro';
+import PaginationControls from '#components/parts/pagination-controls.astro';
 import {
 	getArchivePath,
 	getArchiveYearPagination,
@@ -30,7 +30,7 @@ const schemas = buildCollectionGraph({
 
 <MainSite description={description} openGraphCard={openGraphCard} schemas={schemas} title={title}>
 	<ListPageTitle description={description} title={title} />
-	<PaginationSelect
+	<PaginationControls
 		class="mb-8"
 		pagination={getArchiveYearPagination(years.map((group) => String(group.year)))}
 	/>

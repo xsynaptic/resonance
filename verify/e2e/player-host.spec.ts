@@ -4,8 +4,8 @@ import { defaultLabels } from '@xsynaptic/plazmoid-player/labels';
 
 import type { SitePaths } from '#e2e/site-paths.ts';
 
-import { isDev, streamUrlPattern } from '#e2e/constants.ts';
-import { expect, test, visit } from '#e2e/test.ts';
+import { isDev, routes, streamUrlPattern } from '#e2e/constants.ts';
+import { expect, navigateClientSide, test, visit } from '#e2e/test.ts';
 import { t } from '#lib/i18n/i18n-strings.ts';
 
 declare global {
@@ -154,6 +154,25 @@ test('playback survives soft navigation', { tag: '@engines' }, async ({ page, si
 
 		expect(bar?.height ?? 0).toBeGreaterThan(0);
 	});
+});
+
+test('playback survives choosing a page', async ({ page, site }) => {
+	await observe(page);
+	await visit(page, site.mixDetail);
+	await pressPlay(page);
+	await expectAdvancing(page, 1);
+	await navigateClientSide(page, routes.mixesIndex);
+
+	const select = page.getByRole('combobox', { name: t('pagination.selectLabel') });
+
+	await select.dispatchEvent('pointerdown');
+	await select.selectOption({ value: routes.mixesIndexPage2 });
+	await expect(select.locator('option[selected]')).toHaveAttribute('value', routes.mixesIndexPage2);
+
+	const { currentTime } = await readHost(page);
+
+	await expectAdvancing(page, currentTime + 1);
+	await expectBarIsPlaying(page);
 });
 
 test('a press plays at once, and the bar waits for its wave strip from the Library', async ({

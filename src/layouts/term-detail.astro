@@ -9,7 +9,7 @@ import type { ContentCatalogItem } from '#lib/catalog/catalog-types.ts';
 import type { LinkedName } from '#lib/utils/terms.ts';
 
 import MainSite from '#components/main/main-site.astro';
-import PaginationSelect from '#components/parts/pagination-select.astro';
+import PaginationControls from '#components/parts/pagination-controls.astro';
 import TermLinks from '#components/parts/term-links.astro';
 import SearchThumbnail from '#components/search/search-thumbnail.astro';
 import SectionAppearances from '#components/sections/section-appearances.astro';
@@ -121,6 +121,6 @@ const schemas = isFirstPage
 	<SectionEntries groupByYear={groupByYear} isLabelled={isSectioned} items={items} />
 	<SectionAppearances items={appearanceItems} />
 	{page === undefined ? undefined : (
-		<PaginationSelect class="mt-8" pagination={getPagination(page)} />
+		<PaginationControls class="mt-8" pagination={getPagination(page)} />
 	)}
 </MainSite>

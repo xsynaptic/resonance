@@ -1,15 +1,15 @@
 /* Chromium can style <select>, most other browsers can't, so this is progressive enhancement */
-.pagination-control {
+.pagination-select {
 	appearance: none;
 	border-color: var(--color-surface-700);
 }
 
-.pagination-control:focus-visible {
+.pagination-select:focus-visible {
 	border-color: var(--color-surface-400);
 }
 
 @media (hover: hover) {
-	.pagination-control:hover {
+	.pagination-select:hover {
 		border-color: var(--color-surface-400);
 	}
 }
@@ -20,7 +20,7 @@
 }
 
 /* In flow so its box stays reserved; revealing it shifts nothing */
-.pagination-button {
+.pagination-submit {
 	visibility: hidden;
 	color: var(--color-highlight-500);
 	border-color: var(--color-surface-700);
@@ -31,50 +31,50 @@
 		color 120ms linear,
 		border-color 150ms linear,
 		background-color 150ms linear;
-
-	&[data-visible] {
-		visibility: visible;
-		opacity: 1;
-	}
 }
 
-.pagination-button:focus-visible {
+.pagination-submit:focus-visible {
 	color: var(--color-highlight-400);
 	background-color: var(--color-highlight-950);
 	border-color: var(--color-highlight-700);
 }
 
 @media (hover: hover) {
-	.pagination-button:hover {
+	.pagination-submit:hover {
 		color: var(--color-highlight-400);
 		background-color: var(--color-highlight-950);
 		border-color: var(--color-highlight-700);
 	}
 }
 
+pagination-controls[data-state='changed'] .pagination-submit {
+	visibility: visible;
+	opacity: 1;
+}
+
 @supports (appearance: base-select) {
-	.pagination-control,
-	.pagination-control::picker(select) {
+	.pagination-select,
+	.pagination-select::picker(select) {
 		appearance: base-select;
 	}
 
 	/* Hide the base-appearance picker icon; we render our own chevron */
-	.pagination-control::picker-icon {
+	.pagination-select::picker-icon {
 		display: none;
 	}
 
-	.pagination-control option::checkmark {
+	.pagination-select option::checkmark {
 		display: none;
 	}
 
-	.pagination-control option[selected]::after {
+	.pagination-select option[selected]::after {
 		order: 1;
 		margin-inline-start: calc(var(--spacing) * 2);
 		color: var(--color-accent-400);
 		content: var(--content-bullet);
 	}
 
-	.pagination-control:open {
+	.pagination-select:open {
 		border-color: var(--color-accent-500);
 	}
 
@@ -83,11 +83,11 @@
 		transition-behavior: allow-discrete;
 	}
 
-	.pagination-control:open ~ .pagination-arrow {
+	.pagination-select:open ~ .pagination-arrow {
 		transform: translateY(-1px) scaleY(-1);
 	}
 
-	.pagination-control::picker(select) {
+	.pagination-select::picker(select) {
 		min-inline-size: anchor-size(width);
 		max-height: 240px;
 		overflow-y: auto;
@@ -104,7 +104,7 @@
 		}
 	}
 
-	.pagination-control option {
+	.pagination-select option {
 		display: flex;
 		align-items: center;
 		height: 30px;
@@ -115,19 +115,19 @@
 		cursor: pointer;
 	}
 
-	.pagination-control option:focus {
+	.pagination-select option:focus {
 		color: var(--color-accent-300);
 		background-color: var(--color-surface-500);
 	}
 
 	@media (hover: hover) {
-		.pagination-control option:hover {
+		.pagination-select option:hover {
 			color: var(--color-accent-300);
 			background-color: var(--color-surface-500);
 		}
 	}
 
-	.pagination-control option:checked {
+	.pagination-select option:checked {
 		font-weight: 600;
 		color: var(--color-accent-400);
 	}

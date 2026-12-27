@@ -23,6 +23,8 @@ export const routes = {
 	mixesIndex: '/mixes/',
 	mixesIndexPage2: '/mixes/2/',
 	postsIndex: '/posts/',
+	stylePaginated: '/styles/techno/',
+	stylePaginatedPage2: '/styles/techno/2/',
 } as const;
 
 export const pageKindPaths = [

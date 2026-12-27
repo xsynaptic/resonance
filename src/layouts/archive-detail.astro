@@ -6,7 +6,7 @@ import type { LinkedName } from '#lib/utils/terms.ts';
 
 import MainSite from '#components/main/main-site.astro';
 import EntryCard from '#components/parts/entry-card.astro';
-import PaginationSelect from '#components/parts/pagination-select.astro';
+import PaginationControls from '#components/parts/pagination-controls.astro';
 import SectionDetailHeader from '#components/sections/section-detail-header.astro';
 import {
 	getArchivePath,
@@ -53,7 +53,7 @@ const schemas =
 >
 	<div class="mb-6">
 		<SectionDetailHeader breadcrumbTrail={breadcrumbTrail} title={title} />
-		<PaginationSelect class="mt-3" pagination={yearPagination} />
+		<PaginationControls class="mt-3" pagination={yearPagination} />
 	</div>
 	<ul class="entry-grid">
 		{page.data.map((item, index) => (
@@ -70,5 +70,5 @@ const schemas =
 			</li>
 		))}
 	</ul>
-	<PaginationSelect class="mt-8" pagination={getPagination(page)} />
+	<PaginationControls class="mt-8" pagination={getPagination(page)} />
 </MainSite>

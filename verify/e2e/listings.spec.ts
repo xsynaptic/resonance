@@ -100,3 +100,20 @@ test('a pointer-driven year pick on the Archive index navigates to that year', a
 
 	await expectCurrentPage(select, year);
 });
+
+test('a pick on a Style lands on its list, below the intro', async ({ page }) => {
+	await visit(page, routes.stylePaginated);
+
+	const select = getPageSelect(page);
+
+	await expect(select).toBeVisible();
+	await select.dispatchEvent('pointerdown');
+	await select.selectOption({ label: getPageOptionLabel(2) });
+	await expectCurrentPage(select, routes.stylePaginatedPage2);
+
+	const target = page.locator('[data-pagination-target]');
+
+	await expect
+		.poll(() => target.evaluate((element) => Math.round(element.getBoundingClientRect().top)))
+		.toBe(16);
+});

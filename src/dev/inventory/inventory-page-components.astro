@@ -18,7 +18,7 @@ import LinkedNameText from '#components/parts/linked-name-text.astro';
 import ListGroupHeading from '#components/parts/list-group-heading.astro';
 import MediaFeatured from '#components/parts/media-featured.astro';
 import MediaImage from '#components/parts/media-image.astro';
-import PaginationSelect from '#components/parts/pagination-select.astro';
+import PaginationControls from '#components/parts/pagination-controls.astro';
 import TermDirectory from '#components/parts/term-directory.astro';
 import TermLinks from '#components/parts/term-links.astro';
 import SectionCoda from '#components/sections/section-coda.astro';
@@ -303,14 +303,14 @@ const paginationYears = ['2013', '2011', '2009'];
 			) : undefined}
 		</Specimen>
 		<Specimen
-			name="PaginationSelect"
+			name="PaginationControls"
 			note="The counter becomes a select once the custom element upgrades."
-			source="src/components/parts/pagination-select.astro"
+			source="src/components/parts/pagination-controls.astro"
 		>
 			<div class="flex flex-col gap-4">
-				<PaginationSelect pagination={getPagination(paginationPage)} />
-				<PaginationSelect pagination={getArchiveYearPagination(paginationYears)} />
-				<PaginationSelect pagination={getArchiveYearPagination(paginationYears, '2011')} />
+				<PaginationControls pagination={getPagination(paginationPage)} />
+				<PaginationControls pagination={getArchiveYearPagination(paginationYears)} />
+				<PaginationControls pagination={getArchiveYearPagination(paginationYears, '2011')} />
 			</div>
 		</Specimen>
 		<Specimen name="SectionHome" source="src/components/sections/section-home.astro">

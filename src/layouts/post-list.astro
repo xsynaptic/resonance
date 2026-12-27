@@ -7,7 +7,7 @@ import { render } from 'astro:content';
 
 import MainSite from '#components/main/main-site.astro';
 import ListPageTitle from '#components/parts/list-page-title.astro';
-import PaginationSelect from '#components/parts/pagination-select.astro';
+import PaginationControls from '#components/parts/pagination-controls.astro';
 import SectionPostExcerpt from '#components/sections/section-post-excerpt.astro';
 import { getPagination } from '#lib/utils/pagination.ts';
 import { getAbsoluteUrl } from '#lib/utils/routing.ts';
@@ -47,5 +47,5 @@ const schemas =
 			<Content />
 		</SectionPostExcerpt>
 	))}
-	<PaginationSelect class="mt-8" pagination={getPagination(page)} />
+	<PaginationControls class="mt-8" pagination={getPagination(page)} />
 </MainSite>

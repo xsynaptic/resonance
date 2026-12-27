@@ -1,6 +1,6 @@
 {
 	"schema_version": 4,
-	"tool": { "name": "athanor", "version": "0.4.0" },
+	"tool": { "name": "athanor", "version": "0.4.1" },
 	"outcome": "accepted",
 	"policy": {
 		"base": {

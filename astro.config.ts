@@ -130,6 +130,18 @@ export default defineConfig({
 			// Astro sets `target: 'esnext'`, which `cssTarget` inherits, so Lightning CSS would add no prefixes
 			cssTarget,
 		},
+		environments: {
+			client: {
+				build: {
+					rolldownOptions: {
+						output: {
+							entryFileNames: ({ name }) =>
+								`_astro/${name.replace('_astro_type_script_index_0_lang', '')}.[hash].js`,
+						},
+					},
+				},
+			},
+		},
 		plugins: [tailwindcss()],
 		server: {
 			watch: {

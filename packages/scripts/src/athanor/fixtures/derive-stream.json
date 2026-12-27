@@ -1,0 +1,64 @@
+{
+	"schema_version": 4,
+	"tool": { "name": "athanor", "version": "0.4.0" },
+	"policy": {
+		"stream": {
+			"revision": 1,
+			"codec": "opus",
+			"sample_rate": 48000,
+			"soxr_precision": 28,
+			"soxr_cutoff": 0.95,
+			"bitrate_kbps": 128,
+			"frame_ms": 20,
+			"compression_level": 10,
+			"container": "mp4",
+			"movie_timescale": 48000,
+			"tags": 1
+		},
+		"flac": { "revision": 1, "tags": 1 },
+		"aiff": { "revision": 1, "codec": "pcm_s16be", "tags": 1 },
+		"mp3": { "revision": 1, "bitrate_kbps": 320, "quality": 3, "tags": 1 },
+		"cover_max_bytes": 8388608
+	},
+	"renditions": [
+		{
+			"rendition": "stream",
+			"file": {
+				"name": "stream.mp4",
+				"bytes": 116831,
+				"sha256": "aaefcfe6e532cc3271dddd6a1780dc204842478ac221424e42cc8537c06f2b44"
+			},
+			"recipe": "d1d323ea",
+			"codec": "opus",
+			"encoder": "ffmpeg version n9.0.2-17-g2a571b6068-20260930, libopus",
+			"filter": "aformat=sample_fmts=flt,aresample=48000:resampler=soxr:precision=28:cutoff=0.95,aformat=sample_fmts=flt",
+			"bitrate_kbps": 128,
+			"average_kbps": 186.9296,
+			"sample_rate": 48000,
+			"channels": 2,
+			"input_frames": 220500,
+			"encoder_delay": 312,
+			"valid_frames": 240000,
+			"container": {
+				"faststart": true,
+				"movie_timescale": 48000,
+				"media_timescale": 48000,
+				"edit_list": [{ "segment_duration": 240000, "media_time": 312 }],
+				"pre_skip": 312,
+				"packets": 251,
+				"packet_frames": 240312
+			},
+			"decoded": {
+				"decoder": "ffmpeg version n9.0.2-17-g2a571b6068-20260930, libopus",
+				"raw_frames": 240960,
+				"integrated_lufs": { "state": "value", "value": -16.849999999999994 },
+				"sample_peak_dbfs": { "state": "value", "value": -17.591260472575247 },
+				"true_peak_dbtp": { "state": "value", "value": -17.590799 },
+				"true_peak_analyzer": "ffmpeg version n9.0.2-17-g2a571b6068-20260930, soxr 8x"
+			},
+			"seconds": { "encode": 0.0476725, "measure": 0.047025667 }
+		}
+	],
+	"replaygain": { "track_gain": null, "track_peak": null, "album_gain": null, "album_peak": null },
+	"seconds": { "downloads_encode": null, "total": 0.095605251 }
+}

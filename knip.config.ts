@@ -34,6 +34,8 @@ export default {
 			ignoreDependencies: ['mdxlint', 'react'],
 		},
 		'packages/scripts': {
+			// The tests run this as a program
+			entry: ['src/athanor/fixtures/fake-docker.ts'],
 			ignoreDependencies: ['@fontsource/.+', '@types/react', 'react'],
 		},
 	},

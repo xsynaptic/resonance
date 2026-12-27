@@ -1,0 +1,103 @@
+{
+	"schema_version": 4,
+	"tool": { "name": "athanor", "version": "0.4.0" },
+	"outcome": "accepted",
+	"policy": {
+		"base": {
+			"revision": 1,
+			"sample_rate": 44100,
+			"bits": 16,
+			"soxr_precision": 28,
+			"soxr_cutoff": 0.95,
+			"dither": "triangular",
+			"flac_compression_level": 5,
+			"headroom_db": 0.1
+		},
+		"waveform": {
+			"revision": 1,
+			"format_version": 2,
+			"mode": "overall",
+			"band_edges_hz": [200, 2000],
+			"crossover_order": "4th"
+		},
+		"fingerprint": { "revision": 1, "algorithm": 2, "length_seconds": 120 },
+		"decode_budget": {
+			"grace_cpu_seconds": 30.0,
+			"floor_realtime": 10.0,
+			"ceiling_cpu_seconds": 600.0
+		},
+		"analyzers": { "max_seconds": 1800.0, "bpm_fold_low": 80.0 }
+	},
+	"warnings": [],
+	"original_redundant": true,
+	"probe": {
+		"bytes": 175080,
+		"marker": "fLaC",
+		"unopened": null,
+		"container": "flac",
+		"codec": "flac",
+		"sample_rate": 44100,
+		"channels": 2,
+		"bits_per_sample": 16,
+		"sample_format": "int",
+		"claimed_frames": 220500,
+		"decoded_frames": 220500,
+		"md5": "match",
+		"pcm_sha256": "976fcc3520be75cb9d9387ff297c7a182b7c4a292385cc662fa15ee43a054fbc",
+		"stopped_by": null,
+		"trailing_bytes": 0,
+		"peak_dbfs": { "state": "value", "value": -18.063920577265613 },
+		"decode_seconds": 0.012167209,
+		"decode_cpu_seconds": 0.010075625000000001
+	},
+	"base": {
+		"file": {
+			"name": "base.flac",
+			"bytes": 135227,
+			"sha256": "1fad6f738fef8483ee224a37f542fad35d7c050331b2e1a7488bbe12c7a723b4"
+		},
+		"recipe": "077fa51e",
+		"passthrough": true,
+		"filter": null,
+		"resampled": null,
+		"gain_db": null,
+		"seconds": 0.105648083
+	},
+	"measurements": {
+		"pcm_sha256": "976fcc3520be75cb9d9387ff297c7a182b7c4a292385cc662fa15ee43a054fbc",
+		"loudness": {
+			"analyzer": "ebur128 0.1.11",
+			"integrated_lufs": { "state": "value", "value": -16.849999999999994 },
+			"range_lu": { "state": "value", "value": 0.0 },
+			"sample_peak_dbfs": { "state": "value", "value": -18.063920577265613 },
+			"true_peak_dbtp": { "state": "value", "value": -18.055004 },
+			"true_peak_analyzer": "ffmpeg version n9.0.2-17-g2a571b6068-20260930, soxr 8x",
+			"gating_histogram": { "lowest_lufs": -70.0, "bin_lu": 0.1, "bins": [[531, 47]] },
+			"short_term_histogram": { "lowest_lufs": -70.0, "bin_lu": 0.1, "bins": [[531, 21]] }
+		},
+		"clipping": {
+			"run_threshold": 3,
+			"runs": 0,
+			"runs_per_minute": 0.0,
+			"clipped_samples": 0,
+			"run_lengths": {}
+		},
+		"waveform": {
+			"file": {
+				"name": "waveform.wavedata",
+				"bytes": 3272,
+				"sha256": "a295dbcc1e308d46c241187cd1ae68465038c251e0a61b06a48270af65de5abc"
+			},
+			"recipe": "f2510de4",
+			"analyzer": "ffmpeg version n9.0.2-17-g2a571b6068-20260930",
+			"format_version": 2,
+			"sample_rate": 44100,
+			"pair_count": 862,
+			"mode": "overall",
+			"rms_range": [164, 167],
+			"bands": { "medians": [119, 140, 134] },
+			"overview": "paWlpqampaampqalpaampaWlpaalpaWlpqalpaampqalpqampaWlpqWlpaWlpqWlpaWmpaWlpqampqWmpqalpaWmpaWlpaalpaWlpaalpaWmpqalpqampqWlpaalpaWlpqWlpaWmpqWlpqampqWmpqalpaWmpqWlpaWmpaWlpaampaWmpqampaampqWlpaalpaWlpaalpaWlpqWlpaampqalpqampaWlpqWlpaWlpqWlpaampaWmpqampaWmpqWlpaampaWlpaalpaWlpqalpaampqalpqampaWlpqWlpaWlpqWlpaWmpqWlpqampqWmpqalpaWmpaWlpaWmpaWlpqampaWmpqalpaampaWlpqalpaWlpaalpaWmpqWlpqampqWlpqalpaWmpaWlpaWlpqWlpaampaWmpqampaWmpqWlpaalpaWlpaampaWmpqalpaampqWlpqalpaWlpqWlpaWlpqWlpaampqWmpqampaWmpqWlpaWmpaWlpaWmpaWlpqampaampqalpaampaWlpg=="
+		},
+		"seconds": { "decode": 0.050616417, "total": 0.060004542 }
+	}
+}

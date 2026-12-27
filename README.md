@@ -20,8 +20,8 @@ The centrepiece of the site. Mixes run anywhere from one to eight hours, so the 
 ### Audio Pipeline
 
 - Lossless masters in, 128kbps Opus in MP4 out; the codec was chosen on measured size, encode time, and bytes before first audio, and the bitrate was settled by a blind listening test
-- Every rendition is loudness corrected per file to decode at or under −1 dBTP, with the gain baked into the file
-- Waveforms analysed in one ffmpeg pass per mix: full-resolution peaks (min, max and RMS) for the panel and the scope, three-band levels for the panel's tint, plus a 400-bucket preview inlined into each page
+- Streams and waveforms made by athanor, a Rust tool run as a pinned Docker image, and remade only when a mix's master, tags or encoding settings change
+- One waveform file per mix: full-resolution peaks (min, max and RMS) for the panel and the scope, three-band levels for the panel's tint, plus a 400-bucket preview inlined into each page
 - Previews reduced by RMS rather than peak, since a peak envelope of a mastered mix is a featureless rectangle
 - MP3 and FLAC downloads, many with a generated `.cue` sheet
 
@@ -87,7 +87,7 @@ The original site ran a custom WordPress theme for well over a decade. A one-sho
 The site is static, served from Cloudflare Workers static assets, with one small Worker for comments and Listens. Audio is served from a separate nginx file server. A single TypeScript deploy script runs the whole pipeline:
 
 1. Audio validation against frontmatter
-2. Streaming renditions and waveform generation
+2. Streams and waveforms for new or changed mixes
 3. Download, Mixcloud, and SoundCloud stats pulls
 4. D1 backup and comment snapshot
 5. The full quality gate (ESLint, Stylelint, Prettier, types, knip, fallow, Vitest, `astro check`)

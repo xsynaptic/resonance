@@ -8,10 +8,10 @@ export type {
 
 export {
 	MixAudioDocumentSchema,
+	MixAudioEntrySchema,
 	mixAudioVersion,
-	WavedataFactsSchema,
 } from '#schemas/mix-audio.ts';
 
-export type { MixAudioEntry, StreamLoudness } from '#schemas/mix-audio.ts';
+export type { MixAudioEntry } from '#schemas/mix-audio.ts';
 
 export { parseTimestampSeconds, TimestampSchema } from '#schemas/timestamp.ts';

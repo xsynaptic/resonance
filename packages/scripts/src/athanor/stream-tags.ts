@@ -2,7 +2,7 @@ import type { ContentEntry } from '@xsynaptic/astro-scripts';
 
 import { toReferenceIds } from '#shared/entries.ts';
 
-interface StreamTags {
+export interface StreamTags {
 	album: string;
 	artist: string;
 	date: string;

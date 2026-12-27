@@ -12,6 +12,7 @@
 	},
 	"scripts": {
 		"backup": "node --env-file-if-exists=../../.env --env-file-if-exists=../../deploy/.env ./src/backup/backup.cli.ts",
+		"derive-audio": "node --env-file-if-exists=../../.env ./src/audio/derive-audio.cli.ts",
 		"discogs-tracklists": "node --env-file-if-exists=../../.env ./src/discogs/discogs-tracklists.cli.ts",
 		"build": "NODE_ENV=production node --import tsx --env-file-if-exists=../../.env --env-file-if-exists=../../deploy/.env ./src/build/build.cli.ts",
 		"deploy-server-config": "node --env-file-if-exists=../../.env --env-file-if-exists=../../deploy/.env ./src/deploy/deploy-server-config.cli.ts",
@@ -27,7 +28,6 @@
 		"@xsynaptic/astro-comments": "^0.10.0",
 		"@xsynaptic/astro-image-pipeline": "^0.17.0",
 		"@xsynaptic/astro-scripts": "^0.18.0",
-		"@xsynaptic/plazmoid-wavedata": "0.5.0",
 		"@xsynaptic/shared": "workspace:*",
 		"astro": "^7.5.2",
 		"chalk": "^6.0.1",

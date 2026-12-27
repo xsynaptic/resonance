@@ -2,16 +2,13 @@ import { z } from 'zod';
 
 export const mixAudioVersion = 9;
 
-// Measured from the decoded rendition, since its gain and codec overshoot put it apart from the master
 const StreamLoudnessSchema = z.object({
 	integratedLufs: z.number(),
 	truePeakDbtp: z.number(),
 });
 
-export type StreamLoudness = z.infer<typeof StreamLoudnessSchema>;
-
 // Strict, so a field a newer writer adds fails here instead of being dropped before the player
-export const WavedataFactsSchema = z.strictObject({
+const WavedataFactsSchema = z.strictObject({
 	bands: z.strictObject({ medians: z.tuple([z.number(), z.number(), z.number()]).readonly() }),
 	formatVersion: z.literal(2),
 	mode: z.literal('overall'),
@@ -23,8 +20,7 @@ export const WavedataFactsSchema = z.strictObject({
 
 const MixWaveformSchema = WavedataFactsSchema.extend({ path: z.string() });
 
-// `sources` lists every file sharing the base, so a consumer looks up a name it already has
-const MixAudioEntrySchema = z.object({
+export const MixAudioEntrySchema = z.object({
 	base: z.string(),
 	loudness: StreamLoudnessSchema,
 	seconds: z.number(),

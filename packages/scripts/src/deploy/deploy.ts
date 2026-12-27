@@ -1,6 +1,13 @@
 #!/usr/bin/env node
 import { loadCommentsConfig, moderateComments } from '@xsynaptic/astro-comments/cli';
-import { fetchUrl, formatError, log, runSubprocess, withStep } from '@xsynaptic/astro-scripts';
+import {
+	fetchUrl,
+	formatError,
+	getAstroPaths,
+	log,
+	runSubprocess,
+	withStep,
+} from '@xsynaptic/astro-scripts';
 import chalk from 'chalk';
 import path from 'node:path';
 import tls from 'node:tls';
@@ -8,11 +15,12 @@ import tls from 'node:tls';
 import type { DeployedAudio } from '#deploy/deploy-audio.ts';
 import type { DeployConfig } from '#deploy/deploy-config.ts';
 
-import { generateAudioManifest, readManifestFiles } from '#audio/manifest.ts';
-import { generateRenditions } from '#audio/renditions.ts';
-import { validateAudio } from '#audio/validate.ts';
-import { generateWaveforms } from '#audio/waveforms.ts';
+import { withAudioLock } from '#audio/audio-lock.ts';
+import { getAudioDirectories, getAudioLockPath } from '#audio/audio-paths.ts';
+import { deriveAudio } from '#audio/derive-audio.ts';
+import { readManifestFiles } from '#audio/manifest.ts';
 import { backupIfStale } from '#backup/backup.ts';
+import { assertBuiltAudioPresent } from '#deploy/built-audio.ts';
 import { deployApp } from '#deploy/deploy-app.ts';
 import { deployAudio, reapDerivedAudio } from '#deploy/deploy-audio.ts';
 import { pullCommentsForDeploy } from '#deploy/deploy-comments.ts';
@@ -23,12 +31,6 @@ import { pullSoundcloudStats } from '#platform-stats/soundcloud-stats.ts';
 import { runCommand } from '#shared/command.ts';
 import { readKey } from '#shared/read-key.ts';
 import { pullListens } from '#stats/listens-pull.ts';
-
-interface HealthCheckFiles {
-	originals: Array<string>;
-	renditions: Array<string>;
-	waveformFiles: Array<string>;
-}
 
 interface StepFlags {
 	isSkipBuild: boolean;
@@ -97,7 +99,7 @@ async function checkCertificate(config: DeployConfig): Promise<void> {
 }
 
 async function healthCheck(
-	{ originals, renditions, waveformFiles }: HealthCheckFiles,
+	{ originals, streams, waveforms }: DeployedAudio,
 	config: DeployConfig,
 ): Promise<void> {
 	log.step(`Health check: ${config.siteUrl}`);
@@ -116,7 +118,7 @@ async function healthCheck(
 
 	await checkCertificate(config);
 
-	if (waveformFiles.length === 0 && originals.length === 0 && renditions.length === 0) {
+	if (waveforms.length === 0 && originals.length === 0 && streams.length === 0) {
 		log.warn('No audio files to probe; skipping files health check');
 		return;
 	}
@@ -130,14 +132,14 @@ async function healthCheck(
 	// Each is served from its own location block, so probing one proves nothing about the others
 	await probeAll(config, {
 		contentTypePrefix: 'audio/mp4',
-		names: renditions,
+		names: streams,
 		pathPrefix: 'stream/',
 	});
 
 	// The only check that `gzip off` held: with gzip on, this answers 200 and the panel goes blank
 	await probeAll(config, {
 		contentTypePrefix: 'application/octet-stream',
-		names: waveformFiles,
+		names: waveforms,
 		pathPrefix: 'waveform/',
 	});
 }
@@ -257,25 +259,6 @@ async function promptPendingComments(
 	});
 }
 
-async function deriveAudio({
-	isDryRun,
-	rootPath,
-}: {
-	isDryRun: boolean;
-	rootPath: string;
-}): Promise<Array<string>> {
-	// Fail fast: a deploy must never publish a page whose download links are dead
-	const validatedFiles = await validateAudio({ rootPath });
-
-	// Fatal, since a warned rendition publishes a page with nothing to play
-	// The manifest runs last because it records what the steps above produced
-	await generateRenditions({ dryRun: isDryRun, rootPath });
-	await generateWaveforms({ dryRun: isDryRun, rootPath });
-	await generateAudioManifest({ dryRun: isDryRun, rootPath });
-
-	return validatedFiles;
-}
-
 // Soft-fail by design: fresh counts are nice, a deploy blocked on them is not
 async function pullSoftSteps(
 	config: DeployConfig,
@@ -303,12 +286,10 @@ async function verifyLive(
 		isDryRun,
 		rootPath,
 		uploaded,
-		validatedFiles,
 	}: {
 		isDryRun: boolean;
 		rootPath: string;
 		uploaded: DeployedAudio;
-		validatedFiles: Array<string>;
 	},
 ): Promise<void> {
 	await withStep('Checking the live site', async (step) => {
@@ -322,9 +303,9 @@ async function verifyLive(
 		// Prefers what this run uploaded; a no-op run falls back to whatever the manifest names
 		await healthCheck(
 			{
-				originals: probeSample(uploaded.originals, validatedFiles),
-				renditions: probeSample(uploaded.renditions, manifest.streams),
-				waveformFiles: probeSample(uploaded.waveformFiles, manifest.waveformFiles),
+				originals: probeSample(uploaded.originals, manifest.originals),
+				streams: probeSample(uploaded.streams, manifest.streams),
+				waveforms: probeSample(uploaded.waveforms, manifest.waveforms),
 			},
 			config,
 		);
@@ -339,6 +320,42 @@ async function validate({ rootPath }: StepFlags): Promise<void> {
 		['pnpm', '--silent', '-C', 'packages/scripts', 'validate-content'],
 		{ cwd: rootPath },
 	);
+}
+
+async function deploy(
+	config: DeployConfig,
+	{ flags, isDryRun, signal }: { flags: StepFlags; isDryRun: boolean; signal: AbortSignal },
+): Promise<void> {
+	const { rootPath } = flags;
+
+	await deriveAudio({ dryRun: isDryRun, rootPath, signal });
+
+	await pullSoftSteps(config, { isDryRun, rootPath });
+
+	const pending = await pullCommentsForDeploy(await loadCommentsConfig(rootPath));
+
+	// Before the build, so comments moderated here reach this deploy
+	if ((await promptPendingComments(pending, { isDryRun, rootPath })) === 'quit') return;
+
+	await validate(flags);
+	await check(flags);
+	await build(flags);
+	await smoke(flags);
+
+	const { clientDir } = await getAstroPaths();
+
+	await assertBuiltAudioPresent(clientDir, getAudioDirectories(rootPath));
+
+	// New pages must not go live before their files
+	const uploaded = await deployAudio({ config, dryRun: isDryRun, rootPath });
+	await deployApp({ dryRun: isDryRun, rootPath });
+
+	// Until now the live pages named the files this deletes
+	await reapDerivedAudio({ config, dryRun: isDryRun, rootPath });
+
+	await verifyLive(config, { isDryRun, rootPath, uploaded });
+
+	log.success('Deploy complete');
 }
 
 await runCommand({
@@ -357,7 +374,7 @@ await runCommand({
 		'skip-check': { default: false, description: 'Skip `pnpm check`', type: 'boolean' },
 		'skip-smoke': { default: false, description: 'Skip the E2E smoke suite', type: 'boolean' },
 	},
-	async run({ rootPath, values }) {
+	async run({ rootPath, signal, values }) {
 		const isDryRun = values['dry-run'];
 		const flags: StepFlags = {
 			isSkipBuild: values['skip-build'],
@@ -369,31 +386,9 @@ await runCommand({
 
 		printDeployConfig(config);
 
-		const validatedFiles = await deriveAudio({ isDryRun, rootPath });
-
-		await pullSoftSteps(config, { isDryRun, rootPath });
-
-		const pending = await pullCommentsForDeploy(await loadCommentsConfig(rootPath));
-
-		// Before the build, so moderating here reaches the same deploy
-		// Nothing is deployed yet, so a deliberate stop exits clean rather than throwing
-		if ((await promptPendingComments(pending, { isDryRun, rootPath })) === 'quit') return;
-
-		await validate(flags);
-		await check(flags);
-		await build(flags);
-		await smoke(flags);
-
-		// Audio before site: new pages must never go live while their files are still uploading
-		const uploaded = await deployAudio({ config, dryRun: isDryRun, rootPath });
-		await deployApp({ dryRun: isDryRun, rootPath });
-
-		// Only now is the generation the old pages named unreachable
-		await reapDerivedAudio({ config, dryRun: isDryRun, rootPath });
-
-		await verifyLive(config, { isDryRun, rootPath, uploaded, validatedFiles });
-
-		log.success('Deploy complete');
+		await withAudioLock(getAudioLockPath(rootPath), () =>
+			deploy(config, { flags, isDryRun, signal }),
+		);
 	},
 	summary: 'Derive audio, pull stats and comments, gate, build, then ship audio and the site',
 	title: 'Deploy site',

@@ -1,27 +1,5 @@
-import { readSubprocess } from '@xsynaptic/astro-scripts';
-import crypto from 'node:crypto';
-import { createReadStream } from 'node:fs';
 import fs from 'node:fs/promises';
-import path from 'node:path';
-import { pipeline } from 'node:stream/promises';
 import { $ } from 'zx';
-
-// Interrupted work leaves tmp files behind; clear them so none masquerade as a complete output
-export async function cleanStaleTmp(dir: string, extension: string): Promise<void> {
-	let existing: Array<string>;
-
-	try {
-		existing = await fs.readdir(dir);
-	} catch {
-		return;
-	}
-
-	await Promise.all(
-		existing
-			.filter((name) => name.endsWith(extension))
-			.map((name) => fs.rm(path.join(dir, name), { force: true })),
-	);
-}
 
 export async function ensureSshKeychain(): Promise<void> {
 	try {
@@ -29,28 +7,6 @@ export async function ensureSshKeychain(): Promise<void> {
 	} catch {
 		// Ignore: not on macOS, or no keychain identities
 	}
-}
-
-export async function requireBinaries(
-	binaries: ReadonlyArray<string>,
-	formula: string,
-): Promise<void> {
-	for (const binary of binaries) {
-		try {
-			await readSubprocess(['which', binary]);
-		} catch {
-			throw new Error(`${binary} not found on PATH. Install it with: brew install ${formula}`);
-		}
-	}
-}
-
-// 12 hex of a sha256 over a file's own bytes
-export async function hashFile(file: string): Promise<string> {
-	const hash = crypto.createHash('sha256');
-
-	await pipeline(createReadStream(file), hash);
-
-	return hash.digest('hex').slice(0, 12);
 }
 
 export async function isPathPresent(targetPath: string): Promise<boolean> {

@@ -1,151 +1,65 @@
-import type { MixAudioEntry, StreamLoudness } from '@xsynaptic/shared/schemas';
+import type { MixAudioEntry } from '@xsynaptic/shared/schemas';
 
-import { log, withStep } from '@xsynaptic/astro-scripts';
-import { mixAudioPath, waveformsCacheDir } from '@xsynaptic/shared/constants';
+import { withStep } from '@xsynaptic/astro-scripts';
+import { mixAudioPath } from '@xsynaptic/shared/constants';
 import { MixAudioDocumentSchema, mixAudioVersion } from '@xsynaptic/shared/schemas';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import type { AudioSource } from '#audio/audio-sources.ts';
+import type { MixSource } from '#audio/mix-sources.ts';
 
-import { audioSourceDir, streamsDir } from '#audio/audio-paths.ts';
-import { collectAudioSources } from '#audio/audio-sources.ts';
-import { collectRenditions, readRenditionLoudness } from '#audio/renditions.ts';
-import { collectWavedata, readStoredWaveform } from '#audio/waveforms.ts';
+import { readAudioRecord } from '#audio/audio-records.ts';
 import { contentDataPath } from '#shared/content-path.ts';
 
 const tmpExtension = '.tmp';
 
-interface ManifestEntries {
-	entries: Array<MixAudioEntry>;
-	incomplete: Array<string>;
-	sourceCount: number;
-}
-
 interface ManifestOptions {
-	dryRun?: boolean;
+	mixes: Array<MixSource>;
 	rootPath: string;
+	streamsPath: string;
 }
 
-// Runs after renditions and waveforms because it reads both of their outputs
-export async function generateAudioManifest(options: ManifestOptions): Promise<void> {
-	const { dryRun = false, rootPath } = options;
-
-	const outputPath = path.resolve(rootPath, contentDataPath, mixAudioPath);
-
-	const { entries, incomplete, sourceCount } = await collectManifestEntries(rootPath);
-
-	const text = `Manifest: ${String(entries.length)} of ${String(sourceCount)} mixes carry a rendition and a waveform`;
-
-	await withStep(text, async () => {
-		if (incomplete.length > 0) {
-			log.warn(`${String(incomplete.length)} incomplete and left out:`);
-			log.detail(incomplete.join('\n'));
-		}
-
-		await assertManifestNotEmptied(entries.length, rootPath);
-
-		if (dryRun) {
-			log.warn(`Dry run: not writing ${outputPath}`);
-			return;
-		}
+export async function generateAudioManifest({
+	mixes,
+	rootPath,
+	streamsPath,
+}: ManifestOptions): Promise<Array<MixAudioEntry>> {
+	return withStep(`Manifest: ${String(mixes.length)} mixes`, async () => {
+		const outputPath = path.resolve(rootPath, contentDataPath, mixAudioPath);
+		const entries = await Promise.all(mixes.map((mix) => readManifestEntry(mix, streamsPath)));
 
 		await fs.mkdir(path.dirname(outputPath), { recursive: true });
 		await writeDocument(outputPath, entries);
 
-		log.success(`Manifest written: ${outputPath}`);
+		return entries;
 	});
 }
 
 // The deploy probe needs a filename per location, and the manifest is the only place one is written
-export async function readManifestFiles(
-	rootPath: string,
-): Promise<{ streams: Array<string>; waveformFiles: Array<string> }> {
-	try {
-		const raw: unknown = JSON.parse(
-			await fs.readFile(path.resolve(rootPath, contentDataPath, mixAudioPath), 'utf8'),
-		);
-		const { mixes } = MixAudioDocumentSchema.parse(raw);
-
-		return {
-			streams: mixes.map((mix) => mix.stream),
-			waveformFiles: mixes.map((mix) => mix.waveform.path),
-		};
-	} catch {
-		return { streams: [], waveformFiles: [] };
-	}
-}
-
-// An audio directory that exists but is empty reads as zero sources rather than an error
-async function assertManifestNotEmptied(count: number, rootPath: string): Promise<void> {
-	if (count > 0) return;
-
-	const { streams } = await readManifestFiles(rootPath);
-
-	if (streams.length === 0) return;
-
-	throw new Error(
-		`Refusing to overwrite ${String(streams.length)} manifest entries with an empty manifest; no audio sources found in ${audioSourceDir}`,
+export async function readManifestFiles(rootPath: string) {
+	const raw: unknown = JSON.parse(
+		await fs.readFile(path.resolve(rootPath, contentDataPath, mixAudioPath), 'utf8'),
 	);
-}
-
-async function collectManifestEntries(rootPath: string): Promise<ManifestEntries> {
-	const cacheDir = path.join(rootPath, waveformsCacheDir);
-
-	const sources = await collectAudioSources(path.join(rootPath, audioSourceDir));
-	const renditions = await collectRenditions(path.join(rootPath, streamsDir));
-	const wavedataFiles = await collectWavedata(cacheDir);
-
-	const entries: Array<MixAudioEntry> = [];
-	const incomplete: Array<string> = [];
-
-	for (const source of sources) {
-		const stream = renditions.get(source.base);
-		const entry = await resolveEntry({
-			cacheDir,
-			loudness:
-				stream === undefined
-					? undefined
-					: await readRenditionLoudness(path.join(rootPath, streamsDir, stream)),
-			source,
-			stream,
-			wavedata: wavedataFiles.get(source.base),
-		});
-
-		if (entry) entries.push(entry);
-		else incomplete.push(source.base);
-	}
-
-	return { entries, incomplete, sourceCount: sources.length };
-}
-
-// A mix missing its rendition, loudness tags or waveform is left out rather than half-published
-async function resolveEntry({
-	cacheDir,
-	loudness,
-	source,
-	stream,
-	wavedata,
-}: {
-	cacheDir: string;
-	loudness: StreamLoudness | undefined;
-	source: AudioSource;
-	stream: string | undefined;
-	wavedata: string | undefined;
-}): Promise<MixAudioEntry | undefined> {
-	if (loudness === undefined || stream === undefined || wavedata === undefined) return undefined;
-
-	const stored = await readStoredWaveform(cacheDir, source.base);
-	if (stored?.file !== wavedata) return undefined;
+	const { mixes } = MixAudioDocumentSchema.parse(raw);
 
 	return {
-		base: source.base,
-		loudness,
-		seconds: stored.seconds,
-		sources: source.files,
-		stream,
-		waveform: { ...stored.facts, path: stored.file },
+		originals: mixes.flatMap((mix) => mix.sources),
+		streams: mixes.map((mix) => mix.stream),
+		waveforms: mixes.map((mix) => mix.waveform.path),
 	};
+}
+
+async function readManifestEntry(
+	{ base, files }: MixSource,
+	streamsPath: string,
+): Promise<MixAudioEntry> {
+	const record = await readAudioRecord(streamsPath, base);
+
+	if (record === undefined) throw new Error(`${base} has no audio record`);
+
+	const { loudness, seconds, stream, waveform } = record;
+
+	return { base, loudness, seconds, sources: files, stream, waveform };
 }
 
 // One row per line, so a diff names the mixes that changed; a 400-value overview pretty-printed is 27k lines

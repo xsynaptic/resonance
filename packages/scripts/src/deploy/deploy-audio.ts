@@ -1,11 +1,10 @@
 import { log, withStep } from '@xsynaptic/astro-scripts';
-import { waveformsCacheDir } from '@xsynaptic/shared/constants';
 import path from 'node:path';
 
 import type { DeployConfig } from '#deploy/deploy-config.ts';
 import type { RsyncSummary } from '#deploy/rsync-exec.ts';
 
-import { audioSourceDir, streamsDir } from '#audio/audio-paths.ts';
+import { audioSourceDir, streamsDir, waveformsDir } from '#audio/audio-paths.ts';
 import { describeRsyncSummary, rsyncTo } from '#deploy/rsync-exec.ts';
 import { ensureSshKeychain, isPathPresent } from '#shared/utils.ts';
 
@@ -26,13 +25,13 @@ const rsyncFlags = [
 ];
 
 const transferredOriginal = /\.(?:flac|mp3)$/i;
-const transferredRendition = /\.mp4$/i;
-const transferredWaveformFile = /\.wavedata$/i;
+const transferredStream = /\.mp4$/i;
+const transferredWaveform = /\.wavedata$/i;
 
 export interface DeployedAudio {
 	originals: Array<string>;
-	renditions: Array<string>;
-	waveformFiles: Array<string>;
+	streams: Array<string>;
+	waveforms: Array<string>;
 }
 
 interface DeployAudioOptions {
@@ -43,10 +42,9 @@ interface DeployAudioOptions {
 
 interface DerivedLeg {
 	excludes: Array<string>;
-	key: 'renditions' | 'waveformFiles';
+	key: 'streams' | 'waveforms';
 	label: string;
 	localDir: string;
-	missingHint: string;
 	remoteDir: string;
 	transferred: RegExp;
 }
@@ -60,23 +58,20 @@ interface LegSync {
 
 const derivedLegs: Array<DerivedLeg> = [
 	{
-		excludes: rsyncExcludes,
-		key: 'renditions',
-		label: 'Renditions',
+		excludes: [...rsyncExcludes, '*.json'],
+		key: 'streams',
+		label: 'Streams',
 		localDir: streamsDir,
-		missingHint: 'run audio-renditions first',
 		remoteDir: 'stream',
-		transferred: transferredRendition,
+		transferred: transferredStream,
 	},
 	{
-		// The facts share this directory but are inlined into pages, so nothing serves them
-		excludes: [...rsyncExcludes, '*.json'],
-		key: 'waveformFiles',
-		label: 'Waveform files',
-		localDir: waveformsCacheDir,
-		missingHint: 'run audio-waveforms first',
+		excludes: rsyncExcludes,
+		key: 'waveforms',
+		label: 'Waveforms',
+		localDir: waveformsDir,
 		remoteDir: 'waveform',
-		transferred: transferredWaveformFile,
+		transferred: transferredWaveform,
 	},
 ];
 
@@ -113,20 +108,13 @@ export async function deployAudio(options: DeployAudioOptions): Promise<Deployed
 		log.detail(`Originals · ${describeRsyncSummary(artifactsSummary)}`);
 
 		// One leg at a time, because the box serves other traffic
-		const derived: Pick<DeployedAudio, 'renditions' | 'waveformFiles'> = {
-			renditions: [],
-			waveformFiles: [],
+		const derived: Pick<DeployedAudio, 'streams' | 'waveforms'> = {
+			streams: [],
+			waveforms: [],
 		};
 
 		for (const leg of derivedLegs) {
 			const localPath = path.join(rootPath, leg.localDir);
-
-			if (!(await isPathPresent(localPath))) {
-				log.warn(
-					`No ${leg.label.toLowerCase()} directory yet; skipping /${leg.remoteDir}/ (${leg.missingHint})`,
-				);
-				continue;
-			}
 
 			log.detail(
 				`${leg.label}: ${localPath}/ -> ${config.remoteHost}:${remoteRoot}/${leg.remoteDir}/`,
@@ -146,7 +134,7 @@ export async function deployAudio(options: DeployAudioOptions): Promise<Deployed
 		const originals = getTransferred(artifactsSummary, transferredOriginal);
 
 		log.detail(
-			`${String(originals.length)} original(s), ${String(derived.renditions.length)} rendition(s), ${String(derived.waveformFiles.length)} waveform file(s) transferred`,
+			`${String(originals.length)} original(s), ${String(derived.streams.length)} stream(s), ${String(derived.waveforms.length)} waveform(s) transferred`,
 		);
 
 		return { ...derived, originals };
@@ -162,8 +150,6 @@ export async function reapDerivedAudio(options: DeployAudioOptions): Promise<voi
 	for (const leg of derivedLegs) {
 		const localPath = path.join(rootPath, leg.localDir);
 
-		if (!(await isPathPresent(localPath))) continue;
-
 		const label = leg.label.toLowerCase();
 
 		if (dryRun) log.warn('Dry run');
@@ -175,7 +161,6 @@ export async function reapDerivedAudio(options: DeployAudioOptions): Promise<voi
 			label: `Reaping superseded ${label}`,
 		});
 
-		// Any extension counts, so a superseded format (the .webm renditions) is reported as it goes
 		const reaped = changes.filter((change) => change.kind === 'removed').length;
 
 		log.detail(`Reaped ${String(reaped)} superseded ${label}`);

@@ -1,4 +1,4 @@
-import { waveformsCacheDir } from '@xsynaptic/shared/constants';
+import { CONTENT_DATA_PATH } from 'astro:env/server';
 
 import { createLocalFileRoute } from '#dev/audio/file-route.ts';
 import { getIndex } from '#lib/collections/mixes/mixes-audio.ts';
@@ -9,7 +9,7 @@ export const prerender = false;
 
 export const GET = createLocalFileRoute({
 	contentType: 'application/octet-stream',
-	directory: waveformsCacheDir,
+	directory: `./${CONTENT_DATA_PATH}/waveforms`,
 	names: async () => {
 		const index = await getIndex();
 

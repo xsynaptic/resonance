@@ -1,0 +1,55 @@
+{
+	"schema_version": 4,
+	"tool": { "name": "athanor", "version": "0.4.0" },
+	"outcome": "refused",
+	"policy": {
+		"base": {
+			"revision": 1,
+			"sample_rate": 44100,
+			"bits": 16,
+			"soxr_precision": 28,
+			"soxr_cutoff": 0.95,
+			"dither": "triangular",
+			"flac_compression_level": 5,
+			"headroom_db": 0.1
+		},
+		"waveform": {
+			"revision": 1,
+			"format_version": 2,
+			"mode": "overall",
+			"band_edges_hz": [200, 2000],
+			"crossover_order": "4th"
+		},
+		"fingerprint": { "revision": 1, "algorithm": 2, "length_seconds": 120 },
+		"decode_budget": {
+			"grace_cpu_seconds": 30.0,
+			"floor_realtime": 10.0,
+			"ceiling_cpu_seconds": 600.0
+		},
+		"analyzers": { "max_seconds": 1800.0, "bpm_fold_low": 80.0 }
+	},
+	"refusal": { "code": "truncated", "detail": "io: UnexpectedEof: unexpected end of file" },
+	"probe": {
+		"bytes": 60000,
+		"marker": "fLaC",
+		"unopened": null,
+		"container": "flac",
+		"codec": "flac",
+		"sample_rate": 44100,
+		"channels": 2,
+		"bits_per_sample": 16,
+		"sample_format": "int",
+		"claimed_frames": 220500,
+		"decoded_frames": 67584,
+		"md5": "mismatch",
+		"pcm_sha256": "61cdda82e9c5043e5b6a908a98e0420301eb8fc15d97bc35a00226bb84221cb7",
+		"stopped_by": {
+			"reason": "end_of_file",
+			"detail": "io: UnexpectedEof: unexpected end of file"
+		},
+		"trailing_bytes": 691,
+		"peak_dbfs": { "state": "value", "value": -18.063920577265613 },
+		"decode_seconds": 0.003451875,
+		"decode_cpu_seconds": 0.002943544
+	}
+}

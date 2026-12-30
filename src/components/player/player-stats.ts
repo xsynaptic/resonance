@@ -26,7 +26,7 @@ export function bindPlayerStats(store: PlayerStoreApi): void {
 	);
 }
 
-// The result is ignored: the next report carries the same running total, so a dropped one costs nothing
+// A lost first report can store the Listen short, because the Worker caps the first one it receives at 360 seconds
 function onReport(report: PlaybackReport): void {
 	navigator.sendBeacon('/api/listen', JSON.stringify(report));
 }

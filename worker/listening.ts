@@ -38,6 +38,8 @@ export async function handleListenReport(request: Request, env: Env): Promise<Re
 
 	if (request.headers.get('sec-fetch-site') !== 'same-origin') return noContent();
 
+	if (!isBodyLengthAllowed(request.headers.get('content-length'))) return noContent();
+
 	const body = await request.text();
 
 	if (body.length > maximumBodyCharacters) return noContent();
@@ -54,9 +56,7 @@ export async function handleListenReport(request: Request, env: Env): Promise<Re
 	const day = now.toISOString().slice(0, 10);
 	const startedAt = new Date(now.getTime() - Math.min(report.heardSeconds, 360) * 1000);
 	// The day is mixed in so a visitor's digest changes daily; only the daily cap reads it
-	const visitor = await sha256(
-		`${env.IP_SALT}${day}${remoteIp}${request.headers.get('user-agent') ?? ''}`,
-	);
+	const visitor = await sha256(`${env.IP_SALT}${day}${getVisitorKey(remoteIp)}`);
 
 	await env.STATS.prepare(upsertListen)
 		.bind(
@@ -72,6 +72,30 @@ export async function handleListenReport(request: Request, env: Env): Promise<Re
 		.run();
 
 	return noContent();
+}
+
+// One IPv6 visitor usually controls a whole /64, so counting single addresses would let them step around the daily cap
+function getVisitorKey(ip: string): string {
+	if (!ip.includes(':')) return ip;
+
+	if (ip.includes('.')) return ip.slice(ip.lastIndexOf(':') + 1);
+
+	const [head = '', tail = ''] = ip.split('::', 2);
+	const headGroups = head === '' ? [] : head.split(':');
+	const tailGroups = tail !== '' && ip.includes('::') ? tail.split(':') : [];
+	const missing = 8 - headGroups.length - tailGroups.length;
+	const groups = [...headGroups, ...Array.from({ length: missing }, () => '0'), ...tailGroups];
+
+	return `${groups
+		.slice(0, 4)
+		.map((group) => group.toLowerCase().replace(/^0+(?=.)/u, ''))
+		.join(':')}::/64`;
+}
+
+function isBodyLengthAllowed(contentLength: null | string): boolean {
+	if (contentLength === null || !/^\d+$/.test(contentLength)) return false;
+
+	return Number(contentLength) <= maximumBodyCharacters;
 }
 
 // The rule plazmoid-stats reports by; the duration is the client's claim, and the daily cap bounds what a forged one buys

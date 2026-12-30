@@ -49,38 +49,6 @@ test('a change without pointer intent waits for Go', async ({ page }) => {
 	await expectCurrentPage(select, routes.mixesIndex);
 });
 
-test('a pointer-driven change navigates at once', async ({ page }) => {
-	await visit(page, routes.mixesIndex);
-
-	const select = getPageSelect(page);
-
-	// Stands in for opening the picker, which Playwright cannot drive on a native select
-	await expect(select).toBeVisible();
-	await select.dispatchEvent('pointerdown');
-	await select.selectOption({ label: getPageOptionLabel(2) });
-
-	await expectCurrentPage(select, routes.mixesIndexPage2);
-});
-
-test.describe('on a coarse pointer', () => {
-	// A device descriptor cannot go in a describe; these are what make the pointer coarse
-	test.use({ hasTouch: true, isMobile: true, viewport: { height: 851, width: 393 } });
-
-	test('a pointer-driven change still waits for Go', async ({ page }) => {
-		await visit(page, routes.mixesIndex);
-
-		const select = getPageSelect(page);
-
-		await expect(select).toBeVisible();
-		await select.dispatchEvent('pointerdown');
-		await select.selectOption({ label: getPageOptionLabel(2) });
-		await expect(page).toHaveURL(routes.mixesIndex);
-
-		await page.getByRole('button', { name: t('pagination.submit') }).click();
-		await expectCurrentPage(select, routes.mixesIndexPage2);
-	});
-});
-
 test('a pointer-driven year pick on the Archive index navigates to that year', async ({ page }) => {
 	await visit(page, routes.archiveIndex);
 

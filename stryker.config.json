@@ -4,7 +4,7 @@
 	"testRunner": "vitest",
 	"plugins": ["@stryker-mutator/vitest-runner"],
 	"coverageAnalysis": "perTest",
-	"mutate": ["worker/**/*.ts", "!**/*.test.ts"],
+	"mutate": ["worker/**/*.ts", "!**/*.test.ts", "!**/*-test-utils.ts"],
 	"ignorePatterns": [
 		"**",
 		"!package.json",

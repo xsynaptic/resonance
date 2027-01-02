@@ -52,6 +52,7 @@ if (args[0] === 'ps') {
 	if (source.includes('Fault')) process.exitCode = 70;
 	else if (source.includes('Killed')) process.exitCode = 137;
 	else if (source.includes('Bug')) process.exitCode = 64;
-	else if (source.includes('Slow')) setInterval(Date.now, 60_000);
+	// Outlasts the 5 second test timeout, then exits by itself if an interrupted test never kills it
+	else if (source.includes('Slow')) setTimeout(Date.now, 30_000);
 	else writeIngest();
 }

@@ -1,4 +1,3 @@
-import { recordTraversalPageviews } from '@xsynaptic/analytics/umami';
 import {
 	normalizeSearchQuery,
 	searchToggleSearchEndEventName,
@@ -6,7 +5,6 @@ import {
 
 import { sendEvent } from '#lib/analytics/analytics-events.ts';
 
-// Not `data-umami-event`: the tracker cancels that link's click and reassigns location, dropping `download`
 document.addEventListener('click', (event) => {
 	if (!(event.target instanceof Element)) return;
 
@@ -31,5 +29,3 @@ document.addEventListener(
 		sendEvent('search-empty', { query: reportedQuery });
 	},
 );
-
-recordTraversalPageviews();

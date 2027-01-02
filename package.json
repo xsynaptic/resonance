@@ -57,7 +57,7 @@
 		"@tailwindcss/vite": "^4.3.5",
 		"@types/node": "^24.19.5",
 		"@types/sanitize-html": "^2.16.2",
-		"@xsynaptic/analytics": "^0.1.1",
+		"@xsynaptic/analytics": "^0.2.0",
 		"@xsynaptic/astro-build-logger": "^1.2.0",
 		"@xsynaptic/astro-font-devtools": "^1.1.1",
 		"@xsynaptic/astro-image-pipeline": "^0.17.0",
